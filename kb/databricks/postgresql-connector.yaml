@@ -6,7 +6,7 @@ aliases:
   - Lakeflow Connect PostgreSQL
 category: Data engineering
 what:
-  note: 'A managed Lakeflow Connect database connector that incrementally ingests PostgreSQL 13+ tables (RDS, Aurora, Azure, Cloud SQL, on-premises) into Databricks using logical replication and an ingestion gateway.'
+  note: 'A managed Lakeflow Connect database connector that incrementally ingests PostgreSQL 13+ tables (RDS, Aurora, Azure, Cloud SQL, on-premises) into Databricks using logical replication and an ingestion gateway. An integrated CDC pipeline that needs no separate gateway is in Beta.'
   link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-source-setup#:~:text=The%20PostgreSQL%20connector%20uses%20logical%20replication%20to%20track%20changes
 fact:
   - note: It handles the full PostgreSQL date range, including BC dates, using astronomical year numbering - so 1 BC lands in Databricks as year 0 and 2 BC as year -1.
@@ -18,7 +18,7 @@ fact:
 status:
   value: active
   link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-source-setup#:~:text=The%20PostgreSQL%20connector%20for%20Lakeflow%20Connect%20is%20in%20Public%20Preview
-  date: '2026-10-20'
+  date: '2026-11-26'
 releases:
   - type: public-preview
     date: 2025-12
@@ -29,10 +29,16 @@ introducedAt:
 limitations:
   note: PostgreSQL 13 or later and primary instances only, username and password authentication only, the ingestion gateway must run continuously on classic compute, 250 or fewer tables per pipeline is recommended, and a failover that loses the replication slot forces a full refresh of every table.
   link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-limits#:~:text=The%20connector%20only%20supports%20replication%20from%20primary%20PostgreSQL%20instances
-  date: '2026-10-20'
+  date: '2026-11-26'
 links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=PostgreSQL%20integrated%20CDC%20pipeline%20is%20now%20in%20Beta
+    kind: official
+    label: 'Release note: PostgreSQL integrated CDC pipeline Beta (November 15, 2026)'
+  - url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-integrated-pipeline#:~:text=ingests%20change%20data%20from%20a%20PostgreSQL%20source%20into%20Databricks%20using%20a%20single%20pipeline
+    kind: official
+    label: 'Databricks docs: Create an integrated CDC pipeline for PostgreSQL'
   - url: https://docs.databricks.com/aws/en/release-notes/product/2025/december#:~:text=PostgreSQL%20connector%20in%20Lakeflow%20Connect%20%28Public%20Preview%29
     kind: official
     label: 'Release note: PostgreSQL connector Public Preview (December 2025)'
 source: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/postgresql-source-setup
-verified: '2026-10-20'
+verified: '2026-11-26'

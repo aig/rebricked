@@ -11,12 +11,15 @@ fact:
     link: https://docs.databricks.com/aws/en/oltp/projects/sync-tables#:~:text=The%20initial%20load%20only
 status:
   value: active
-  link: https://docs.databricks.com/aws/en/oltp/projects/ltap-overview#:~:text=accelerates%20the%20initial%20load%20in%20every%20sync%20mode
-  date: '2026-10-14'
+  link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=LTAP%20Direct%20Writes%20is%20now%20generally%20available
+  date: '2026-11-26'
 releases:
   - type: beta
     date: 2026-08
     link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=LTAP%20Direct%20Writes%20speeds%20up%20how%20synced%20tables%20load%20into%20Lakebase
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=LTAP%20Direct%20Writes%20is%20now%20generally%20available
 introducedAt:
   date: 2026-08
   link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=LTAP%20Direct%20Writes%20speeds%20up%20how%20synced%20tables%20load%20into%20Lakebase
@@ -28,4 +31,4 @@ prediction:
   - LTAP Direct Writes Direct
   - Lakebase Express Load
 source: https://docs.databricks.com/aws/en/oltp/projects/sync-tables
-verified: '2026-10-14'
+verified: '2026-11-26'

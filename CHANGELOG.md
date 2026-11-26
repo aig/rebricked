@@ -9,6 +9,67 @@ shows the what. Plain, simple English: short sentences, common words, no jargon 
 and product names themselves. Some older entries have no `Why:` line - the reason was never
 recorded, and a made-up reason is worse than none.
 
+## 2026-11-26
+
+### Added
+- **The agentic code converter became Genie Migrate and nothing here said so: one rename and
+  ten new cards from November 13-26.**
+
+  **Why:** a refresh of the release-notes mirror brought in about 60 new platform notes, new
+  blocks on the AI/BI, Lakebase, and Unity Gateway notes, and 34 new blog posts. The biggest
+  miss was a rename. Databricks reworded its October 15 note to "Genie Migrate, formerly the
+  agentic code converter", moved the doc to `/migration/genie-migrate/`, and published a GA
+  launch blog on November 12. The card still called the old name `active`, and someone
+  searching "Genie Migrate" found nothing. Ten other named things with their own doc pages had
+  no card: Genie Migrate for Serverless (Beta, a different agent that moves jobs from classic to
+  serverless compute), Artifact Registry (GA November 23), Unity Gateway Insights (Beta), Impact
+  analysis in Unity Catalog lineage (Beta), Efficient Column Updates (Beta), the Lakebase
+  streaming sink (GA), scope modifiers (GA), serverless rate limits (Beta), the table metrics
+  history system table (GA), and Lakebase migrations (Beta). The PostgreSQL integrated CDC
+  pipeline (Beta) is a second shape of a connector that already has a card, the same way the
+  MySQL one was handled. Everything else in the window changed no name: model arrivals and
+  retirements on Unity Gateway, OpenSharing token and URL changes, GA for statement timeouts,
+  outbound IPs, system table retention, metric view parameters, and MCP tools in Genie Agents,
+  Postgres 19 on Lakebase, and the new `VARIANT` functions.
+
+  **What:** new `active` card `genie-migrate` (from November 2026, Beta July, GA October), and
+  `agentic-code-converter` is now `renamed` and points at it, so the chain reads Lakebridge
+  Agentic Converter -> Agentic code converter -> Genie Migrate. The rename date is November
+  2026 because the launch blog is the earliest dated use of the name we can cite; the October
+  note was reworded after our October 20 check, so the true date could be late October. New
+  `active` cards: `genie-migrate-for-serverless`, `artifact-registry`, `unity-gateway-insights`,
+  `impact-analysis`, `efficient-column-updates`, `lakebase-streaming-sink`, `scope-modifiers`,
+  `serverless-rate-limits`, `table-metrics-history-system-table`, and `lakebase-migrations`.
+  `artifact-registry` has `introducedAt` October 2026, the earliest dated mention found (a
+  Databricks blog); it has no release note before GA. `scope-modifiers` and
+  `table-metrics-history-system-table` first appear in the release notes at GA, so their
+  `introducedAt` is that note and an earlier preview may exist. `lakebase-streaming-sink` is
+  dated from a November 3 note about its merge strategies, two weeks before the GA note.
+  `postgresql-connector` now mentions the integrated CDC pipeline and links its note and doc.
+  All eleven new ids are wired into `NAV` (Workspace, Compute, Unity Gateway, Catalog).
+
+### Fixed
+- **Twelve citations on five cards pointed at text that is no longer on the page, and three
+  cards showed an old maturity stage.**
+
+  **Why:** `check_anchors.py` on the cards the news touched found 12 dead quotes. The Genie
+  Migrate rename rewrote the pages behind `agentic-code-converter` and
+  `lakebridge-agentic-converter`. Genie Code CLI went GA on November 18 and its billing changed:
+  the card said it was not billed under Genie pricing and used GPT 5.6 during Beta, and both
+  are no longer true. The Genie One desktop app went GA on Windows on November 26, but the card
+  said Windows was still in Beta. LTAP Direct Writes went GA on November 18, and Lakewatch has
+  been in Beta since November 9 while its card still said Private Preview.
+
+  **What:** `genie-code-cli` gets a `ga` stage, two rewritten facts, and limitations taken from
+  the page's current list. `ltap-direct-writes` gets a `ga` stage and a live status link.
+  `lakewatch` gets a `beta` stage, a status link to its new docs, and two links.
+  `genie-one-desktop-app` drops the "Windows is in Beta" limitation. `agentic-code-converter`
+  loses its `limitations` (the 300-file cap is gone; the current limits are on `genie-migrate`)
+  and its "migration project" alias, which moved to the new card.
+  `lakebridge-agentic-converter` cites the July release note where its old page title used to
+  be. `verified` is today on all six. `check_anchors.py` confirms all 206 URLs and quotes across
+  the eighteen touched cards.
+
 ## 2026-11-19
 
 ### Changed

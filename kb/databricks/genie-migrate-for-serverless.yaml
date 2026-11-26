@@ -1,0 +1,50 @@
+id: genie-migrate-for-serverless
+name: Genie Migrate for Serverless
+aliases:
+  - /compute migrate
+  - compute-migrations
+  - Compute Agent
+  - serverless migration agent
+category: Compute / BI
+what:
+  note: An agent that migrates a single notebook or job from classic to serverless compute - it reviews the workload's environment, libraries, Spark configurations, tags, and code, then proposes each change for you to accept or reject. Run it interactively with /compute in Genie Code, or in the background with the Databricks CLI compute-migrations commands.
+  link: https://docs.databricks.com/aws/en/compute/serverless/migration#:~:text=Genie%20Migrate%20for%20Serverless%20is%20an%20agent%20that%20migrates%20a%20single%20notebook%20or%20job%20to%20serverless%20compute
+fact:
+  - note: 'The switch that turns it on does not share its name: workspace admins enable it from the Previews page by opting into a preview called Compute Agent.'
+    link: https://docs.databricks.com/aws/en/compute/serverless/migration#:~:text=opting%20into%20the%20Compute%20Agent%20preview
+  - note: 'Its optional test drive uses live ammunition: a validation run is not isolated, so if the job writes to production tables or sends notifications, the validation run does too.'
+    link: https://docs.databricks.com/aws/en/compute/serverless/migration#:~:text=A%20validation%20run%20is%20not%20isolated
+  - note: It proposes the changes and applies the ones you accept, but it does not check that the output is still correct - verifying the migrated workload is left to you.
+    link: https://docs.databricks.com/aws/en/compute/serverless/migration#:~:text=it%20does%20not%20verify%20output%20correctness
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/compute/serverless/migration#:~:text=Migrate%20with%20Genie%20Migrate%20for%20Serverless
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=migrate%20classic%20jobs%20to%20serverless%20compute%20in%20the%20background%20with%20Genie%20Migrate%20for%20Serverless
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=migrate%20classic%20jobs%20to%20serverless%20compute%20in%20the%20background%20with%20Genie%20Migrate%20for%20Serverless
+occasion:
+  date: 2026-11
+  link: https://www.databricks.com/blog/introducing-genie-migrate-serverless#:~:text=the%20launch%20of%20Genie%20Migrate%20for%20Serverless
+  note: Launch blog post (Beta), November 19, 2026
+limitations:
+  note: Beta. Custom images, ML Runtime variants, Databricks Runtime versions earlier than 13, instance profiles, and egg, JAR, and Maven dependencies are reported as blockers, and jobs with more than 10 migratable tasks cannot be migrated. In Genie Code it migrates one workload at a time, the Databricks CLI path migrates jobs only, and there is no fleet-wide discovery or admin approval workflow.
+  link: https://docs.databricks.com/aws/en/compute/serverless/migration#:~:text=There%20is%20no%20fleet%2Dwide%20discovery%20or%20admin%20approval%20workflow
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Genie Migrate for Serverless (Beta) (November 5, 2026)'
+  - url: https://www.databricks.com/blog/introducing-genie-migrate-serverless
+    kind: official
+    label: 'Databricks blog: Introducing Genie Migrate for Serverless (November 19, 2026)'
+prediction:
+  - Genie Migrate for Everything
+  - Serverless One Migration
+  - Genie Lift and Shift
+source: https://docs.databricks.com/aws/en/compute/serverless/migration
+verified: '2026-11-26'

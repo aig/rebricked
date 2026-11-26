@@ -18,8 +18,8 @@ fact:
     link: https://docs.databricks.com/aws/en/genie-one/desktop#:~:text=your%20workspace%20session%20remains%20valid%20until%20it%20expires
 status:
   value: active
-  link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=The%20Genie%20One%20desktop%20app%20is%20now%20generally%20available%20on%20macOS
-  date: '2026-11-13'
+  link: https://docs.databricks.com/aws/en/genie-one/desktop#:~:text=The%20macOS%20and%20Windows%20apps%20are%20generally%20available
+  date: '2026-11-26'
 releases:
   - type: beta
     date: 2026-08
@@ -31,9 +31,9 @@ introducedAt:
   date: 2026-08
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/august#:~:text=The%20Genie%20One%20desktop%20app%20for%20macOS%20is%20in%20Beta
 limitations:
-  note: Generally available on macOS only - the Windows app is still in Beta, and the unread-activity badge and Clear notifications option are macOS only. Databricks provides no admin control to enable, disable, or restrict the app (manage it through your MDM), and signing out clears the app session while the workspace session stays valid until it expires.
-  link: https://docs.databricks.com/aws/en/genie-one/desktop#:~:text=The%20macOS%20app%20is%20generally%20available
-  date: '2026-11-13'
+  note: The unread-activity badge and Clear notifications option are macOS only. Databricks provides no admin control to enable, disable, or restrict the app (manage it through your MDM), and signing out clears the app session while the workspace session stays valid until it expires.
+  link: https://docs.databricks.com/aws/en/genie-one/desktop#:~:text=Clear%20notifications%20option%20are%20available%20on%20macOS%20only
+  date: '2026-11-26'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/august
     kind: official
@@ -44,9 +44,12 @@ links:
   - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
     kind: official
     label: 'AI/BI and Genie One release notes: Genie One desktop app is generally available on macOS (November 12, 2026)'
+  - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
+    kind: official
+    label: 'AI/BI and Genie One release notes: Genie One desktop app is generally available on Windows (November 26, 2026)'
 prediction:
   - Genie One Desktop One
   - Genie Workstation
   - Genie One for Linux
 source: https://docs.databricks.com/aws/en/genie-one/desktop
-verified: '2026-11-13'
+verified: '2026-11-26'

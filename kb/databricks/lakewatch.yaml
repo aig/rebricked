@@ -17,12 +17,15 @@ fact:
     link: https://www.databricks.com/blog/databricks-completes-acquisition-panther-accelerating-security-lakehouse-era#:~:text=officially%20completed%20the%20acquisition%20of%20Panther
 status:
   value: active
-  link: https://www.databricks.com/blog/databricks-completes-acquisition-panther-accelerating-security-lakehouse-era#:~:text=Lakewatch%20is%20the%20core%20product%20powering%20the%20security%20lakehouse%20foundation
-  date: '2026-09-27'
+  link: https://docs.databricks.com/aws/en/lakewatch/#:~:text=Lakewatch%20is%20in%20Beta
+  date: '2026-11-26'
 releases:
   - type: private-preview
     date: 2026-03
     link: https://www.databricks.com/blog/databricks-announces-lakewatch-new-agentic-siem#:~:text=Lakewatch%20is%20launching%20today%20in%20Private%20Preview
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Lakewatch%20is%20available%20in%20Beta
 introducedAt:
   date: 2026-03
   link: https://www.databricks.com/blog/databricks-announces-lakewatch-new-agentic-siem#:~:text=a%20new%20agentic%20SIEM%20designed%20to%20help%20organizations%20defend%20against%20increasingly%20sophisticated%20agent%20attackers
@@ -31,6 +34,12 @@ occasion:
   link: https://www.databricks.com/blog/databricks-announces-lakewatch-new-agentic-siem#:~:text=Lakewatch%20is%20launching%20today%20in%20Private%20Preview
   note: Launch blog and Private Preview, March 2026
 links:
+  - url: https://docs.databricks.com/aws/en/lakewatch/
+    kind: official
+    label: 'Databricks docs: Lakewatch documentation'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Lakewatch is available in Beta (November 9, 2026)'
   - url: https://www.databricks.com/blog/databricks-announces-lakewatch-new-agentic-siem
     kind: official
     label: 'Databricks blog: Databricks Announces Lakewatch, New Agentic SIEM (March 24, 2026)'
@@ -45,4 +54,4 @@ prediction:
   - Lakewatch One
   - Unity Watch
 source: https://www.databricks.com/product/lakewatch
-verified: '2026-09-27'
+verified: '2026-11-26'

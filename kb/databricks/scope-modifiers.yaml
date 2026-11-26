@@ -1,0 +1,40 @@
+id: scope-modifiers
+name: Scope modifiers
+aliases:
+  - API scope modifiers
+  - ':read'
+  - ':restricted-query'
+  - sql:restricted-query
+  - clusters:read
+category: Developer experience
+what:
+  note: A suffix that narrows an API scope to a subset of its operations - appended to the scope name after a colon, such as clusters:read for read operations or sql:restricted-query for read-only SQL - in scoped personal access tokens, scoped OAuth secrets, and OAuth token requests.
+  link: https://docs.databricks.com/aws/en/dev-tools/auth/scope-modifiers#:~:text=A%20scope%20modifier%20narrows%20an%20API%20scope%20to%20a%20subset%20of%20its%20operations
+fact:
+  - note: 'There are exactly two of them: :read, which allows only GET and HEAD requests, and :restricted-query, which applies to one scope only - sql.'
+    link: https://docs.databricks.com/aws/en/dev-tools/auth/scope-modifiers#:~:text=This%20modifier%20applies%20only%20to%20the%20sql%20scope
+  - note: A restricted-query token is read-only all the way down - an INSERT or UPDATE fails with insufficient privileges, even on tables you own.
+    link: https://docs.databricks.com/aws/en/dev-tools/auth/scope-modifiers#:~:text=even%20on%20tables%20you%20own
+  - note: 'The two token types disagree on one spelling: OAuth accepts all-apis:read for read access to everything, but personal access tokens do not support it.'
+    link: https://docs.databricks.com/aws/en/dev-tools/auth/scope-modifiers#:~:text=OAuth%20also%20accepts%20all%2Dapis%3Aread
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Scope%20modifiers%20for%20personal%20access%20tokens%20and%20OAuth%20are%20generally%20available
+  date: '2026-11-26'
+releases:
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Scope%20modifiers%20for%20personal%20access%20tokens%20and%20OAuth%20are%20generally%20available
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Scope%20modifiers%20for%20personal%20access%20tokens%20and%20OAuth%20are%20generally%20available
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Scope modifiers for personal access tokens and OAuth are generally available (November 4, 2026)'
+prediction:
+  - Scope Policies
+  - Unity Scopes
+  - Scope modifier modifiers
+source: https://docs.databricks.com/aws/en/dev-tools/auth/scope-modifiers
+verified: '2026-11-26'

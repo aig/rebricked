@@ -1,0 +1,44 @@
+id: efficient-column-updates
+name: Efficient Column Updates
+abbr: ECU
+aliases:
+  - ECU
+  - efficient column updates in Delta Lake
+  - delta.enableColumnUpdates-preview
+  - column backfill
+category: Data engineering
+what:
+  note: A Delta Lake table feature that lets you add and backfill columns without rewriting the unchanged columns - the updated values go to separate Parquet files, which helps most when adding a few columns to a table full of large payloads or embeddings.
+  link: https://docs.databricks.com/aws/en/tables/features/efficient-column-updates#:~:text=lets%20you%20add%20and%20backfill%20columns%20in%20a%20Delta%20Lake%20table%20without%20rewriting%20unchanged%20columns
+fact:
+  - note: 'Turning it on is a request, not a guarantee: in some cases Databricks falls back to a standard update that rewrites the affected data files anyway, and the update still succeeds.'
+    link: https://docs.databricks.com/aws/en/tables/features/efficient-column-updates#:~:text=Databricks%20falls%20back%20to%20a%20standard%20update%20that%20rewrites%20the%20affected%20data%20files
+  - note: 'It comes with its own warning label: the feature cannot be dropped once enabled, so Databricks recommends that you avoid enabling it on critical tables.'
+    link: https://docs.databricks.com/aws/en/tables/features/efficient-column-updates#:~:text=Databricks%20recommends%20that%20you%20avoid%20enabling%20it%20on%20critical%20tables
+  - note: Rolling back does not fully let go - after you disable it and rewrite the files, the table feature stays in the table protocol, so reads and writes still need Databricks Runtime 19 or above.
+    link: https://docs.databricks.com/aws/en/tables/features/efficient-column-updates#:~:text=The%20table%20feature%20remains%20enabled%20in%20the%20table%20protocol
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Add%20and%20backfill%20columns%20without%20rewriting%20unchanged%20columns
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Add%20and%20backfill%20columns%20without%20rewriting%20unchanged%20columns
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Add%20and%20backfill%20columns%20without%20rewriting%20unchanged%20columns
+limitations:
+  note: Beta, turned on by a workspace admin. Needs Databricks Runtime 19 or above and a Unity Catalog managed Delta Lake table with catalog commits, row tracking, deletion vectors, and column mapping in id mode. Incompatible with write-time change data feed and UniForm; Apache Iceberg managed tables, MERGE operations, and Lakeflow pipelines are not supported, and the feature cannot be removed with DROP FEATURE.
+  link: https://docs.databricks.com/aws/en/tables/features/efficient-column-updates#:~:text=Efficient%20Column%20Updates%20is%20incompatible%20with%20Universal%20Format
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Efficient column updates (Beta) (November 13, 2026)'
+prediction:
+  - Predictive Column Updates
+  - Liquid Columns
+  - Efficient Column Updates One
+source: https://docs.databricks.com/aws/en/tables/features/efficient-column-updates
+verified: '2026-11-26'

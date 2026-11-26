@@ -1,0 +1,58 @@
+id: genie-migrate
+name: Genie Migrate
+aliases:
+  - Genie Migrate for Lakehouse
+  - migration project
+  - /migrate
+category: Developer experience
+what:
+  note: The Databricks tool for migrating workloads from existing data warehouses and ETL tools - built on Genie Code, it converts SQL from dialects such as T-SQL, Snowflake, Redshift, Oracle, BigQuery, and Teradata (plus Informatica PowerCenter exports, in Beta) into Databricks SQL queries, notebooks, or Lakeflow pipelines, tracked file by file in a migration project.
+  link: https://docs.databricks.com/aws/en/migration/genie-migrate/#:~:text=Genie%20Migrate%20is%20the%20Databricks%20tool%20for%20migrating%20workloads%20from%20existing%20data%20warehouses
+fact:
+  - note: It handles two of a migration's three stages - assessment and conversion - and for the third, actually moving the data, the docs point you somewhere else.
+    link: https://docs.databricks.com/aws/en/migration/genie-migrate/#:~:text=Genie%20Migrate%20covers%20the%20assessment%20and%20conversion%20stages
+  - note: 'It has an appetite limit: each run converts up to 500 files, and if you queue more, the rest wait for you to start the conversion again.'
+    link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=Each%20run%20converts%20up%20to%20500%20files
+  - note: 'The pipelines it generates carry a souvenir: each one is named after the project and group, and the documented example name still ends in a "Lakebridge" tag.'
+    link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=pipeline%20is%20named%20after%20the%20project%20and%20group
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=Genie%20Migrate%2C%20formerly%20the%20agentic%20code%20converter
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-07
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/july#:~:text=Agentic%20code%20converter%20is%20in%20Beta
+  - type: ga
+    date: 2026-10
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=Genie%20Migrate%20is%20generally%20available%20for%20SQL%20conversion
+from:
+  date: 2026-11
+  link: https://www.databricks.com/blog/genie-migrate-for-lakehouse-generally-available#:~:text=Genie%20Migrate%20for%20Lakehouse%20is%20now%20Generally%20Available
+occasion:
+  date: 2026-11
+  link: https://www.databricks.com/blog/genie-migrate-for-lakehouse-generally-available#:~:text=Genie%20Migrate%20for%20Lakehouse%20is%20now%20Generally%20Available
+  note: Launch blog post (GA), November 12, 2026
+limitations:
+  note: The DBSQL target is GA; the Notebooks target, project analysis and lineage, and Informatica PowerCenter conversion are in Beta and need a workspace admin to turn on Migration Projects Experimental Features, as does the Lakeflow pipelines target, which is for T-SQL projects only. Each run converts up to 500 files and files from up to 10 groups, and Informatica IDMC and IICS are not supported.
+  link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=Each%20run%20converts%20up%20to%20500%20files
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/migration/genie-migrate/convert
+    kind: official
+    label: 'Databricks docs: Convert SQL scripts and ETL pipelines with Genie Migrate'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/october
+    kind: official
+    label: 'Databricks release notes: Genie Migrate is generally available for SQL conversion (October 15, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Genie Migrate conversion to Lakeflow pipelines is generally available (November 24, 2026)'
+  - url: https://www.databricks.com/blog/genie-migrate-for-lakehouse-generally-available
+    kind: official
+    label: 'Databricks blog: Migrate Effortlessly to the Databricks Lakehouse with Genie Migrate, now Generally Available (November 12, 2026)'
+prediction:
+  - Genie Migrate One
+  - Genie Relocate
+  - Unity Migrate
+source: https://docs.databricks.com/aws/en/migration/genie-migrate/
+verified: '2026-11-26'

@@ -1,0 +1,46 @@
+id: artifact-registry
+name: Artifact Registry
+aliases:
+  - Databricks Artifact Registry
+  - software-artifacts
+  - Software Artifacts API
+  - container image registry
+category: Compute / BI
+what:
+  note: Stores container images as governed assets in Unity Catalog, each with a three-level catalog.schema.artifact name - push with standard Docker commands, control access with Unity Catalog privileges, and use the images in supported Databricks workloads.
+  link: https://docs.databricks.com/aws/en/artifact-registry/#:~:text=Artifact%20Registry%20stores%20container%20images%20as%20governed%20assets%20in%20Unity%20Catalog
+fact:
+  - note: 'It is a one-way door for Docker: you push with standard Docker commands, but you cannot use Docker or any other registry client to pull the images back out.'
+    link: https://docs.databricks.com/aws/en/artifact-registry/#:~:text=You%20cannot%20use%20Docker%20or%20another%20registry%20client%20to%20pull%20these%20images
+  - note: 'It answers to two names: the product is Artifact Registry, but you manage it with the databricks software-artifacts CLI commands and delete images through the Software Artifacts API.'
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=delete%20images%20through%20the%20Software%20Artifacts%20API
+  - note: Tag one image version too enthusiastically and it stops counting - when more than 10 tags point to the same digest, Catalog Explorer, the CLI, and the API show only 10 of them.
+    link: https://docs.databricks.com/aws/en/artifact-registry/#:~:text=show%20only%2010%20of%20them
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Artifact%20Registry%20is%20now%20generally%20available
+  date: '2026-11-26'
+releases:
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Artifact%20Registry%20is%20now%20generally%20available
+introducedAt:
+  date: 2026-10
+  link: https://www.databricks.com/blog/how-our-ai-research-team-uses-ai-runtime#:~:text=use%20Databricks%20Artifact%20Registry%20to%20register%20and%20share%20images%20across%20experiments
+limitations:
+  note: The workspace and its Unity Catalog metastore must be in the same region, and only 14 AWS regions are supported. Images work only with supported Databricks workloads and cannot be pulled with Docker or another registry client. Images larger than 30 GB cannot be converted for image acceleration, Catalog Explorer cannot delete images, and the OAuth token used for Docker authentication expires after one hour.
+  link: https://docs.databricks.com/aws/en/artifact-registry/#:~:text=Images%20larger%20than%2030%20GB%20cannot%20be%20converted%20for%20image%20acceleration
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Artifact Registry is now generally available (November 23, 2026)'
+  - url: https://www.databricks.com/blog/how-our-ai-research-team-uses-ai-runtime
+    kind: official
+    label: 'Databricks blog: How our AI research team uses AI Runtime (October 15, 2026, the earliest dated mention found)'
+prediction:
+  - Unity Artifact Registry
+  - Lakehouse Container Registry
+  - Genie Images
+source: https://docs.databricks.com/aws/en/artifact-registry/
+verified: '2026-11-26'

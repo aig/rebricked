@@ -1,0 +1,43 @@
+id: impact-analysis
+name: Impact analysis
+aliases:
+  - Unity Catalog impact analysis
+  - Conduct impact analysis
+  - blast radius
+  - downstream impact
+category: Data governance
+what:
+  note: A view on a table's Lineage tab in Catalog Explorer that shows the downstream blast radius of a table or column before you change it - the assets that depend on it, each with an impact level, owner, and certification status. Genie Code can summarize the impact and export a CSV of impacted assets and owners.
+  link: https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis#:~:text=before%20you%20change%20it
+fact:
+  - note: 'The docs talk you out of trusting good news: results are approximate and new dependencies can take a few days to appear, so an empty list is not proof that a change is safe.'
+    link: https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis#:~:text=treat%20an%20empty%20list%20as%20proof%20that%20a%20change%20is%20safe
+  - note: It counts what it cannot show you - assets you have no permission to view appear as masked rows at the end of the list, so you still see how many things a change would hit.
+    link: https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis#:~:text=appear%20as%20masked%20rows%20at%20the%20end%20of%20the%20list
+  - note: 'Its memory gets shorter with distance: direct dependents are based on lineage from the last year, but deeper levels only on the last 35 days.'
+    link: https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis#:~:text=Deeper%20levels%20are%20based%20on%20lineage%20from%20the%20last%2035%20days
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Impact%20analysis%20in%20Unity%20Catalog%20lineage%20shows%20the%20downstream%20assets%20that%20depend%20on%20a%20table%20or%20column
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Impact%20analysis%20in%20Unity%20Catalog%20lineage%20shows%20the%20downstream%20assets%20that%20depend%20on%20a%20table%20or%20column
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Impact%20analysis%20in%20Unity%20Catalog%20lineage%20shows%20the%20downstream%20assets%20that%20depend%20on%20a%20table%20or%20column
+limitations:
+  note: Beta, turned on by an account admin from the account console Previews page. Supports only tables and columns and shows only downstream assets. Results are approximate, include up to 1,000 downstream assets, and go up to 10 levels downstream for tables (5 or 10 for columns, depending on the region). Not available in AWS GovCloud regions.
+  link: https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis#:~:text=Results%20include%20up%20to%201%2C000%20downstream%20assets
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Impact analysis in Unity Catalog lineage (Beta) (November 23, 2026)'
+prediction:
+  - Genie Blast Radius
+  - Unity Impact
+  - Impact analysis One
+source: https://docs.databricks.com/aws/en/data-governance/unity-catalog/impact-analysis
+verified: '2026-11-26'

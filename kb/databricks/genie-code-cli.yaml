@@ -8,31 +8,37 @@ what:
   note: A coding agent that runs locally in your terminal, tuned for data and AI work on Databricks - it edits local files, runs commands, and uses the Databricks CLI to discover data and build and deploy pipelines, models, and apps.
   link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=is%20a%20coding%20agent%20that%20runs%20locally%20in%20your%20terminal
 fact:
-  - note: 'You cannot pick its brain: Databricks chooses the model, and during Beta that model is GPT 5.6, which may not match what the other Genie surfaces use.'
-    link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=During%20Beta%2C%20Genie%20Code%20CLI%20uses%20GPT%205.6
-  - note: It shares a first name with Genie but not a bill - usage is charged like calling the model directly through Unity Gateway, and Genie budgets do not touch it.
-    link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=It%20is%20not%20billed%20under%20Genie%20pricing
+  - note: 'It brings its own brain: Genie Code CLI uses models that Databricks provides, so there is no separate model subscription to bring along.'
+    link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=need%20to%20bring%20your%20own%20model%20subscription
+  - note: It shares a first name with Genie and a bill too - it draws on the same free monthly usage each user gets for Genie products and counts toward the same Genie budget.
+    link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=It%20shares%20the%20free%20monthly%20usage%20that%20each%20user%20receives%20for%20Genie%20products
   - note: It is a separate experience from Genie Code in the workspace, with its own tools, skills, and instructions that it does not share with its workspace namesake.
     link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=It%20has%20its%20own%20tools%2C%20skills%2C%20and%20instructions
 status:
   value: active
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=Genie%20Code%20CLI%20is%20a%20coding%20agent%20that%20runs%20in%20your%20terminal
-  date: '2026-10-09'
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Code%20CLI%20is%20now%20generally%20available
+  date: '2026-11-26'
 releases:
   - type: beta
     date: 2026-10
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=Genie%20Code%20CLI%20is%20a%20coding%20agent%20that%20runs%20in%20your%20terminal
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Code%20CLI%20is%20now%20generally%20available
 introducedAt:
   date: 2026-10
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=Genie%20Code%20CLI%20is%20a%20coding%20agent%20that%20runs%20in%20your%20terminal
 limitations:
-  note: Model selection is managed by Databricks and you cannot choose a specific model; it is not billed under Genie usage or covered by Genie budgets, so spend is controlled with Unity Gateway budgets. It needs a workspace in a Unity Gateway supported region with Unity Catalog enabled, plus the Databricks CLI 1.0.0 or above installed separately, and it does not yet include all of the workspace Genie Code capabilities.
-  link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=Model%20selection%20is%20managed%20by%20Databricks
-  date: '2026-10-09'
+  note: Supports only OAuth user-to-machine authentication (no machine-to-machine OAuth or personal access tokens), does not support SSH tunnel sessions, and loads skills only from local folders, not from the workspace or Unity Catalog. Not available where Genie pay-as-you-go billing is not (Azure West Central US and Qatar Central, AWS Asia Pacific (Jakarta), and government regions), and its web search is unavailable in workspaces with the compliance security profile.
+  link: https://docs.databricks.com/aws/en/genie-code/genie-code-cli#:~:text=Genie%20Code%20CLI%20supports%20only%20OAuth%20user%2Dto%2Dmachine
+  date: '2026-11-26'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/october
     kind: official
     label: 'Databricks release notes: Genie Code CLI is in Beta (October 6, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Genie Code CLI is now generally available (November 18, 2026)'
   - url: https://github.com/databricks/genie-code-cli
     kind: official
     label: 'GitHub: databricks/genie-code-cli (install scripts and releases)'
@@ -41,4 +47,4 @@ prediction:
   - Genie Code Terminal
   - Lakeflow Copilot CLI
 source: https://docs.databricks.com/aws/en/genie-code/genie-code-cli
-verified: '2026-10-09'
+verified: '2026-11-26'

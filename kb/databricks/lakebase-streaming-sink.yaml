@@ -1,0 +1,50 @@
+id: lakebase-streaming-sink
+name: Lakebase streaming sink
+aliases:
+  - Lakebase sink
+  - Lakebase Postgres sink
+  - Structured Streaming Lakebase sink
+  - PostgreSQL streaming sink
+category: Data engineering
+what:
+  note: A Structured Streaming sink that writes a streaming query's output to Lakebase or an external PostgreSQL database with built-in batching, automatic retries, and workspace-managed authentication - no custom foreach writer needed.
+  link: https://docs.databricks.com/aws/en/structured-streaming/lakebase#:~:text=write%20to%20Lakebase%20or%20an%20external%20PostgreSQL%20database%20with%20built%2Din%20batching%2C%20automatic%20retries
+fact:
+  - note: 'Its whole pitch is the code you no longer write: the sink does not require you to implement custom foreach functions to handle batching, connection management, and error handling.'
+    link: https://docs.databricks.com/aws/en/structured-streaming/lakebase#:~:text=require%20you%20to%20implement%20custom%20foreach%20functions
+  - note: 'It plays favourites: it creates a missing table for you in Lakebase, but for an external PostgreSQL database the target table must already exist.'
+    link: https://docs.databricks.com/aws/en/structured-streaming/lakebase#:~:text=The%20sink%20automatically%20creates%20missing%20tables%20only%20in%20Lakebase
+  - note: Schema evolution only goes one way - it adds top-level columns, and will not rename, drop, or retype the ones you already have.
+    link: https://docs.databricks.com/aws/en/structured-streaming/lakebase#:~:text=Schema%20evolution%20only%20adds%20top%2Dlevel%20columns
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=The%20Lakebase%20streaming%20sink%20is%20generally%20available
+  date: '2026-11-26'
+releases:
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=The%20Lakebase%20streaming%20sink%20is%20generally%20available
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Control%20Lakebase%20sink%20upserts%20with%20merge%20strategies
+occasion:
+  date: 2026-11
+  link: https://www.databricks.com/blog/announcing-general-availability-native-lakebase-postgres-sink-spark-structured-streaming#:~:text=Announcing%20General%20Availability%20of%20the%20native%20Lakebase%20sink
+  note: GA blog post, November 23, 2026
+limitations:
+  note: Needs Databricks Runtime 18 LTS or above (19 for external PostgreSQL, merge strategies, and mergeSchema), and on serverless compute only Trigger.AvailableNow() is supported. Writing to an external PostgreSQL database is in Public Preview and its target table must already exist. Complete output mode and Lakeflow pipelines are not supported.
+  link: https://docs.databricks.com/aws/en/structured-streaming/lakebase#:~:text=Lakeflow%20pipelines%20are%20not%20supported
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Lakebase streaming sink is generally available (November 17, 2026)'
+  - url: https://www.databricks.com/blog/announcing-general-availability-native-lakebase-postgres-sink-spark-structured-streaming
+    kind: official
+    label: 'Databricks blog: Announcing General Availability of native Lakebase Postgres sink for Spark Structured Streaming (November 23, 2026)'
+prediction:
+  - Lakebase Real-Time Sink
+  - LTAP Streaming Writes
+  - Lakeflow Sink for Lakebase
+source: https://docs.databricks.com/aws/en/structured-streaming/lakebase
+verified: '2026-11-26'

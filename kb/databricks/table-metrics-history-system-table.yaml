@@ -1,0 +1,43 @@
+id: table-metrics-history-system-table
+name: Table metrics history system table
+aliases:
+  - system.storage.table_metrics_history
+  - table_metrics_history
+  - table metrics history
+  - storage metrics system table
+category: Data governance
+what:
+  note: A system table at system.storage.table_metrics_history that records the storage size of Unity Catalog managed tables every day - active, vacuumable, and time-travel storage with a file count for each - to track growth, attribute storage costs, and find tables to clean up.
+  link: https://docs.databricks.com/aws/en/admin/system-tables/table-metrics-history#:~:text=records%20the%20storage%20size%20of%20your%20Unity%20Catalog%20managed%20tables%20every%20day
+fact:
+  - note: 'It leaves a stranger in your audit logs: a service principal named Table Summary Metrics Collection Principal runs the background jobs that collect the metrics, and the docs promise it is expected.'
+    link: https://docs.databricks.com/aws/en/admin/system-tables/table-metrics-history#:~:text=Table%20Summary%20Metrics%20Collection%20Principal
+  - note: It writes a row for every table on every daily cycle, even when the table did not change, so the chart has no gaps.
+    link: https://docs.databricks.com/aws/en/admin/system-tables/table-metrics-history#:~:text=Each%20cycle%20adds%20a%20row%20for%20every%20table
+  - note: 'The measuring is on the house: Databricks runs the collection jobs on serverless compute and covers their cost.'
+    link: https://docs.databricks.com/aws/en/admin/system-tables/table-metrics-history#:~:text=Databricks%20covers%20the%20cost%20of%20these%20jobs
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Table%20metrics%20history%20system%20table%20is%20now%20generally%20available
+  date: '2026-11-26'
+releases:
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Table%20metrics%20history%20system%20table%20is%20now%20generally%20available
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Table%20metrics%20history%20system%20table%20is%20now%20generally%20available
+limitations:
+  note: Covers Unity Catalog managed tables, materialized views, and streaming tables only - not foreign tables or Hive metastore tables. The storage-metric columns return NULL when serverless compute is not enabled or not available in the region, records remain available for 13 months, and storage metrics are not available on AWS GovCloud.
+  link: https://docs.databricks.com/aws/en/admin/system-tables/table-metrics-history#:~:text=available%20in%20Databricks%20on%20AWS%20GovCloud
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Table metrics history system table is now generally available (November 25, 2026)'
+prediction:
+  - Table metrics future system table
+  - Predictive storage metrics
+  - Unity Storage Insights
+source: https://docs.databricks.com/aws/en/admin/system-tables/table-metrics-history
+verified: '2026-11-26'

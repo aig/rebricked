@@ -1,0 +1,43 @@
+id: lakebase-migrations
+name: Lakebase migrations
+aliases:
+  - Migrate a Postgres database to Lakebase
+  - Lakebase migration
+  - one-time copy
+  - Postgres migration to Lakebase
+category: Compute / BI
+what:
+  note: A one-time migration that copies an existing Postgres database into a branch of a Lakebase project - Lakebase assesses the source for compatibility, then copies its roles, schema, and data. Run it from the Lakebase App or through the Postgres API, SDKs, and Databricks CLI.
+  link: https://docs.databricks.com/aws/en/oltp/projects/migrations#:~:text=A%20one%2Dtime%20migration%20copies%20an%20existing%20Postgres%20database%20into%20a%20branch%20in%20a%20Lakebase%20project
+fact:
+  - note: 'The CLI commands are shy: the migration commands are hidden from the databricks postgres --help list, though each one will still explain itself if you ask it directly.'
+    link: https://docs.databricks.com/aws/en/oltp/projects/migrations#:~:text=The%20migration%20commands%20are%20hidden%20from%20the
+  - note: Roles make the trip but their passwords do not - role passwords are not copied, so every migrated role needs a new one or a switch to OAuth.
+    link: https://docs.databricks.com/aws/en/oltp/projects/migrations#:~:text=Role%20passwords%20aren%27t%20copied
+  - note: 'A compatibility check has a shelf life: an assessment expires 24 hours after it completes, and an expired one must be re-run before the migration can start.'
+    link: https://docs.databricks.com/aws/en/oltp/projects/migrations#:~:text=An%20assessment%20expires%2024%20hours%20after%20it%20completes
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=Migrate%20a%20Postgres%20database%20to%20Lakebase%20%28Beta%29
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=Migrate%20a%20Postgres%20database%20to%20Lakebase%20%28Beta%29
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/lakebase/#:~:text=You%20can%20now%20copy%20an%20existing%20PostgreSQL%20database%20into%20a%20Lakebase%20project
+limitations:
+  note: Beta. Supports only the one-time copy type, not continuous replication. Each migration copies between 1 and 10 databases from one source, the target project must run PostgreSQL 17 or above, a branch can be the target of only one migration, and role passwords, object ownership, and GRANTs are not copied. Not available in ap-southeast-3 or us-west-2, and Terraform does not support migrations.
+  link: https://docs.databricks.com/aws/en/oltp/projects/migrations#:~:text=Each%20migration%20copies%20between%201%20and%2010%20databases%20from%20one%20source
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/lakebase/
+    kind: official
+    label: 'Lakebase release notes: Migrate a Postgres database to Lakebase (Beta) (November 24, 2026)'
+prediction:
+  - Genie Migrate for Lakebase
+  - Lakebase Lift
+  - LTAP Migrations
+source: https://docs.databricks.com/aws/en/oltp/projects/migrations
+verified: '2026-11-26'

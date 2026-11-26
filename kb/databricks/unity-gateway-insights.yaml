@@ -1,0 +1,41 @@
+id: unity-gateway-insights
+name: Unity Gateway Insights
+aliases:
+  - Insights
+  - AI Gateway Insights
+  - agent usage report
+category: AI / ML
+what:
+  note: Reports that show what people in an organization use coding agents such as Claude Code and Codex for, and where their tokens go to waste. Genie Code builds each report from a sample of sessions in the Unity Gateway unified trace table and groups them into workstreams.
+  link: https://docs.databricks.com/aws/en/ai-gateway/insights#:~:text=Insights%20reports%20show%20what%20people%20in%20your%20organization%20use%20agents%20for
+fact:
+  - note: 'It is not a dashboard you glance at: a report usually takes 15 to 20 minutes to generate.'
+    link: https://docs.databricks.com/aws/en/ai-gateway/insights#:~:text=A%20report%20usually%20takes%2015%20to%2020%20minutes%20to%20generate
+  - note: It tells you where to save money without ever mentioning money - usage is measured in tokens, not dollars.
+    link: https://docs.databricks.com/aws/en/ai-gateway/insights#:~:text=Usage%20is%20measured%20in%20tokens%2C%20not%20dollars
+  - note: Reports summarize other people's prompts, so they do not get passed around - only the user who generated a report can view or delete it.
+    link: https://docs.databricks.com/aws/en/ai-gateway/insights#:~:text=Only%20the%20user%20who%20generated%20a%20report%20can%20view%20or%20delete%20it
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/ai-gateway/insights#:~:text=Insights%20is%20in%20Beta
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=You%20can%20now%20generate%20Unity%20Gateway%20Insights%20reports
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=You%20can%20now%20generate%20Unity%20Gateway%20Insights%20reports
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Analyze agent usage and find wasted tokens with Unity Gateway Insights (Beta) (November 17, 2026)'
+  - url: https://www.databricks.com/blog/introducing-unity-gateway-insights
+    kind: official
+    label: 'Databricks blog: Introducing Unity Gateway Insights (November 18, 2026)'
+prediction:
+  - Unity Insights
+  - Genie Tokenomics
+  - Unity Gateway Hindsights
+source: https://docs.databricks.com/aws/en/ai-gateway/insights
+verified: '2026-11-26'

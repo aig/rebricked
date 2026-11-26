@@ -1,0 +1,43 @@
+id: serverless-rate-limits
+name: Serverless rate limits
+aliases:
+  - Serverless Compute Rate Limit
+  - rate limits on serverless compute
+  - automated compute object
+  - serverless compute size
+category: Compute / BI
+what:
+  note: A cap on how far the Spark executors of a serverless job or pipeline can autoscale - workspace admins create custom automated compute objects, give each a size from Small to 2X-Large, and any workload that uses the object gets that size as its ceiling.
+  link: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute#:~:text=A%20rate%20limit%20controls%20how%20far%20an%20automated%20workload
+fact:
+  - note: 'It limits speed, not spend: rate limits do not set a hard limit on total workload cost or the final billed amount.'
+    link: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute#:~:text=Rate%20limits%20do%20not%20set%20a%20hard%20limit%20on%20total%20workload%20cost
+  - note: The cap is per workload, not per object - two jobs that share one compute object each receive the full cap.
+    link: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute#:~:text=Two%20jobs%20that%20use%20the%20same%20compute%20object%20each%20receive%20the%20full%20cap
+  - note: Notebooks get a free pass - only automated workloads are limited, while interactive ones such as notebooks and Databricks Connect are not.
+    link: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute#:~:text=Rate%20limits%20only%20apply%20to%20automated%20workloads
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute#:~:text=Serverless%20rate%20limits%20are%20in%20Beta
+  date: '2026-11-26'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Serverless%20rate%20limits%20are%20now%20in%20Beta
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Serverless%20rate%20limits%20are%20now%20in%20Beta
+limitations:
+  note: Beta, enabled by a workspace admin with the Serverless Compute Rate Limit preview. Applies only to jobs and Lakeflow pipelines, not notebooks or Databricks Connect. It does not cap driver, REPL virtual machine, GPU, or materialized view and streaming table refresh costs, a compute object imposes no aggregate limit across the workloads that use it, and the size of a default compute object cannot be edited.
+  link: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute#:~:text=A%20compute%20object%20does%20not%20impose%20an%20aggregate%20limit%20across%20all%20workloads%20that%20use%20it
+  date: '2026-11-26'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Serverless rate limits are now in Beta (November 11, 2026)'
+prediction:
+  - Serverless Speed Limits
+  - Serverless T-shirt Sizes
+  - Serverless Budget Limits
+source: https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute
+verified: '2026-11-26'
