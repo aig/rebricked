@@ -56,7 +56,7 @@ Same count endpoint (`https://s.rebricked.org/count`) everywhere, so it is one d
 | `quiz-open` | opening the quiz |
 | `quiz-start` | starting a run |
 | `quiz-badge-created` | reaching the result screen |
-| `sponsor-click` | the sponsor card at the foot of the rail (`surface`: `app`; `to`: the sponsor) |
+| `sponsor-click` | the sponsor banner at the top of Home (`surface`: `app`; `to`: the sponsor) |
 
 ## Events from the generated pages (`INLINE_JS`)
 

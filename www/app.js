@@ -1464,8 +1464,6 @@
     const rouletteBtn = $("#roulette");
     if (rouletteBtn) rouletteBtn.addEventListener("click", () => { track("roulette"); roulette(); });
 
-    const sponsor = $(".sponsor");
-    if (sponsor) sponsor.addEventListener("click", () => track("sponsor-click", { surface: "app", to: "finopsway" }));
     // The brand logo is the other way home.
     const brand = $("#side-brand");
     if (brand) brand.addEventListener("click", () => {
@@ -2631,37 +2629,22 @@
     tlRenderedKey = "stage";
   }
 
-  // ---- "on this day" spotlight (Home) ----
+  // ---- sponsor banner (Home) ----
+  // Fills the #spotlight slot at the top of Home (it used to hold "On this month").
+  // updateHomeExtras() still owns when the slot shows. Two logos, one per theme: the white
+  // wordmark vanishes on the light panel, the ink one on the dark - CSS shows the right one.
   function renderSpotlight() {
     const el = $("#spotlight");
     if (!el) return;
-    const now = new Date();
-    const thisMonth = String(now.getMonth() + 1).padStart(2, "0");
-    // Prefer a change whose month matches this month; else the most recent one.
-    const dated = DATA.filter((d) => changedAt(d));
-    let pick =
-      dated.find((d) => (changedAt(d).split("-")[1] || "") === thisMonth) ||
-      dated.slice().sort((a, b) => dateKey(changedAt(b)).localeCompare(dateKey(changedAt(a))))[0];
-    if (!pick) { el.hidden = true; return; }
-
-    const when = changedAt(pick);
-    const yr = Number(shortYear(when));
-    const yearsAgo = now.getFullYear() - yr;
-    const ago =
-      yearsAgo <= 0 ? "this year" : `${yearsAgo} year${yearsAgo === 1 ? "" : "s"} ago`;
-    const kind = kindOf(pick);
-    const verb =
-      kind === "feature" ? "shipped" : kind === "deprecation" ? "deprecated" : "renamed";
-    // A rename's subject is the name that *went away* ("Genie Spaces was renamed"),
-    // not where it landed. Features/deprecations just name the thing itself.
-    const former = kind === "rename" ? formerNameOf(pick) : "";
-    const subject = former || currentNameOf(pick);
+    const href = "https://finopsway.com/?utm_source=rebricked&utm_medium=sponsor&utm_campaign=home-banner";
     el.innerHTML =
-      `<span class="sp-tag">On this month</span>` +
-      `<span class="sp-text"><b>${escapeHtml(subject)}</b> was ${verb} <b>${ago}</b> (${escapeHtml(fmtDate(when))}). ` +
-      `<button class="sp-link" data-id="${escapeAttr(pick.id)}">see it →</button></span>`;
-    const link = el.querySelector(".sp-link");
-    if (link) link.addEventListener("click", () => focusEntry(link.dataset.id));
+      `<a class="sp-sponsor" href="${escapeAttr(href)}" target="_blank" rel="noopener sponsored">` +
+      `<span class="sp-tag">Sponsored by</span>` +
+      `<img class="sp-logo sp-logo-ink" src="/assets/finopsway-ink.png" width="96" height="20" alt="FinOpsWay" />` +
+      `<img class="sp-logo sp-logo-white" src="/assets/finopsway.png" width="96" height="20" alt="FinOpsWay" />` +
+      `<span class="sp-text">A free browser extension that shows Databricks costs right in your workspace.</span>` +
+      `<span class="sp-link">Get it →</span></a>`;
+    el.querySelector("a").addEventListener("click", () => track("sponsor-click", { surface: "app", to: "finopsway" }));
   }
 
   // ---- brick confetti (roulette landing) ----

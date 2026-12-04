@@ -106,7 +106,7 @@ green); an announced-but-unreached stage renders "<Stage> soon" with a dashed bo
 - **Year timeline**, a stacked bar chart of changes per year, coloured by the same three buckets and
   synced live to the filter. Clicking a bar filters by year. A second lens (`tlView = "stage"`) shows
   current release maturity instead of changes over time.
-- **"On this month" spotlight**, a **random-entry roulette** with brick confetti, and a deadpan "days
+- **A sponsor banner** in the `#spotlight` slot at the top of Home, a **random-entry roulette** with brick confetti, and a deadpan "days
   since the last change" counter.
 - **The quiz**, in two modes: *Associate* (guess the current name, 5 questions) and *Professional*
   (name the feature from its definition, 10 questions). Distractors are built from real former names
