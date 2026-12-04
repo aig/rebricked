@@ -33,8 +33,8 @@ introducedAt:
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/march#:~:text=Declarative%20Feature%20Engineering%20APIs%20are%20now%20available%20in%20Beta
 limitations:
   note: Needs serverless or Databricks Runtime 17.0 ML and above plus databricks-feature-engineering 0.16.0 or later; entity columns cannot be DATE or TIMESTAMP, only a limited set of aggregation functions is supported, RequestSource takes scalar types only and no aggregations or time windows, and entity, timeseries, and request feature column names must be globally unique across all sources in a training set or serving endpoint.
-  link: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views#:~:text=Entity%20columns%20cannot%20be%20of%20type%20DATE%20or%20TIMESTAMP
-  date: '2026-08-20'
+  link: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views#:~:text=entity%20columns%20are%20also%20not%20supported
+  date: '2026-12-04'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/october
     kind: official
@@ -53,4 +53,4 @@ prediction:
   - Lakeflow Features
   - Genie Features
 source: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views
-verified: '2026-10-14'
+verified: '2026-12-04'

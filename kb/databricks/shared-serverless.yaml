@@ -14,7 +14,7 @@ fact:
   - note: Shared compute, separate brains - notebooks on the same resource share the environment and even a web terminal, but a Python variable defined in one notebook is not available in another.
     link: https://docs.databricks.com/aws/en/compute/serverless/notebooks/shared-serverless#:~:text=Python%20variables%20defined%20in%20one%20notebook%20are%20not%20available%20in%20another%20notebook
   - note: Shared, but not with you - only the user who first attaches a notebook or file to the compute can run workloads on it, so the documented way to collaborate is for everyone to clone their own copy of the repository.
-    link: https://docs.databricks.com/aws/en/compute/serverless/notebooks/shared-serverless#:~:text=Only%20the%20user%20who%20first%20attaches%20a%20notebook%20or%20file
+    link: https://docs.databricks.com/aws/en/compute/serverless/notebooks/shared-serverless#:~:text=belongs%20to%20the%20user%20who%20first%20attaches%20a%20notebook%20or%20file
   - note: The preview toggle an admin has to find is not called Shared Serverless at all - it is Project-Scoped Shared Compute, on the Previews page.
     link: https://docs.databricks.com/aws/en/compute/serverless/notebooks/shared-serverless#:~:text=Project%2DScoped%20Shared%20Compute
 status:
@@ -24,7 +24,7 @@ status:
 releases:
   - type: beta
     date: 2026-09
-    link: https://docs.databricks.com/aws/en/release-notes/product/2026/september#:~:text=Shared%20Serverless%20for%20Git%20Folders%20is%20in%20Beta
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/september#:~:text=Shared%20Serverless%20is%20in%20Beta
 from:
   date: 2026-10
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=notebooks%20and%20files%20in%20the%20same%20bundle%20can%20share%20serverless%20compute
@@ -38,7 +38,7 @@ links:
     label: 'Databricks release notes: Shared Serverless for Asset Bundles (Beta, October 22, 2026)'
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/september
     kind: official
-    label: 'Databricks release notes: Shared Serverless for Git Folders is in Beta (September 2, 2026)'
+    label: 'Databricks release notes: Shared Serverless is in Beta (September 2, 2026; the heading first read Shared Serverless for Git Folders)'
   - url: https://learn.microsoft.com/en-us/azure/databricks/compute/serverless/notebooks/shared-serverless
     kind: official
     label: 'Microsoft Learn: Use Shared Serverless for Git folders and bundles'
@@ -47,4 +47,4 @@ prediction:
   - Project Serverless
   - Lakeflow Project Compute
 source: https://docs.databricks.com/aws/en/compute/serverless/notebooks/shared-serverless
-verified: '2026-10-26'
+verified: '2026-12-04'

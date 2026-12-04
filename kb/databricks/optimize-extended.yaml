@@ -1,0 +1,46 @@
+id: optimize-extended
+name: OPTIMIZE EXTENDED
+aliases:
+  - OPTIMIZE table_name EXTENDED
+  - OPTIMIZE ... EXTENDED
+  - on-demand clustering key selection
+  - clustering recommendation
+category: Data engineering
+what:
+  note: A form of the OPTIMIZE command for proofs of concept and benchmarks - on a table with automatic liquid clustering it picks clustering keys from recent query history and clusters the table on demand, and on any other table it returns a clustering recommendation without applying it.
+  link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=Run%20representative%20queries%2C%20then%20let%20the%20command%20choose%20a%20layout%20based%20on%20your%20workload
+fact:
+  - note: It judges your workload by yesterday - key selection looks back over one day of query history by default, so the documented first step is to run your representative queries and only then the command.
+    link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=EXTENDED%20uses%20a%201%2Dday%20query%2Dhistory%20lookback%20by%20default
+  - note: It can do all that analysis and conclude you were right all along - a successful evaluation is allowed to keep the keys you already had.
+    link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=Selection%20can%20keep%20the%20existing%20keys
+  - note: Asking for advice is not free - the command runs on billable predictive optimization compute, and file compaction and statistics collection can run even when all it hands back is a recommendation.
+    link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=can%20run%20even%20when%20the%20command%20returns%20a%20recommendation
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
+  date: '2026-12-04'
+releases:
+  - type: beta
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
+introducedAt:
+  date: 2026-11
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
+limitations:
+  note: Beta, turned on by a workspace admin from the Previews page. Needs a Unity Catalog managed table with predictive optimization enabled, ownership of the table or the MODIFY privilege, and Databricks Runtime 19 or above on Databricks Runtime compute; path-based references, materialized views, and streaming tables are not supported. It cannot be combined with FULL, WHERE, ZORDER BY, or DRY RUN, and a recommendation does not replace manually selected keys or convert a partitioned table to liquid clustering.
+  link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=Path%2Dbased%20references%2C%20materialized%20views%2C%20and%20streaming%20tables%20are%20not%20supported
+  date: '2026-12-04'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+    kind: official
+    label: 'Databricks release notes: Choose clustering keys on demand with OPTIMIZE EXTENDED (Beta) (November 16, 2026)'
+  - url: https://docs.databricks.com/aws/en/tables/automatic-liquid-clustering
+    kind: official
+    label: 'Databricks docs: Automatic liquid clustering'
+prediction:
+  - OPTIMIZE EXTENDED FULL
+  - Predictive OPTIMIZE
+  - Genie Optimize
+source: https://docs.databricks.com/aws/en/tables/operations/optimize-extended
+verified: '2026-12-04'

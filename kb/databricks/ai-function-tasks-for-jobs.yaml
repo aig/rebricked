@@ -12,7 +12,7 @@ fact:
   - note: 'Skip the Table name and it names its own output table, starting with parsed, extracted or classified - and keeps that name across runs.'
     link: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/#:~:text=the%20task%20generates%20one%20that%20starts%20with
   - note: 'Strictly one at a time: start a second run while the first is still going and the newcomer fails.'
-    link: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/#:~:text=A%20task%20can%20have%20only%20one%20active%20run
+    link: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/#:~:text=the%20new%20task%20run%20fails
   - note: 'Change the labels or the fields to extract and only new inputs see it; to redo everything, you give it a new table name.'
     link: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/#:~:text=To%20apply%20them%20to%20all%20inputs%2C%20enter%20a%20new
 status:
@@ -27,9 +27,9 @@ introducedAt:
   date: 2026-11
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=You%20can%20now%20add%20AI%20Function%20tasks%20to%20your%20Databricks%20jobs
 limitations:
-  note: 'Beta, turned on from the Previews page. Only one active run per task, and all runs in a workspace share its AI Functions capacity (Databricks suggests about 20 or fewer active at once). Input tables need change data feed (and row tracking, unless you set an ID column or use a FILE column), the output schema must already exist, and changing the input or output table reprocesses every input.'
-  link: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/#:~:text=A%20task%20can%20have%20only%20one%20active%20run
-  date: '2026-11-05'
+  note: 'Beta, turned on from the Previews page. A job that contains one must set its maximum concurrent runs to 1, and all runs in a workspace share its AI Functions capacity (Databricks suggests about 20 or fewer active at once). Input tables need change data feed (and row tracking, unless you set an ID column or use a FILE column), the output schema must already exist, and changing the input or output table reprocesses every input.'
+  link: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/#:~:text=set%20the%20maximum%20concurrent%20runs%20to%201
+  date: '2026-12-04'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
     kind: official
@@ -38,4 +38,4 @@ links:
     kind: official
     label: 'Databricks docs: the ai_function_task key in Declarative Automation Bundles (Beta, November 13, 2026)'
 source: https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/
-verified: '2026-11-16'
+verified: '2026-12-04'

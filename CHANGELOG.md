@@ -9,6 +9,69 @@ shows the what. Plain, simple English: short sentences, common words, no jargon 
 and product names themselves. Some older entries have no `Why:` line - the reason was never
 recorded, and a made-up reason is worse than none.
 
+## 2026-12-04
+
+### Added
+- **Two new cards and one GA from the news of November 26 to December 4: OPTIMIZE EXTENDED,
+  Lakewatch investigations, and External knowledge sources leaving Beta.**
+
+  **Why:** a refresh of the release-notes mirror brought in the first December platform notes,
+  19 November notes that were backfilled after our last check (dated November 7 to 30), one new
+  block each on the AI/BI and Unity Gateway notes, and 18 new blog posts. Two named things with
+  their own doc pages had no card: `OPTIMIZE table_name EXTENDED` (Beta, November 16), which
+  picks clustering keys on demand, and Lakewatch investigations (Experimental, December 1),
+  which replaced the "Triage with Genie" button on alerts. External knowledge sources went GA on
+  December 3 and its setup changed (no Power BI job task, a per-connection switch instead of the
+  Previews page), but the card still said Beta. `ai_decide` went GA on November 24 and searching
+  for it found nothing. Everything else in the window changed no name and stays with its card:
+  REPLACE USING flows GA, files in volumes for Genie Agents GA, subagents in Genie Agents (Beta),
+  publishing metric views to Power BI (Beta), Data Storage in Governance Hub (Beta), GitHub
+  Copilot subscriptions in Unity Gateway, device-code login in the CLI (Beta), Excel Add-in
+  templates, a dozen Lakeflow Designer notes, and the Claude Sonnet 4.5 retirement notice.
+
+  **What:** new `active` cards `optimize-extended` (Beta, November 2026) and
+  `lakewatch-investigations` (introduced December 2026; no `releases`, because Experimental is
+  not one of the four maturity stages, and the limitation says so). Both are wired into `NAV`
+  under Catalog. `external-knowledge-sources` now has a `ga` stage for December 2026, a status
+  link to the GA note, and limitations rewritten from the current page. `ai-functions` gains the
+  `ai_decide` alias and a link to its GA note. Three things were looked at and left out on
+  purpose. The Unity Gateway docs now title the service-policy pages "Guardrails for AI
+  services", but the same pages say a service policy is how you enforce a guardrail and the
+  preview is still called Unity Gateway Service Policies, so this is not recorded as a rename.
+  Query Performance Insights is called GA in a November 30 blog post, but no release note dates
+  its launch, so it has no card yet. Marketplace skills, incremental rewind for pipelines, and
+  query-time joins for metric views are blog-only features of things that already have cards.
+
+### Fixed
+- **35 citations on 23 cards pointed at text that is no longer on the page, and several of
+  them hid a claim that had stopped being true.**
+
+  **Why:** `check_anchors.py` on the 80 cards that cite a page the refresh changed found 35 dead
+  quotes. Most were rewording, but some were real changes. The AI Functions runtime cutoff moved
+  from January 2027 to February 1, 2027. Discover subdomains now nest five levels deep, not one.
+  Genie Migrate now has four stages and covers three of them, with data validation in Beta. The
+  Agent Runtime page no longer states the 1 to 5 instance range itself and points to Databricks
+  Apps horizontal scaling. AI Runtime added the RTX PRO 6000 accelerator. Unity Catalog wikis
+  now cover views, materialized views, and metric views as well as tables. The Genie Agent MCP
+  server can now continue a conversation if you pass back the `conversation_id`. The Unity
+  Catalog secrets page dropped its SQL warehouse rules and now states UDF requirements
+  (environment version 6, Databricks Runtime 19). The MySQL gateway-based connector is closed
+  to new customers. The September note "Shared Serverless for Git Folders is in Beta" was
+  reworded to "Shared Serverless is in Beta".
+
+  **What:** new quotes, and where needed new wording, on `agent-mode`, `agent-runtime`,
+  `ai-function-tasks-for-jobs`, `ai-functions`, `ai-runtime`, `declarative-feature-engineering`,
+  `discover`, `external-knowledge-sources`, `files-api-3-0`, `genie-agent-mcp-server`,
+  `genie-migrate`, `genie-one`, `genie-search`, `git-folder-serverless`, `shared-serverless`,
+  `model-services`, `unity-gateway`, `mysql-connector`, `secrets-in-unity-catalog`,
+  `unity-ai-gateway`, `unity-catalog-skills`, `unity-gateway-skills`, and `unity-catalog-wikis`.
+  Each has `verified` set to today, and the `status` or `limitations` date moved where that
+  field was rechecked. The model service limits and the GovCloud note moved to the
+  `create-model-services` page, and the Genie One compliance note moved to `enable-genie-one`,
+  so those links changed page as well as quote. All 82 cards now pass `check_anchors.py`. A full
+  sweep of every card still reports 96 dead quotes on about 50 cards outside this window and on
+  one guide. They are not fixed here and need their own pass.
+
 ## 2026-11-26
 
 ### Added

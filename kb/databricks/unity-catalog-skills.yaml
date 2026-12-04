@@ -7,8 +7,8 @@ what:
   note: Unity Catalog securable that holds an agent skill, so a team publishes the skill once and governs who can discover, use, and update it with the same grants, tags, and audit that protect its tables.
   link: https://docs.databricks.com/aws/en/agents/uc-skills/#:~:text=a%20skill%20is%20a%20first%2Dclass%20Unity%20Catalog%20securable
 fact:
-  - note: 'The first-class, three-level-namespace, fully governed securable is, on disk, a folder with a Markdown file in it: "A skill is just a folder."'
-    link: https://docs.databricks.com/aws/en/agents/uc-skills/create-share-uc-skills#:~:text=A%20skill%20is%20just%20a%20folder%3A%20a%20SKILL.md%20file%20with%20instructions%2C%20plus%20any%20supporting%20files%20the%20agent%20should%20read
+  - note: 'The first-class, three-level-namespace, fully governed securable is, on disk, a folder with a Markdown file in it: "A skill is a folder."'
+    link: https://docs.databricks.com/aws/en/agents/uc-skills/create-share-uc-skills#:~:text=plus%20any%20supporting%20files%20the%20agent%20should%20read
   - note: Skills got a securable type of their own but no privileges of their own - you share one by granting READ VOLUME, because a skill keeps its contents in managed storage much like a volume does.
     link: https://docs.databricks.com/aws/en/ai-gateway/govern-skills#:~:text=you%20govern%20them%20with%20the%20volume%20privileges
   - note: The notebook Databricks ships for syncing a Git repo of skills into a schema creates and updates but never deletes, so a skill you delete from the repo carries on existing in the catalog until someone drops it by hand.
@@ -48,4 +48,4 @@ prediction:
   - Genie Skills
   - Agent Bricks Skills
 source: https://docs.databricks.com/aws/en/agents/uc-skills/
-verified: '2026-09-27'
+verified: '2026-12-04'

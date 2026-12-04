@@ -15,15 +15,15 @@ fact:
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/august#:~:text=create%20a%20Python%20project%2C%20add%20dependencies%2C%20and%20sync%20its%20environment
 status:
   value: renamed
-  link: https://docs.databricks.com/aws/en/compute/serverless/notebooks/git-folder-serverless#:~:text=Shared%20Serverless%20for%20Git%20Folders
-  date: '2026-10-26'
+  link: https://docs.databricks.com/aws/en/compute/serverless/notebooks/git-folder-serverless#:~:text=With%20Shared%20Serverless
+  date: '2026-12-04'
 releases:
   - type: beta
     date: 2026-09
-    link: https://docs.databricks.com/aws/en/release-notes/product/2026/september#:~:text=Shared%20Serverless%20for%20Git%20Folders%20is%20in%20Beta
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/september#:~:text=Shared%20Serverless%20is%20in%20Beta
 from:
   date: 2026-09
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/september#:~:text=Shared%20Serverless%20for%20Git%20Folders%20is%20in%20Beta
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/september#:~:text=Shared%20Serverless%20is%20in%20Beta
 to:
   date: 2026-10
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=notebooks%20and%20files%20in%20the%20same%20bundle%20can%20share%20serverless%20compute
@@ -41,4 +41,4 @@ prediction:
   - Git Folder Compute
   - Serverless Projects
 source: https://docs.databricks.com/aws/en/compute/serverless/notebooks/git-folder-serverless
-verified: '2026-10-26'
+verified: '2026-12-04'

@@ -9,8 +9,8 @@ what:
   note: The Databricks tool for migrating workloads from existing data warehouses and ETL tools - built on Genie Code, it converts SQL from dialects such as T-SQL, Snowflake, Redshift, Oracle, BigQuery, and Teradata (plus Informatica PowerCenter exports, in Beta) into Databricks SQL queries, notebooks, or Lakeflow pipelines, tracked file by file in a migration project.
   link: https://docs.databricks.com/aws/en/migration/genie-migrate/#:~:text=Genie%20Migrate%20is%20the%20Databricks%20tool%20for%20migrating%20workloads%20from%20existing%20data%20warehouses
 fact:
-  - note: It handles two of a migration's three stages - assessment and conversion - and for the third, actually moving the data, the docs point you somewhere else.
-    link: https://docs.databricks.com/aws/en/migration/genie-migrate/#:~:text=Genie%20Migrate%20covers%20the%20assessment%20and%20conversion%20stages
+  - note: It handles three of a migration's four stages - assessment, conversion, and (in Beta) data validation - and for the one in between, actually moving the data, the docs point you somewhere else.
+    link: https://docs.databricks.com/aws/en/migration/genie-migrate/#:~:text=Genie%20Migrate%20covers%20the%20assessment%2C%20conversion%2C%20and%20data%20validation
   - note: 'It has an appetite limit: each run converts up to 500 files, and if you queue more, the rest wait for you to start the conversion again.'
     link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=Each%20run%20converts%20up%20to%20500%20files
   - note: 'The pipelines it generates carry a souvenir: each one is named after the project and group, and the documented example name still ends in a "Lakebridge" tag.'
@@ -34,9 +34,9 @@ occasion:
   link: https://www.databricks.com/blog/genie-migrate-for-lakehouse-generally-available#:~:text=Genie%20Migrate%20for%20Lakehouse%20is%20now%20Generally%20Available
   note: Launch blog post (GA), November 12, 2026
 limitations:
-  note: The DBSQL target is GA; the Notebooks target, project analysis and lineage, and Informatica PowerCenter conversion are in Beta and need a workspace admin to turn on Migration Projects Experimental Features, as does the Lakeflow pipelines target, which is for T-SQL projects only. Each run converts up to 500 files and files from up to 10 groups, and Informatica IDMC and IICS are not supported.
+  note: The DBSQL target is GA; the Notebooks target, project analysis and lineage, Informatica PowerCenter conversion, and Data Validation (SQL Server and Azure Synapse sources) are in Beta and need a workspace admin to turn on Migration Projects Experimental Features, as does the Lakeflow pipelines target, which is for T-SQL projects only. Each run converts up to 500 files and files from up to 10 groups, and Informatica IDMC and IICS are not supported.
   link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=Each%20run%20converts%20up%20to%20500%20files
-  date: '2026-11-26'
+  date: '2026-12-04'
 links:
   - url: https://docs.databricks.com/aws/en/migration/genie-migrate/convert
     kind: official
@@ -55,4 +55,4 @@ prediction:
   - Genie Relocate
   - Unity Migrate
 source: https://docs.databricks.com/aws/en/migration/genie-migrate/
-verified: '2026-11-26'
+verified: '2026-12-04'

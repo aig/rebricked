@@ -34,8 +34,8 @@ occasion:
   note: Renamed from Genie to Genie One, June 9, 2026
 limitations:
   note: Workspaces using the compliance security profile are excluded from account-level Genie One aggregation, and account-level Genie One may process Databricks-generated metadata in the US, so it should be disabled if compliance policies prohibit US metadata transmission.
-  link: https://docs.databricks.com/aws/en/genie-one/genie#:~:text=workspaces%20with%20the%20compliance%20security%20profile%20enabled
-  date: '2026-08-20'
+  link: https://docs.databricks.com/aws/en/genie-one/enable-genie-one#:~:text=workspaces%20with%20the%20compliance%20security%20profile%20enabled
+  date: '2026-12-04'
 links:
   - url: https://www.databricks.com/blog/introducing-genie-one-genie-ontology-and-genie-agents
     kind: community
@@ -48,4 +48,4 @@ prediction:
   - Genie One Prime
   - Databricks Two
 source: https://docs.databricks.com/aws/en/genie-one/genie
-verified: '2026-09-10'
+verified: '2026-12-04'

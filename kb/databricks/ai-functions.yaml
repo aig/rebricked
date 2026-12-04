@@ -8,6 +8,7 @@ aliases:
   - ai_classify
   - ai_parse_document
   - ai_generate_text
+  - ai_decide
   - AI Functions REST API
 category: AI / ML
 what:
@@ -35,9 +36,9 @@ introducedAt:
   date: 2023-04
   link: https://www.databricks.com/blog/2023/04/18/introducing-ai-functions-integrating-large-language-models-databricks-sql.html#:~:text=announce%20the%20public%20preview%20of%20AI%20Functions
 limitations:
-  note: Not available on Classic SQL warehouses; Databricks Runtime 15.4 LTS or above is required today (18.2 or above recommended), and from January 2027 SQL calls on runtimes below 17.3 LTS return an error - the AI Functions REST API and ai_similarity are unaffected. Beta members carry their own hard caps - ai_transcribe accepts at most 1 hour of audio and a 512 MB file per call and does not transcribe video; ai_search takes up to 10 knowledge sources per call and a 4,000-character instructions argument.
+  note: Not available on Classic SQL warehouses; Databricks Runtime 15.4 LTS or above is required today (18.2 or above recommended), and from February 1, 2027 SQL calls on runtimes below 17.3 LTS return an error - the AI Functions REST API, vector_search, and the predictive functions such as ai_forecast are unaffected. Beta members carry their own hard caps - ai_transcribe accepts at most 1 hour of audio and a 512 MB file per call and does not transcribe video; ai_search takes up to 10 knowledge sources per call and a 4,000-character instructions argument.
   link: https://docs.databricks.com/aws/en/large-language-models/ai-functions#:~:text=AI%20Functions%20are%20not%20available%20on%20Classic%20SQL%20warehouses
-  date: '2026-11-09'
+  date: '2026-12-04'
 links:
   - url: https://www.databricks.com/blog/2023/04/18/introducing-ai-functions-integrating-large-language-models-databricks-sql.html
     kind: official
@@ -51,9 +52,12 @@ links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/august#:~:text=ai_search%20function%20%28Beta%29
     kind: official
     label: 'Databricks release notes: ai_search function (Beta, August 7, 2026) and ai_transcribe function (Beta, August 29, 2026)'
-  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Starting%20in%20January%202027
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Starting%20on%20February%201%2C%202027
     kind: official
-    label: 'Databricks release notes: Upcoming removal of AI Functions support on runtimes below 17.3 LTS (November 5, 2026)'
+    label: 'Databricks release notes: Upcoming removal of AI Functions support on runtimes below 17.3 LTS (November 5, 2026; the cutoff was first given as January 2027 and now reads February 1, 2027)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Evaluate%20text%20or%20structured%20data%20to%20return%20probabilities%2C%20choices%2C%20and%20scores
+    kind: official
+    label: 'Databricks release notes: ai_decide is now generally available (November 24, 2026)'
   - url: https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query
     kind: official
     label: 'Databricks SQL reference: ai_query function - the general-purpose member, GA since June 15, 2026'
@@ -65,4 +69,4 @@ prediction:
   - Lakeflow AI Functions
   - Agent Bricks Functions
 source: https://docs.databricks.com/aws/en/large-language-models/ai-functions
-verified: '2026-11-09'
+verified: '2026-12-04'

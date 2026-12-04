@@ -32,8 +32,8 @@ introducedAt:
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/june#:~:text=using%20model%20services%2C%20currently%20in%20Beta
 limitations:
   note: Model services cannot be created or managed with SQL, cannot be discovered with only the BROWSE privilege, and are not covered by global search.
-  link: https://docs.databricks.com/aws/en/ai-gateway/model-services#:~:text=Creating%20and%20managing%20model%20services%20with%20SQL
-  date: '2026-09-06'
+  link: https://docs.databricks.com/aws/en/ai-gateway/create-model-services#:~:text=Creating%20and%20managing%20model%20services%20with%20SQL
+  date: '2026-12-04'
 links:
   - url: https://docs.databricks.com/aws/en/ai-gateway/model-services
     kind: official
@@ -52,4 +52,4 @@ prediction:
   - Governed endpoints
   - Model securables
 source: https://docs.databricks.com/aws/en/release-notes/product/2026/june
-verified: '2026-09-06'
+verified: '2026-12-04'

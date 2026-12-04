@@ -15,8 +15,8 @@ fact:
     link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=conversations%20sent%20via%20Genie%20Agents
 status:
   value: active
-  link: https://docs.databricks.com/aws/en/agents/mcp-tools/genie-agent#:~:text=is%20a%20Databricks%20managed%20MCP%20server
-  date: '2026-08-20'
+  link: https://docs.databricks.com/aws/en/agents/mcp-tools/genie-agent#:~:text=The%20Genie%20Agent%20MCP%20server%20lets%20an%20agent%20query%20a%20single
+  date: '2026-12-04'
 releases:
   - type: beta
     date: 2025-06
@@ -32,9 +32,9 @@ occasion:
   link: https://www.databricks.com/blog/mosaic-ai-announcements-data-ai-summit-2025#:~:text=with%20the%20launch%20of%20Databricks-hosted%20MCP%20servers%20for%20UC%20functions%2C%20Genie%2C%20and%20AI%20Search
   note: Data + AI Summit 2025 (managed MCP servers, beta)
 limitations:
-  note: Read-only, so it queries data and never writes to your tables, and it passes no conversation history to the Genie API, so each turn starts cold unless you wrap it in a multi-agent system.
-  link: https://docs.databricks.com/aws/en/agents/mcp-tools/genie-agent#:~:text=No%20conversation%20history
-  date: '2026-08-20'
+  note: Read-only, so it queries data and never writes to your tables, and it passes no conversation history to the Genie API on its own, so each call starts a new conversation unless you hand back the conversation_id from the previous response.
+  link: https://docs.databricks.com/aws/en/agents/mcp-tools/genie-agent#:~:text=No%20automatic%20conversation%20history
+  date: '2026-12-04'
 links:
   - url: https://www.databricks.com/blog/announcing-managed-mcp-servers-unity-catalog-and-mosaic-ai-integration
     kind: official
@@ -43,4 +43,4 @@ prediction:
   - Genie Agent Protocol Server
   - Managed Genie Tool Server
 source: https://docs.databricks.com/aws/en/agents/mcp-tools/genie-agent
-verified: '2026-09-20'
+verified: '2026-12-04'

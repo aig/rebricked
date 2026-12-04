@@ -27,9 +27,9 @@ introducedAt:
   date: 2026-11
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Unity%20Catalog%20wikis%20are%20in%20Beta
 limitations:
-  note: Beta, enabled by account admins from the account console Previews page. Tables only - no wikis on columns, schemas, catalogs, or other securable objects - and one wiki per table. Not available in GovCloud regions, no customer-managed key encryption, and Databricks says not to put PII or regulated data in a wiki.
-  link: https://docs.databricks.com/aws/en/uc-semantics/wikis#:~:text=Wikis%20are%20available%20only%20on%20tables
-  date: '2026-11-09'
+  note: Beta, enabled by account admins from the account console Previews page. Tables, views, materialized views, and metric views only - no wikis on columns, schemas, catalogs, or other securable objects, nor on anything shared through OpenSharing - and one wiki per table. Not available in GovCloud regions, no customer-managed key encryption, and Databricks says not to put PII or regulated data in a wiki.
+  link: https://docs.databricks.com/aws/en/uc-semantics/wikis#:~:text=Wikis%20on%20columns%2C%20schemas%2C%20catalogs%2C%20and%20other%20securable%20objects%20aren%27t%20supported
+  date: '2026-12-04'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Unity%20Catalog%20wikis%20are%20in%20Beta
     kind: official
@@ -42,4 +42,4 @@ prediction:
   - Unity Catalog Pages for Tables
   - Lakehouse Encyclopedia
 source: https://docs.databricks.com/aws/en/uc-semantics/wikis
-verified: '2026-11-09'
+verified: '2026-12-04'

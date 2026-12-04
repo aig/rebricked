@@ -10,7 +10,7 @@ fact:
   - note: 'You do not get a chat reply, you get a written report: citations, visualizations and supporting tables included.'
     link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=a%20report%20that%20includes%20citations%2C%20visualizations%2C%20and%20supporting%20tables
   - note: 'It is the mode that reads the files: attach unstructured documents sitting in a Unity Catalog volume and it will answer questions about those too, not just about tables.'
-    link: https://docs.databricks.com/aws/en/genie-agents/concepts#:~:text=answer%20questions%20about%20the%20unstructured%20files%20in%20Unity%20Catalog%20volumes
+    link: https://docs.databricks.com/aws/en/genie-agents/concepts#:~:text=including%20unstructured%20files%20in%20Unity%20Catalog%20volumes
   - note: Impatience is a documented feature - if the reasoning is dragging on, click Answer now and it stops thinking and answers from whatever context it has gathered so far.
     link: https://docs.databricks.com/aws/en/genie-agents/talk-to-genie#:~:text=to%20stop%20the%20reasoning%20and%20get%20an%20answer%20based%20on%20the%20context%20gathered%20so%20far
 status:
@@ -35,12 +35,12 @@ occasion:
   link: https://www.databricks.com/blog/introducing-genie-agent-mode#:~:text=We%20are%20excited%20to%20introduce%20Agent%20mode%20in%20Genie%20spaces
   note: Launch blog post (Introducing Genie Agent Mode)
 limitations:
-  note: Americas, Europe, Australia, New Zealand and Japan workspaces can use it as is; every other region can only use it if cross-Geo processing is enabled.
-  link: https://docs.databricks.com/aws/en/genie-agents/concepts#:~:text=Available%20only%20if%20cross%2DGeo%20is%20enabled
-  date: '2026-08-20'
+  note: Availability follows the workspace Geo - Americas, Asia, Australia and New Zealand, Europe, and India workspaces can use it as is, while Mainland China and Middle East and Africa workspaces can only use it if cross-Geo processing is enabled.
+  link: https://docs.databricks.com/aws/en/resources/designated-services#:~:text=This%20feature%20is%20only%20available%20when%20you
+  date: '2026-12-04'
 prediction:
   - Deep Agent mode
   - Genie Research mode
   - Agentic mode
 source: https://docs.databricks.com/aws/en/genie-agents/concepts
-verified: '2026-09-20'
+verified: '2026-12-04'

@@ -33,9 +33,9 @@ introducedAt:
   date: 2026-02
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/february#:~:text=The%20Discover%20page%20provides%20a%20centralized%20interface
 limitations:
-  note: Subdomains support only one level of nesting and must be created and managed from a workspace-level Manage Discover page (no account-level subdomain management yet). Domains and subdomains combined are capped at 300 per account, a fixed limit.
-  link: https://docs.databricks.com/aws/en/uc-semantics/domains#:~:text=Subdomains%20support%20only%20one%20level%20of%20nesting
-  date: '2026-10-09'
+  note: Subdomains nest up to five levels deep and must be created and managed from a workspace-level Manage Discover page (no account-level subdomain management yet). Domains and subdomains combined are capped at 300 per account, a fixed limit.
+  link: https://docs.databricks.com/aws/en/uc-semantics/domains#:~:text=Account%2Dlevel%20subdomain%20management%20is%20not%20available%20in%20this%20release
+  date: '2026-12-04'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/february
     kind: official
@@ -54,4 +54,4 @@ prediction:
   - Unity Marketplace
   - Databricks Atlas
 source: https://docs.databricks.com/aws/en/discover/discover-page
-verified: '2026-10-09'
+verified: '2026-12-04'

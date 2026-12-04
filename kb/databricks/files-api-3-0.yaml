@@ -8,12 +8,12 @@ aliases:
 category: Data governance
 what:
   note: The 3.0 version of the Files API, the HTTP API for reading, writing, listing and deleting files in Unity Catalog volumes, adding multipart uploads for files larger than 5000 MiB and conditional requests on a file's ETag or Last-Modified time.
-  link: https://docs.databricks.com/aws/en/volumes/files-api/versions#:~:text=The%20Files%20API%20has%20two%20versions
+  link: https://docs.databricks.com/aws/en/volumes/files-api/versions#:~:text=Use%20the%20Files%20API%20to%20read%2C%20write%2C%20list%2C%20and%20delete%20files%20and%20directories%20by%20path
 fact:
   - note: It moves house - 3.0 answers at /api/3.0/fs on your workspace's regional hostname rather than the usual workspace hostname, which brings network requirements of its own.
     link: https://docs.databricks.com/aws/en/volumes/files-api/versions#:~:text=regional%20hostname
-  - note: Deleting a file that does not exist now succeeds - DELETE is idempotent and returns 204 No Content, unless you send If-Match with an asterisk to get your 404 back.
-    link: https://docs.databricks.com/aws/en/volumes/files-api/versions#:~:text=idempotent
+  - note: Deleting a file that does not exist now succeeds - a plain DELETE returns 204 No Content, unless you send If-Match with an asterisk to get your 404 back.
+    link: https://docs.databricks.com/aws/en/volumes/files-api/versions#:~:text=succeeds%20even%20if%20the%20file%20doesn%27t%20exist
 status:
   value: active
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/october#:~:text=Files%20API%203.0%20is%20in
@@ -40,4 +40,4 @@ prediction:
   - Files API 4.0
   - Volumes API
 source: https://docs.databricks.com/aws/en/volumes/files-api/
-verified: '2026-10-26'
+verified: '2026-12-04'
