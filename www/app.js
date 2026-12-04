@@ -92,24 +92,26 @@
       { label: "Marketplace", icon: "marketplace" },
       { label: "Apps", icon: "apps", ids: ["databricks-apps", "genie-app-builder", "lakehouse-apps"] },
     ]},
-    { label: "SQL", items: [
-      { label: "SQL Editor", icon: "sqlEditor", ids: ["databricks-sql", "sql-analytics", "legacy-sql-editor", "new-sql-editor", "spatial-sql"] },
-      { label: "Queries", icon: "queries" },
+    { label: "Analytics", items: [
       { label: "Dashboards", icon: "dashboards", ids: ["ai-bi-dashboards", "lakeview-dashboards", "legacy-dashboards", "databricks-sql-dashboards"] },
       { label: "Genie Agents", icon: "genie", ids: ["genie-agents", "genie-spaces", "genie-one", "genie", "databricks-one", "genie-code", "genie-code-cli", "genie-ontology", "genie-search", "external-knowledge-sources", "databricks-genie-app-for-slack", "databricks-genie-app-in-microsoft-teams", "genie-one-desktop-app", "genie-one-chrome-extension", "artifacts-in-genie-one", "databricks-genie-plugins","databricks-assistant", "agent-mode", "research-agent", "partner-powered-ai-features"] },
       { label: "Alerts", icon: "alerts", ids: ["legacy-sql-alerts", "databricks-sql-alerts"] },
+      { label: "Visual Data Prep", icon: "dataprep", ids: ["lakeflow-designer"] },
+    ]},
+    { label: "Lakehouse", items: [
+      { label: "SQL Editor", icon: "sqlEditor", ids: ["databricks-sql", "sql-analytics", "legacy-sql-editor", "new-sql-editor", "spatial-sql"] },
+      { label: "Queries", icon: "queries" },
       { label: "Query History", icon: "history" },
       { label: "SQL Warehouses", icon: "warehouse", ids: ["sql-warehouse", "sql-endpoint", "databricks-odbc-driver", "simba-spark-odbc-driver", "databricks-jdbc-driver", "simba-jdbc-driver", "databricks-excel-add-in", "lakehouse-real-time", "default-warehouse", "databricks-connector-for-google-sheets", "query-tags", "serverless-sql-warehouses"] },
     ]},
     { label: "Data Engineering", items: [
       { label: "Runs", icon: "runs" },
       { label: "Data Ingestion", icon: "ingestion", ids: ["lakeflow-connect", "query-based-connectors", "community-connectors", "custom-connectors", "1password-event-logs-connector", "aha-connector", "akamai-waf-connector", "amplitude-connector", "anaplan-connector", "anthropic-connector", "anysphere-audit-logs-connector", "anysphere-organization-connector", "asana-connector", "atlassian-audit-logs-connector", "box-audit-logs-connector", "celigo-connector", "confluence-connector", "crowdstrike-falcon-event-stream-connector", "github-connector", "gitlab-connector", "glean-connector", "gmail-connector", "google-ads-connector", "google-analytics-aggregated-connector", "google-analytics-raw-data-connector", "google-drive-connector", "google-search-console-connector", "google-workspace-connector", "hubspot-connector", "jira-connector", "meta-ads-connector", "microsoft-365-unified-audit-logs-connector", "microsoft-dynamics-365-connector", "microsoft-graph-logs-connector", "microsoft-sql-server-connector", "monday-com-connector", "mysql-connector", "netskope-logs-connector", "netsuite-connector", "notion-connector", "okta-connector", "okta-system-logs-connector", "openai-connector", "oracle-eloqua-connector", "outlook-connector", "pagerduty-connector", "pendo-connector", "postgresql-connector", "productboard-connector", "quickbooks-connector", "rabbitmq-connector", "reddit-ads-connector", "salesforce-connector", "salesforce-marketing-cloud-connector", "sendgrid-connector", "servicenow-connector", "sharepoint-connector", "shopify-connector", "smartsheet-connector", "square-connector", "strac-connector", "surveymonkey-connector", "tiktok-ads-connector", "veeva-vault-connector", "verkada-connector", "wiz-audit-logs-connector", "workday-activity-logging-connector", "workday-hcm-connector", "workday-reports-connector", "workiva-connector", "xero-connector", "zendesk-support-connector", "zip-connector", "zoho-books-connector", "zerobus-ingest", "auto-loader", "partner-connect", "copy-into"] },
-      { label: "Visual Data Prep", icon: "dataprep", ids: ["lakeflow-designer"] },
     ]},
     { label: "AI/ML", items: [
       { label: "Playground", icon: "playground" },
       { label: "Agents", icon: "agents", ids: ["databricks-ai-search", "databricks-vector-search", "mosaic-ai-vector-search", "agent-bricks", "custom-agents", "mosaic-ai-agent-framework", "information-extraction", "knowledge-assistant", "classification", "custom-llm", "supervisor-agent", "agent-bricks-multi-agent-supervisor", "databricks-managed-mcp-servers", "genie-one-mcp-server", "genie-agent-mcp-server", "ai-search-mcp-server", "databricks-sql-mcp-server", "unity-catalog-functions-mcp-server", "omnigent", "ai-functions", "mlflow-tracing", "managed-warehouse-for-mlflow", "databricks-document-intelligence", "customerlake", "ai-playground", "agent-inference-tables", "agent-bricks-cli", "agent-runtime", "supervisor-api", "managed-agent-memory", "managed-agent-sessions"] },
-      { label: "Unity Gateway", icon: "gateway", ids: ["unity-gateway", "unity-gateway-insights", "unity-ai-gateway", "ai-gateway", "model-services"] },
+      { label: "AI Gateway", icon: "gateway", ids: ["unity-gateway", "unity-gateway-insights", "unity-ai-gateway", "ai-gateway", "model-services"] },
       { label: "Experiments", icon: "experiments" },
       { label: "Features", icon: "features", ids: ["workspace-feature-store", "feature-engineering-in-unity-catalog", "declarative-feature-engineering", "databricks-online-feature-stores", "databricks-online-tables"] },
       { label: "Models", icon: "models", ids: ["workspace-model-registry", "models-in-unity-catalog", "automl", "hyperopt", "horovodrunner", "mleap-ml-model-export", "managed-mlflow"] },

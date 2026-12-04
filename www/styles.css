@@ -259,12 +259,13 @@ body {
 
 /* nav groups + items */
 .nav-group-label {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  /* Sentence case at near-item size, like the console's own group labels, with the console's
+     gaps: a wide break above the label, a short one between it and its first item. */
+  font-size: 12.5px;
+  line-height: 18px;
   color: var(--rail-muted);
-  padding: 14px 12px 6px;
-  font-weight: 600;
+  padding: 22px 12px 7px;
+  font-weight: 400;
 }
 
 .nav-item {

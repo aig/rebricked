@@ -11,6 +11,31 @@ recorded, and a made-up reason is worse than none.
 
 ## 2026-12-04
 
+### Changed
+- **The rail's groups, order, and spacing now match the current Databricks console.**
+
+  **Why:** the console regrouped its sidebar. It now has Analytics, Lakehouse, Data Engineering,
+  and AI/ML, with sentence-case group labels and a wider break above each one. Our rail still
+  showed the old SQL group, uppercase labels, and tighter gaps, so the homage named a console
+  that no longer exists.
+
+  **What:** `NAV` in `app.js` replaces the SQL group with Analytics (Dashboards, Genie Agents,
+  Alerts, Visual Data Prep) and Lakehouse (SQL Editor, Queries, Query History, SQL Warehouses);
+  Data Engineering keeps Runs and Data Ingestion. The "Unity Gateway" section is labelled
+  "AI Gateway", as the console labels it; its ids are unchanged. Apps and Training stay, though
+  the console rail does not show them, because their entries need a section to be reachable
+  from. `.nav-group-label` in `styles.css` is now sentence case at 12.5px with the console's
+  gaps. No ids moved between sections, so nothing changes for anyone adding an entry.
+
+- **The About page now reaches the authors sooner.**
+
+  **Why:** seven stacked text sections made the author cards feel buried below a long
+  introductory page.
+
+  **What:** the About page now uses one short lead plus compact sections for the catalog,
+  sourcing, and corrections. The guides, quiz, RSS, Snowflake edition, and other links remain
+  available through the existing site navigation.
+
 ### Added
 - **Two new cards and one GA from the news of November 26 to December 4: OPTIMIZE EXTENDED,
   Lakewatch investigations, and External knowledge sources leaving Beta.**
