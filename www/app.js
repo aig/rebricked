@@ -1393,7 +1393,7 @@
     if (!el) return;
     const latest = DATA.map((d) => d.verified).filter(Boolean).sort().pop();
     if (latest) {
-      el.textContent = `Accurate as of ${latest} - the last time we checked. Given the subject, it may already be wrong.`;
+      el.textContent = `Accurate as of ${latest}. Given the subject, it may already be wrong.`;
     }
   }
 

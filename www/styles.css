@@ -264,7 +264,7 @@ body {
   font-size: 12px;
   line-height: 18px;
   color: var(--rail-muted);
-  padding: 17px 12px 4px;
+  padding: 22px 12px 7px;
   font-weight: 400;
 }
 
@@ -273,8 +273,8 @@ body {
   align-items: center;
   gap: 11px;
   width: 100%;
-  /* 5 + 18 + 5 = the console's 28px row */
-  padding: 5px 12px;
+  /* 7 + 18 + 7 = the console's 32px row */
+  padding: 7px 12px;
   border: none;
   border-radius: 7px;
   background: transparent;
@@ -313,6 +313,14 @@ body {
   width: 3px;
   border-radius: 0 3px 3px 0;
   background: var(--accent);
+}
+
+.nav-item .ic-wrap {
+  /* Without this the wrapper is a text line holding an inline svg: the icon sits on the
+     baseline, the line grows ~5px for the descender, and every row is taller than its
+     padding says. Flex makes the wrapper exactly the icon's 18px. */
+  display: flex;
+  flex: 0 0 18px;
 }
 
 .nav-item .ic {
