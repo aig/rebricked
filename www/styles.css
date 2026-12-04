@@ -1955,18 +1955,17 @@ mark {
   text-decoration: none;
 }
 
+/* The wordmark is white, so it carries its own dark chip - the same in both themes. */
 .sp-logo {
+  display: flex;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #0E1116;
+}
+
+.sp-logo img {
   display: block;
   height: auto;
-}
-
-.sp-logo-white,
-:root[data-theme="dark"] .sp-logo-ink {
-  display: none;
-}
-
-:root[data-theme="dark"] .sp-logo-white {
-  display: block;
 }
 
 .sp-sponsor:hover .sp-link {

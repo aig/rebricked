@@ -2629,8 +2629,9 @@
 
   // ---- sponsor banner (Home) ----
   // Fills the #spotlight slot at the top of Home (it used to hold "On this month").
-  // updateHomeExtras() still owns when the slot shows. Two logos, one per theme: the white
-  // wordmark vanishes on the light panel, the ink one on the dark - CSS shows the right one.
+  // updateHomeExtras() still owns when the slot shows. The logo is the white wordmark on
+  // its own dark chip, so it reads the same in both themes (the ink variant of the file has
+  // no visible "S" on a light panel).
   function renderSpotlight() {
     const el = $("#spotlight");
     if (!el) return;
@@ -2638,8 +2639,7 @@
     el.innerHTML =
       `<a class="sp-sponsor" href="${escapeAttr(href)}" target="_blank" rel="noopener sponsored">` +
       `<span class="sp-tag">Sponsored by</span>` +
-      `<img class="sp-logo sp-logo-ink" src="assets/finopsway-ink.png" width="96" height="20" alt="FinOpsWay" />` +
-      `<img class="sp-logo sp-logo-white" src="assets/finopsway.png" width="96" height="20" alt="FinOpsWay" />` +
+      `<span class="sp-logo"><img src="assets/finopsway.png" width="96" height="20" alt="FinOpsWay" /></span>` +
       `<span class="sp-text">A free browser extension that shows Databricks costs right in your workspace.</span>` +
       `<span class="sp-link">Get it →</span></a>`;
     el.querySelector("a").addEventListener("click", () => track("sponsor-click", { surface: "app", to: "finopsway" }));

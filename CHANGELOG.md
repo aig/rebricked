@@ -39,8 +39,8 @@ recorded, and a made-up reason is worse than none.
   page for a line few readers acted on.
 
   **What:** in the app, `renderSpotlight()` in `app.js` now fills the `#spotlight` slot with the
-  sponsor banner: label, FinOpsWay logo (`www/assets/finopsway.png` on dark,
-  `finopsway-ink.png` on light), one line saying what it is, linking to finopsway.com with UTM
+  sponsor banner: label, FinOpsWay logo (`www/assets/finopsway.png`, the white wordmark on its own dark chip so it
+  reads the same in both themes), one line saying what it is, linking to finopsway.com with UTM
   tags and `rel="sponsored"`. The rail foot in `index.html` is gone. The generated Databricks
   pages have no Home slot, so `render_rail()` in `build_badges.py` shows a `.sponsor` card at
   the rail foot instead of the old dot legend. Both fire a new `sponsor-click` event. The
