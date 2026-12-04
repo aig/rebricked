@@ -251,7 +251,7 @@ def render_rail(active=None):
         '<path d="M12 5v14M5 12h14" /></svg><span>New</span></a>'
         f'<nav class="nav" aria-label="Databricks navigation">{"".join(groups)}</nav>'
         # The sponsor slot. Same markup as index.html's rail foot - keep the two in step.
-        '<div class="side-foot"><a class="sponsor" href="https://finopsway.com/?utm_source=rebricked&amp;utm_medium=referral&amp;utm_campaign=rail" target="_blank" rel="noopener sponsored"><span class="sponsor-tag">Sponsored by</span><img src="/assets/finopsway.png" width="120" height="25" alt="FinOpsWay" loading="lazy" /><span class="sponsor-line">Databricks costs, right in your workspace</span></a></div>'
+        '<div class="side-foot"><a class="sponsor" href="https://finopsway.com/?utm_source=rebricked&amp;utm_medium=sponsor&amp;utm_campaign=rail" target="_blank" rel="noopener sponsored"><span class="sponsor-tag">Sponsored by</span><img src="/assets/finopsway.png" width="120" height="25" alt="FinOpsWay" loading="lazy" /><span class="sponsor-line">Databricks costs, right in your workspace</span></a></div>'
         '</aside>'
     )
 

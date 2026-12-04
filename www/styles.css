@@ -1758,6 +1758,16 @@ mark {
   text-decoration: underline;
 }
 
+/* The footer's link row. A flex row centres every item on one line; as plain inline text the
+   GitHub link (an inline-flex box holding a 16px icon) sat on the icon's bottom edge and its
+   words rode a few pixels above their neighbours. */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+}
+
 .gh-link {
   display: inline-flex;
   align-items: center;
