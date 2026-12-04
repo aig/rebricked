@@ -2638,8 +2638,8 @@
     el.innerHTML =
       `<a class="sp-sponsor" href="${escapeAttr(href)}" target="_blank" rel="noopener sponsored">` +
       `<span class="sp-tag">Sponsored by</span>` +
-      `<img class="sp-logo sp-logo-ink" src="/assets/finopsway-ink.png" width="96" height="20" alt="FinOpsWay" />` +
-      `<img class="sp-logo sp-logo-white" src="/assets/finopsway.png" width="96" height="20" alt="FinOpsWay" />` +
+      `<img class="sp-logo sp-logo-ink" src="assets/finopsway-ink.png" width="96" height="20" alt="FinOpsWay" />` +
+      `<img class="sp-logo sp-logo-white" src="assets/finopsway.png" width="96" height="20" alt="FinOpsWay" />` +
       `<span class="sp-text">A free browser extension that shows Databricks costs right in your workspace.</span>` +
       `<span class="sp-link">Get it →</span></a>`;
     el.querySelector("a").addEventListener("click", () => track("sponsor-click", { surface: "app", to: "finopsway" }));
