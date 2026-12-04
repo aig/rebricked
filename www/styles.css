@@ -1920,10 +1920,10 @@ mark {
 .spotlight {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 16px;
-  padding: 10px 14px;
+  padding: 7px 12px;
   background: linear-gradient(90deg,
       color-mix(in srgb, var(--accent) 8%, var(--panel)), var(--panel));
   border: 1px solid var(--line);
@@ -1948,7 +1948,7 @@ mark {
 .sp-sponsor {
   display: flex;
   align-items: center;
-  gap: 8px 12px;
+  gap: 6px 10px;
   flex-wrap: wrap;
   flex: 1;
   color: inherit;
@@ -1958,8 +1958,8 @@ mark {
 /* The wordmark is white, so it carries its own dark chip - the same in both themes. */
 .sp-logo {
   display: flex;
-  padding: 5px 9px;
-  border-radius: 6px;
+  padding: 3px 6px;
+  border-radius: 5px;
   background: #0E1116;
 }
 
