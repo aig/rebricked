@@ -46,7 +46,7 @@ recorded, and a made-up reason is worse than none.
   Data Engineering keeps Runs and Data Ingestion. The "Unity Gateway" section is labelled
   "AI Gateway", as the console labels it; its ids are unchanged. Apps and Training stay, though
   the console rail does not show them, because their entries need a section to be reachable
-  from. `.nav-group-label` in `styles.css` is now sentence case at 12px, and `.nav-item` rows are a true 32px at 13px (the icon wrapper was adding about 5px to every row), with the console's
+  from. `.nav-group-label` in `styles.css` is now sentence case at 12px, and `.nav-item` rows are 28px on a 29px pitch at 13px (the icon wrapper was adding about 5px to every row), with the console's
   gaps. No ids moved between sections, so nothing changes for anyone adding an entry.
 
 - **The About page now reaches the authors sooner.**

@@ -264,7 +264,7 @@ body {
   font-size: 12px;
   line-height: 18px;
   color: var(--rail-muted);
-  padding: 22px 12px 7px;
+  padding: 20px 12px 7px;
   font-weight: 400;
 }
 
@@ -273,8 +273,9 @@ body {
   align-items: center;
   gap: 11px;
   width: 100%;
-  /* 7 + 18 + 7 = the console's 32px row */
-  padding: 7px 12px;
+  /* 5 + 18 + 5 = a 28px row, plus 1px between rows = the console's 29px pitch */
+  padding: 5px 12px;
+  margin-bottom: 1px;
   border: none;
   border-radius: 7px;
   background: transparent;
