@@ -12,6 +12,17 @@ recorded, and a made-up reason is worse than none.
 ## 2026-12-04
 
 ### Changed
+- **The "REbricked certified" quiz badge moved from the Home heading to the foot of the rail.**
+
+  **Why:** the badge card took the right third of the Home heading, squeezing the intro and
+  the filters, and it only showed on Home. The foot of the rail was empty.
+
+  **What:** the `#quiz-banner` button now sits in a `.side-foot` in `index.html`, restyled as a
+  compact card (`.sidebar .quiz-banner` in `styles.css`): small emblem, "Take the quiz, get
+  your badge", "Test yourself, it's free". The long note is dropped. `.page-head` is one column. The
+  banner no longer hides during a search, closes the mobile rail on click, and its `quiz-open`
+  event reports `source: "rail"` instead of `home-banner`.
+
 - **The app's footer is three short lines instead of five paragraphs.**
 
   **Why:** the footer had grown to five paragraphs of prose under the results, most of it

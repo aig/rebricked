@@ -841,8 +841,6 @@
     // noise above the results, so tuck both away while a query is present. Applies on every
     // device; the "They changed it" title and the filters stay put.
     const searching = searchEl.value.trim() !== "";
-    const qb = $("#quiz-banner");
-    if (qb) qb.hidden = searching;
     const sub = $(".page-sub");
     if (sub) sub.hidden = searching && !EGG; // the egg's tagline is the joke - keep it up
   }
@@ -1440,7 +1438,7 @@
 
     // Quiz overlay controls.
     const quizBanner = $("#quiz-banner");
-    if (quizBanner) quizBanner.addEventListener("click", () => { track("quiz-open", { source: "home-banner" }); openQuiz(); });
+    if (quizBanner) quizBanner.addEventListener("click", () => { track("quiz-open", { source: "rail" }); setSidebarOpen(false); openQuiz(); });
     const quizClose = $("#quiz-close");
     if (quizClose) quizClose.addEventListener("click", closeQuiz);
     const quizEl = $("#quiz");

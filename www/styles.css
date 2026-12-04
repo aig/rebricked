@@ -643,7 +643,7 @@ body {
 
 .page-head {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 24px;
   margin-bottom: 20px;
@@ -654,12 +654,6 @@ body {
   flex-direction: column;
   align-items: start;
   gap: 16px;
-}
-
-/* The quiz banner (right column) is taller than the title + copy, so push the filters
-   to the bottom of the left column - their bottom edge then lines up with the banner. */
-.page-head-copy>.filters {
-  margin-top: auto;
 }
 
 .page-title {
@@ -681,7 +675,7 @@ body {
   margin: 0 2px;
 }
 
-/* Home-page invitation to the same in-app quiz as the top-bar CTA. */
+/* The rail-foot invitation to the same in-app quiz as the top-bar CTA. */
 .quiz-banner {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr) auto;
@@ -785,6 +779,56 @@ body {
   color: var(--accent);
   font-size: 22px;
   line-height: 1;
+}
+
+/* In the rail the banner is a compact card: small emblem, two lines of copy, and the rail's
+   own dark tokens, so it reads the same whichever theme the content area is in. */
+.sidebar .quiz-banner {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  width: 100%;
+  gap: 8px 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rail-line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--rail)), var(--rail) 70%);
+  color: #fff;
+  box-shadow: none;
+}
+
+.sidebar .quiz-banner-badge {
+  width: 40px;
+  height: 48px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.sidebar .quiz-banner-emblem {
+  width: 40px;
+  height: 48px;
+}
+
+.sidebar .quiz-banner-eyebrow {
+  padding: 4px 6px;
+  font-size: 9.5px;
+  color: var(--accent);
+}
+
+.sidebar .quiz-banner-title {
+  font-size: 12.5px;
+}
+
+.sidebar .quiz-banner-detail {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--rail-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.sidebar .quiz-banner-arrow {
+  align-self: center;
+  font-size: 16px;
 }
 
 @media (max-width: 640px) {
