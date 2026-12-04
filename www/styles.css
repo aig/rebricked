@@ -349,11 +349,47 @@ body {
 
 .side-foot {
   margin-top: 18px;
-  padding: 12px 12px 0;
+  padding: 12px 0 0;
   border-top: 1px solid var(--rail-line);
 }
 
+/* The rail's sponsor slot: a quiet card, label over logo over one line of what it is. */
+.sponsor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--rail-line);
+  border-radius: 8px;
+  color: var(--rail-muted);
+  text-decoration: none;
+  transition: background .12s, border-color .12s;
+}
+
+.sponsor:hover {
+  background: var(--rail-hover);
+  border-color: #3a4350;
+}
+
+.sponsor img {
+  display: block;
+  height: auto;
+}
+
+.sponsor-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.sponsor-line {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
 .dot-legend {
+  padding: 0 12px;
   display: flex;
   align-items: center;
   gap: 8px;

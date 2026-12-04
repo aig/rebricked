@@ -1464,6 +1464,8 @@
     const rouletteBtn = $("#roulette");
     if (rouletteBtn) rouletteBtn.addEventListener("click", () => { track("roulette"); roulette(); });
 
+    const sponsor = $(".sponsor");
+    if (sponsor) sponsor.addEventListener("click", () => track("sponsor-click", { surface: "app", to: "finopsway" }));
     // The brand logo is the other way home.
     const brand = $("#side-brand");
     if (brand) brand.addEventListener("click", () => {

@@ -56,6 +56,7 @@ Same count endpoint (`https://s.rebricked.org/count`) everywhere, so it is one d
 | `quiz-open` | opening the quiz |
 | `quiz-start` | starting a run |
 | `quiz-badge-created` | reaching the result screen |
+| `sponsor-click` | the sponsor card at the foot of the rail (`surface`: `app`; `to`: the sponsor) |
 
 ## Events from the generated pages (`INLINE_JS`)
 
@@ -81,6 +82,7 @@ the generators already emit**, which means new links are tracked without touchin
 | `quiz-open` | the quiz entry point (shared name with the app) |
 | `github-click` | the repo link |
 | `rss-click` | the feed link |
+| `sponsor-click` | the sponsor card at the foot of the rail (shared name with the app) |
 
 ## UTM tagging
 

@@ -12,6 +12,19 @@ recorded, and a made-up reason is worse than none.
 ## 2026-12-04
 
 ### Changed
+- **The foot of the Databricks rail now carries a "Sponsored by FinOpsWay" card.**
+
+  **Why:** the foot held a one-line legend for the red dots ("renamed or deprecated - click for
+  history"). The dots already explain themselves in their tooltips, and the slot is the one
+  quiet place on every page to credit the sponsor.
+
+  **What:** `index.html` and `render_rail()` in `build_badges.py` (so every generated Databricks
+  page) render a `.sponsor` card instead of the legend: the label, the FinOpsWay logo
+  (`www/assets/finopsway.png`), and one line saying what it is, linking to finopsway.com with
+  UTM tags and `rel="sponsored"`. Clicks fire a new `sponsor-click` event, in the app and on
+  the generated pages. The markup lives in both files, so change them together. The Snowflake
+  rail keeps its legend, since FinOpsWay is a Databricks tool.
+
 - **The rail's groups, order, and spacing now match the current Databricks console.**
 
   **Why:** the console regrouped its sidebar. It now has Analytics, Lakehouse, Data Engineering,

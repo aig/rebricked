@@ -250,8 +250,8 @@ def render_rail(active=None):
         '<a class="side-new" href="../../"><svg viewBox="0 0 24 24" width="18" height="18" class="ic">'
         '<path d="M12 5v14M5 12h14" /></svg><span>New</span></a>'
         f'<nav class="nav" aria-label="Databricks navigation">{"".join(groups)}</nav>'
-        '<div class="side-foot"><span class="dot-legend"><i class="renamed-dot"></i> '
-        'renamed or deprecated - open in the app</span></div>'
+        # The sponsor slot. Same markup as index.html's rail foot - keep the two in step.
+        '<div class="side-foot"><a class="sponsor" href="https://finopsway.com/?utm_source=rebricked&amp;utm_medium=referral&amp;utm_campaign=rail" target="_blank" rel="noopener sponsored"><span class="sponsor-tag">Sponsored by</span><img src="/assets/finopsway.png" width="120" height="25" alt="FinOpsWay" loading="lazy" /><span class="sponsor-line">Databricks costs, right in your workspace</span></a></div>'
         '</aside>'
     )
 
@@ -342,6 +342,7 @@ INLINE_JS = """<script>
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
     var href = a.getAttribute('href') || '';
+    if (a.classList.contains('sponsor')) return track('sponsor-click', { surface: surface, to: 'finopsway' });
     if (a.closest('.post-toc')) return track('guide-toc', { slug: slug, to: href });
     if (a.closest('.entry-sources')) return track('source-click', { surface: surface, slug: slug, url: href });
     if (a.closest('.entry-related')) return track('related-click', { surface: surface, slug: slug, to: href });
