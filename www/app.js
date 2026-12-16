@@ -2408,25 +2408,36 @@
     return (d.aliases && d.aliases[0]) || "";
   }
 
-  // A tidy multi-line blurb for sharing (LinkedIn post text, Slack, chat).
-  function cardBlurb(d, shareLink) {
-    const kind = kindOf(d);
-    const link = shareLink || entryURL(d.id);
-    const fn = factNote(d);
-    const factLine = fn ? `\n💡 ${fn}` : "";
-    if (kind === "feature") {
-      return `🧱 "${d.name}" - new in Databricks (${dateOf(d.introducedAt) || "?"}).\n${whatNote(d)}${factLine}\n${link}`;
+  // Lead with the latest change, even when the reader selected an older name.
+  function cardBlurb(chain, link) {
+    const tip = chain[chain.length - 1];
+    const previous = chain[chain.length - 2];
+    const state = statusValue(tip);
+    const paragraphs = [];
+    const when = field => dateOf(field) ? " in " + fmtDate(dateOf(field)) : "";
+
+    if (previous) {
+      paragraphs.push(`Databricks renamed “${previous.name}” to “${tip.name}”${when(previous.to)}.`);
     }
-    if (kind === "deprecation") {
-      const now = currentNameOf(d);
-      const successor = now.startsWith("(") ? "retired, no direct replacement" : `use "${now}" now`;
-      return `🧱 "${d.name}" is ${statusValue(d)} - ${successor}.\n${whatNote(d)}${factLine}\n${link}`;
+    if (state === "retired") {
+      paragraphs.push(`Databricks retired “${tip.name}”${when(tip.removedAt)}.`);
+    } else if (state === "deprecated") {
+      paragraphs.push(`Databricks deprecated “${tip.name}”${when(tip.deprecatedAt)}.`);
+    } else if (state === "legacy") {
+      paragraphs.push(`Databricks lists “${tip.name}” as a legacy feature.`);
+    } else if (!previous) {
+      paragraphs.push(`Databricks introduced “${tip.name}”${when(tip.introducedAt)}.`);
     }
-    // rename card
-    if ((statusValue(d) || "current") === "renamed") {
-      return `🧱 It's not called "${d.name}" anymore - it's "${currentNameOf(d)}" now.\n${whatNote(d)}${factLine}\n${link}`;
+
+    const replacement = tip.replacement || DATA.find(entry => entry.id === tip.successorId)?.name;
+    if (replacement) paragraphs.push(`Replacement: ${replacement}`);
+    paragraphs.push(whatNote(tip));
+    if (chain.length > 2) {
+      paragraphs.push(`Name history (oldest first):\n${chain.map(entry => entry.name).join(" → ")}`);
     }
-    return `🧱 "${d.name}" - the current Databricks name (since ${dateOf(d.from) || "?"}).\n${whatNote(d)}${factLine}\n${link}`;
+    paragraphs.push(`Details and sources: ${link}`);
+    paragraphs.push("#Databricks #DataEngineering #Rebricked");
+    return "@" + paragraphs.filter(Boolean).join("\n\n");
   }
 
   // Follow rename edges only: replacements of deprecated products are not renames.
@@ -2464,12 +2475,10 @@
     const canvas = dialog.querySelector("canvas");
     const text = dialog.querySelector("textarea");
     const chain = shareRenameChain(d);
-    text.value = chain.length > 1
-      ? `🧱 ${chain.map((entry) => `"${entry.name}"`).join(" → ")}\n${whatNote(d)}\n${link}`
-      : cardBlurb(d, link);
+    text.value = cardBlurb(chain, link);
     const download = dialog.querySelector(".share-download");
     download.disabled = true;
-    drawShareImage(canvas, d, () => { download.disabled = false; });
+    drawShareImage(canvas, d, chain, () => { download.disabled = false; });
     dialog.querySelector(".share-close").onclick = () => dialog.close();
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener("close", () => dialog.remove());
@@ -2488,92 +2497,112 @@
     dialog.querySelector(".share-close").focus();
   }
 
-  function drawShareImage(canvas, d, ready) {
-    const chain = shareRenameChain(d);
-    const isRename = chain.length > 1;
-    const longChain = chain.length > 2;
-    const extraHeight = longChain ? chain.length * 150 - 200 : 0;
-    canvas.height = 630 + extraHeight;
+  function drawShareImage(canvas, d, chain, ready) {
     const c = canvas.getContext("2d");
-    const state = statusValue(d);
-    const label = isRename ? "RENAMED" : state.toUpperCase();
-    const date = isRename ? dateOf(chain[chain.length - 2].to) : dateOf(d.deprecatedAt || d.introducedAt || d.from);
-    function box(x, y, w, h, fill, stroke) {
-      c.beginPath(); c.roundRect(x, y, w, h, 14); c.fillStyle = fill; c.fill();
-      if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
+    const count = chain.length;
+    const rename = count > 1;
+    const ink = "#10161e", muted = "#596573", orange = "#eb5929";
+    const margin = 60, right = canvas.width - margin;
+    const nameX = rename ? 276 : margin;
+    const rowHeight = count > 2 ? 110 : rename ? 126 : 200;
+    const end = 112 + count * rowHeight;
+    const status = statusValue(d);
+    const heading = rename ? "Name history" : {
+      active: "Feature", retired: "Retired", legacy: "Legacy", deprecated: "Deprecated"
+    }[status] || status;
+    const caption = rename
+      ? (count === 2 ? "1 rename" : `${count - 1} renames`)
+      : fmtDate(dateOf(d.introducedAt || d.from || d.deprecatedAt));
+
+    function font(size, weight = 400) {
+      c.font = `${weight} ${size}px "Helvetica Neue", Arial, sans-serif`;
     }
-    function lines(value, x, y, width, maxLines, size, color, weight, strike) {
-      c.fillStyle = color; c.font = `${weight || 400} ${size}px Arial, sans-serif`;
-      function drawLine(text, row) {
-        const baseline = y + row * (size + 8);
-        c.fillText(text, x, baseline);
-        if (strike) {
-          c.strokeStyle = color; c.lineWidth = 2;
-          c.beginPath(); c.moveTo(x, baseline - size * 0.32);
-          c.lineTo(x + c.measureText(text).width, baseline - size * 0.32); c.stroke();
+    function text(value, x, y, color, align = "left") {
+      c.fillStyle = color;
+      c.textAlign = align;
+      c.fillText(value, x, y);
+    }
+    function rule(x, y, width, height, color) {
+      c.fillStyle = color;
+      c.fillRect(x, y, width, height);
+    }
+
+    // Measure before resizing the canvas so even long descriptions fit above the footer.
+    font(25);
+    const description = [];
+    let line = "";
+    for (const word of whatNote(d).split(/\s+/)) {
+      const candidate = line ? line + " " + word : word;
+      if (line && c.measureText(candidate).width > right - margin) {
+        description.push(line);
+        line = word;
+      } else line = candidate;
+    }
+    if (line) description.push(line);
+    canvas.height = Math.max(630, end + 155 + description.length * 34);
+    canvas.setAttribute("aria-label", chain.map(entry => entry.name).join(" → "));
+    rule(0, 0, canvas.width, canvas.height, "#fafaf8");
+    font(32, 700);
+    text("Databricks", margin, 70, ink);
+    const divider = margin + c.measureText("Databricks").width + 24;
+    rule(divider, 46, 3, 25, orange);
+    font(30);
+    text(heading, divider + 24, 70, muted);
+    font(23, 500);
+    text(caption, right, 68, muted, "right");
+    rule(margin, 108, right - margin, 2, "#cfd4d8");
+
+    // Keep the entire name on one line, with the same type scale across the timeline.
+    let size = count > 2 ? 46 : 60;
+    font(size, 700);
+    while (size > 24 && chain.some(entry => c.measureText(entry.name).width > right - nameX)) {
+      font(--size, 700);
+    }
+    chain.forEach((entry, i) => {
+      const top = 112 + i * rowHeight;
+      const mid = top + rowHeight / 2;
+      const former = i < count - 1;
+      if (!former) rule(0, top, canvas.width, rowHeight, ink);
+      if (rename) {
+        const start = dateOf(entry.from) || (i && dateOf(chain[i - 1].to));
+        const when = fmtDate(start || dateOf(entry.to)).replace(/^([A-Za-z]{3})[a-z]+ /, "$1 ");
+        if (!start) {
+          font(17);
+          text("Until", margin, mid - 10, muted);
+        }
+        font(21, 500);
+        text(when, margin, mid + (start ? 7 : 17), former ? muted : "#fff");
+        if (former) {
+          if (i) rule(194, top, right - 194, 1, "#d4d9dd");
+          // Draw the arrow as a path so its weight does not depend on font support.
+          c.beginPath();
+          c.moveTo(222, mid - 21);
+          c.lineTo(222, mid + 20);
+          c.moveTo(207, mid + 5);
+          c.lineTo(222, mid + 20);
+          c.lineTo(237, mid + 5);
+          c.strokeStyle = orange;
+          c.lineWidth = 5;
+          c.lineJoin = c.lineCap = "round";
+          c.stroke();
+        } else {
+          rule(212, mid - 10, 20, 20, orange);
         }
       }
-      const words = String(value || "").split(/\s+/); let line = "", row = 0;
-      for (let i = 0; i < words.length; i++) {
-        let word = words[i];
-        while (c.measureText(word).width > width && word.length > 1) {
-          let part = word;
-          while (c.measureText(part + "…").width > width && part.length > 1) part = part.slice(0, -1);
-          word = part + "…"; break;
-        }
-        const candidate = line ? line + " " + word : word;
-        if (c.measureText(candidate).width > width && line) {
-          if (row === maxLines - 1) { while (c.measureText(line + "…").width > width) line = line.slice(0, -1); drawLine(line + "…", row); return; }
-          drawLine(line, row); row++; line = word;
-        } else line = candidate;
-      }
-      if (line) drawLine(line, row);
-    }
-    c.fillStyle = "#f7f6f3"; c.fillRect(0, 0, canvas.width, canvas.height);
-    box(56, 42, 150, 38, "#fff0ea");
-    lines(label, 73, 67, 120, 1, 16, "#c4482a", 700);
-    c.textAlign = "right"; lines(date || "", 1144, 67, 200, 1, 18, "#687078", 400); c.textAlign = "left";
-    lines(isRename ? "Databricks product rename" : "Databricks product update", 56, 144, 1088, 1, 44, "#17232b", 700);
-    if (longChain) {
-      chain.forEach((entry, index) => {
-        const y = 185 + index * 150;
-        const former = statusValue(entry) === "renamed";
-        box(56, y, 1088, 104, former ? "#eeece8" : "#ffffff", former ? "#e2dfda" : "#e65a36");
-        lines(former ? "FORMER NAME" : (statusValue(entry) === "active" ? "CURRENT NAME" : statusValue(entry).toUpperCase()), 82, y + 28, 230, 1, 14, former ? "#747b7d" : "#c4482a", 700);
-        lines(entry.name, 82, y + 66, 850, 1, 28, former ? "#697173" : "#17232b", 700, former);
-        c.textAlign = "right";
-        lines(dateOf(entry.from) || "", 1118, y + 66, 150, 1, 16, "#747b7d");
-        c.textAlign = "left";
-        if (index < chain.length - 1) {
-          c.strokeStyle = "#e65a36"; c.lineWidth = 3;
-          c.lineCap = "round"; c.lineJoin = "round";
-          c.beginPath(); c.moveTo(600, y + 111); c.lineTo(600, y + 140);
-          c.moveTo(591, y + 131); c.lineTo(600, y + 140); c.lineTo(609, y + 131); c.stroke();
-        }
-      });
-    } else if (isRename) {
-      const previous = chain[0], next = chain[1];
-      box(56, 185, 494, 200, "#eeece8", "#e2dfda");
-      box(650, 185, 494, 200, "#ffffff", "#e65a36");
-      lines("FORMER NAME", 82, 226, 440, 1, 16, "#747b7d", 700);
-      lines(previous.name, 82, 283, 440, 2, 34, "#697173", 700, true);
-      lines(dateOf(previous.from) || "", 82, 355, 440, 1, 18, "#747b7d");
-      lines("→", 574, 302, 65, 1, 46, "#e65a36", 400);
-      lines("NEW NAME", 676, 226, 440, 1, 16, "#c4482a", 700);
-      lines(next.name, 676, 283, 440, 2, 34, "#17232b", 700);
-      lines(dateOf(next.from) || date || "", 676, 355, 440, 1, 18, "#c4482a");
-    } else {
-      box(56, 185, 1088, 200, "#ffffff", "#e2dfda");
-      lines(label, 82, 226, 1000, 1, 16, "#c4482a", 700);
-      lines(d.name, 82, 283, 1000, 2, 38, "#17232b", 700);
-      lines(date || "", 82, 355, 1000, 1, 18, "#747b7d");
-    }
-    lines(whatNote(d), 56, 428 + extraHeight, 1088, 2, 20, "#59646a", 400);
-    c.strokeStyle = "#dedbd6"; c.beginPath(); c.moveTo(56, 518 + extraHeight); c.lineTo(1144, 518 + extraHeight); c.stroke();
-    c.textAlign = "right"; lines("Tracking Databricks product changes", 1144, 570 + extraHeight, 600, 1, 19, "#687078", 400); c.textAlign = "left";
+      font(size, 700);
+      text(entry.name, nameX, mid + size * 0.34, former ? muted : "#fff");
+      if (former) rule(nameX, mid, c.measureText(entry.name).width, 3, muted);
+    });
+
+    font(25);
+    description.forEach((part, i) => text(part, margin, end + 52 + i * 34, "#37424d"));
+    const footer = canvas.height - 98;
+    rule(margin, footer, right - margin, 2, "#d4d9dd");
+    font(25, 700);
+    text("rebricked.org", right, footer + 57, ink, "right");
     const logo = new Image();
-    logo.onload = () => { c.drawImage(logo, 56, 530 + extraHeight, 156, 60); ready(); };
-    logo.onerror = () => { lines("rebricked.org", 56, 570 + extraHeight, 300, 1, 24, "#17232b", 700); ready(); };
+    logo.onload = () => { c.drawImage(logo, margin, footer + 17, 170, 65); ready(); };
+    logo.onerror = () => { text("REbricked", margin, footer + 57, ink); ready(); };
     logo.src = "assets/logo.svg";
   }
 
