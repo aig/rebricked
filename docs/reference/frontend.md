@@ -145,3 +145,7 @@ value: `--c-active` (green), `--c-renamed` (slate), `--c-deprecated` (amber). Th
 The shared top bar on generated pages links to `/about/` through a `?` icon button
 (`#about-top`), as does the app top bar. The markup lives in two places that must match:
 `TOPBAR` in `build_badges.py` and the hand-written `www/index.html`.
+
+## Card share composer
+
+The card's LinkedIn action opens a local composer with an editable post and a PNG preview 1200 pixels wide and at least 630 pixels tall. The image and post text show the complete rename chain in order, or the selected entry for other statuses; the image grows to fit the timeline and description. Down arrows and struck-through names lead to the last name on a dark band. The footer carries the site logo and domain. The post starts with `@Databricks` and describes the latest rename or lifecycle event. It ends with `#Databricks #DataEngineering #Rebricked` after the source link. It uses the last entry’s description and includes any documented replacement. The post text always links to the production site, including when composed on localhost. Readers can download the image and copy the post text independently; the action does not publish or open LinkedIn.

@@ -3755,3 +3755,18 @@ body.modal-open {
   content: " (by Executive Order)";
   color: var(--c-deprecated);
 }
+
+/* Card share composer */
+.share-dialog { width: min(760px, calc(100% - 32px)); max-height: 90vh; overflow: auto; border: 1px solid var(--line); border-radius: 14px; padding: 24px; color: var(--ink); background: var(--panel); box-shadow: 0 20px 70px #0005; }
+.share-dialog::backdrop { background: #101820aa; }
+.share-head { display: flex; justify-content: space-between; gap: 16px; }
+.share-head h2 { margin: 0; font-size: 22px; }
+.share-head p { margin: 6px 0 18px; color: var(--muted, #697277); }
+.share-close { border: 0; background: transparent; color: inherit; font-size: 28px; cursor: pointer; align-self: flex-start; }
+.share-preview { display: block; width: 100%; height: auto; border: 1px solid #dedbd6; border-radius: 8px; }
+.share-label { display: block; margin: 18px 0 7px; font-weight: 700; }
+.share-dialog textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 12px; border: 1px solid #b8bfc2; border-radius: 7px; background: transparent; color: inherit; font: inherit; }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.share-buttons button { padding: 10px 16px; border: 1px solid #d34d2c; border-radius: 7px; background: #d34d2c; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.share-buttons button + button { background: transparent; color: inherit; }
+.share-buttons button:disabled { opacity: .5; cursor: wait; }
