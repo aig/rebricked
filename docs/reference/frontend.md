@@ -145,3 +145,7 @@ value: `--c-active` (green), `--c-renamed` (slate), `--c-deprecated` (amber). Th
 The shared top bar on generated pages links to `/about/` through a `?` icon button
 (`#about-top`), as does the app top bar. The markup lives in two places that must match:
 `TOPBAR` in `build_badges.py` and the hand-written `www/index.html`.
+
+## Card share composer
+
+The card's LinkedIn action opens a local composer with an editable post and a 1200 × 630 PNG preview. The image and post text show the complete rename chain in order, or the selected entry for other statuses; the image includes the site logo and grows vertically for longer chains. The post text always links to the production site, including when composed on localhost. Readers can download the image and copy the post text independently; the action does not publish or open LinkedIn.

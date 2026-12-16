@@ -1003,7 +1003,7 @@
     const corner = badge ? `<span class="fam-badge">${badge}</span>` : "";
     const actions = `<div class="row-actions fam-actions">
             <button class="row-act" data-act="link" title="Copy a link to this entry" aria-label="Copy link to this entry">${ICON.link}</button>
-            <button class="row-act" data-act="share" title="Share this entry on LinkedIn" aria-label="Share this entry on LinkedIn">${ICON.linkedin}</button>
+            <button class="row-act" data-act="share" title="Create a LinkedIn post" aria-label="Create a LinkedIn post">${ICON.linkedin}</button>
           </div>`;
     // the maturity stepper rides just below the chain header's hairline, at the top of the body
     const stepper = flowStatusOf(activeD) === "active" ? releaseStepper(activeD) : "";
@@ -2361,7 +2361,7 @@
   // Crawler-safe deep link for sharing. Link previews (LinkedIn, Slack, etc.) strip the
   // #fragment, so the entry id rides in the query string; applyRoute() honors ?id=.
   function entryShareURL(id) {
-    return location.origin + location.pathname + "?id=" + encodeURIComponent(id);
+    return "https://rebricked.org/?id=" + encodeURIComponent(id);
   }
 
   // Append UTM params to a URL's query string - kept before any #fragment so analytics
@@ -2420,7 +2420,7 @@
     if (kind === "deprecation") {
       const now = currentNameOf(d);
       const successor = now.startsWith("(") ? "retired, no direct replacement" : `use "${now}" now`;
-      return `🧱 "${d.name}" is deprecated - ${successor}.\n${whatNote(d)}${factLine}\n${link}`;
+      return `🧱 "${d.name}" is ${statusValue(d)} - ${successor}.\n${whatNote(d)}${factLine}\n${link}`;
     }
     // rename card
     if ((statusValue(d) || "current") === "renamed") {
@@ -2429,20 +2429,152 @@
     return `🧱 "${d.name}" - the current Databricks name (since ${dateOf(d.from) || "?"}).\n${whatNote(d)}${factLine}\n${link}`;
   }
 
-  // Share a single entry on LinkedIn. Mirrors the quiz share: copy the blurb to the
-  // clipboard (LinkedIn's share dialog no longer accepts prefilled text) and open the
-  // share-offsite dialog pointed at the entry's deep link.
+  // Follow rename edges only: replacements of deprecated products are not renames.
+  function shareRenameChain(d) {
+    const chain = [d];
+    const seen = new Set([d.id]);
+    let cur = d;
+    while (true) {
+      const previous = DATA.find((x) => statusValue(x) === "renamed" && x.successorId === cur.id && !seen.has(x.id));
+      if (!previous) break;
+      chain.unshift(previous); seen.add(previous.id); cur = previous;
+    }
+    cur = d;
+    while (statusValue(cur) === "renamed" && cur.successorId && !seen.has(cur.successorId)) {
+      const next = DATA.find((x) => x.id === cur.successorId);
+      if (!next) break;
+      chain.push(next); seen.add(next.id); cur = next;
+    }
+    return chain;
+  }
+
+  // Prepare an image and editable post text without opening a link-only share dialog.
   function shareEntryLinkedIn(d) {
     const link = withUTM(entryShareURL(d.id), {
       source: "linkedin", medium: "social", campaign: "card-share", content: d.id,
     });
-    const blurb = cardBlurb(d, link);
-    const shareUrl =
-      "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(link);
-    copy(blurb).then((ok) => {
-      toast(ok ? "Blurb copied - paste it into your LinkedIn post." : "Opening LinkedIn…");
-      window.open(shareUrl, "_blank", "noopener,noreferrer");
-    });
+    const dialog = document.createElement("dialog");
+    dialog.className = "share-dialog";
+    dialog.setAttribute("aria-labelledby", "share-title");
+    dialog.innerHTML = `<div class="share-head"><div><h2 id="share-title">Create a LinkedIn post</h2><p>Download the image and copy the text for your post.</p></div><button type="button" class="share-close" aria-label="Close">×</button></div>
+      <canvas class="share-preview" width="1200" height="630" aria-label="Preview of the image to download"></canvas>
+      <label class="share-label" for="share-text">Post text</label><textarea id="share-text" rows="5"></textarea>
+      <div class="share-buttons"><button type="button" class="share-download">Download image</button><button type="button" class="share-copy">Copy text</button></div>`;
+    document.body.appendChild(dialog);
+    const canvas = dialog.querySelector("canvas");
+    const text = dialog.querySelector("textarea");
+    const chain = shareRenameChain(d);
+    text.value = chain.length > 1
+      ? `🧱 ${chain.map((entry) => `"${entry.name}"`).join(" → ")}\n${whatNote(d)}\n${link}`
+      : cardBlurb(d, link);
+    const download = dialog.querySelector(".share-download");
+    download.disabled = true;
+    drawShareImage(canvas, d, () => { download.disabled = false; });
+    dialog.querySelector(".share-close").onclick = () => dialog.close();
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => dialog.remove());
+    dialog.querySelector(".share-copy").onclick = async () => {
+      const ok = await copy(text.value);
+      toast(ok ? "Post text copied." : "Select and copy the post text.");
+      if (!ok) { text.focus(); text.select(); }
+    };
+    download.onclick = () => {
+      const a = document.createElement("a");
+      a.download = `rebricked-${d.id}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+    dialog.showModal();
+    dialog.querySelector(".share-close").focus();
+  }
+
+  function drawShareImage(canvas, d, ready) {
+    const chain = shareRenameChain(d);
+    const isRename = chain.length > 1;
+    const longChain = chain.length > 2;
+    const extraHeight = longChain ? chain.length * 150 - 200 : 0;
+    canvas.height = 630 + extraHeight;
+    const c = canvas.getContext("2d");
+    const state = statusValue(d);
+    const label = isRename ? "RENAMED" : state.toUpperCase();
+    const date = isRename ? dateOf(chain[chain.length - 2].to) : dateOf(d.deprecatedAt || d.introducedAt || d.from);
+    function box(x, y, w, h, fill, stroke) {
+      c.beginPath(); c.roundRect(x, y, w, h, 14); c.fillStyle = fill; c.fill();
+      if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
+    }
+    function lines(value, x, y, width, maxLines, size, color, weight, strike) {
+      c.fillStyle = color; c.font = `${weight || 400} ${size}px Arial, sans-serif`;
+      function drawLine(text, row) {
+        const baseline = y + row * (size + 8);
+        c.fillText(text, x, baseline);
+        if (strike) {
+          c.strokeStyle = color; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(x, baseline - size * 0.32);
+          c.lineTo(x + c.measureText(text).width, baseline - size * 0.32); c.stroke();
+        }
+      }
+      const words = String(value || "").split(/\s+/); let line = "", row = 0;
+      for (let i = 0; i < words.length; i++) {
+        let word = words[i];
+        while (c.measureText(word).width > width && word.length > 1) {
+          let part = word;
+          while (c.measureText(part + "…").width > width && part.length > 1) part = part.slice(0, -1);
+          word = part + "…"; break;
+        }
+        const candidate = line ? line + " " + word : word;
+        if (c.measureText(candidate).width > width && line) {
+          if (row === maxLines - 1) { while (c.measureText(line + "…").width > width) line = line.slice(0, -1); drawLine(line + "…", row); return; }
+          drawLine(line, row); row++; line = word;
+        } else line = candidate;
+      }
+      if (line) drawLine(line, row);
+    }
+    c.fillStyle = "#f7f6f3"; c.fillRect(0, 0, canvas.width, canvas.height);
+    box(56, 42, 150, 38, "#fff0ea");
+    lines(label, 73, 67, 120, 1, 16, "#c4482a", 700);
+    c.textAlign = "right"; lines(date || "", 1144, 67, 200, 1, 18, "#687078", 400); c.textAlign = "left";
+    lines(isRename ? "Databricks product rename" : "Databricks product update", 56, 144, 1088, 1, 44, "#17232b", 700);
+    if (longChain) {
+      chain.forEach((entry, index) => {
+        const y = 185 + index * 150;
+        const former = statusValue(entry) === "renamed";
+        box(56, y, 1088, 104, former ? "#eeece8" : "#ffffff", former ? "#e2dfda" : "#e65a36");
+        lines(former ? "FORMER NAME" : (statusValue(entry) === "active" ? "CURRENT NAME" : statusValue(entry).toUpperCase()), 82, y + 28, 230, 1, 14, former ? "#747b7d" : "#c4482a", 700);
+        lines(entry.name, 82, y + 66, 850, 1, 28, former ? "#697173" : "#17232b", 700, former);
+        c.textAlign = "right";
+        lines(dateOf(entry.from) || "", 1118, y + 66, 150, 1, 16, "#747b7d");
+        c.textAlign = "left";
+        if (index < chain.length - 1) {
+          c.strokeStyle = "#e65a36"; c.lineWidth = 3;
+          c.lineCap = "round"; c.lineJoin = "round";
+          c.beginPath(); c.moveTo(600, y + 111); c.lineTo(600, y + 140);
+          c.moveTo(591, y + 131); c.lineTo(600, y + 140); c.lineTo(609, y + 131); c.stroke();
+        }
+      });
+    } else if (isRename) {
+      const previous = chain[0], next = chain[1];
+      box(56, 185, 494, 200, "#eeece8", "#e2dfda");
+      box(650, 185, 494, 200, "#ffffff", "#e65a36");
+      lines("FORMER NAME", 82, 226, 440, 1, 16, "#747b7d", 700);
+      lines(previous.name, 82, 283, 440, 2, 34, "#697173", 700, true);
+      lines(dateOf(previous.from) || "", 82, 355, 440, 1, 18, "#747b7d");
+      lines("→", 574, 302, 65, 1, 46, "#e65a36", 400);
+      lines("NEW NAME", 676, 226, 440, 1, 16, "#c4482a", 700);
+      lines(next.name, 676, 283, 440, 2, 34, "#17232b", 700);
+      lines(dateOf(next.from) || date || "", 676, 355, 440, 1, 18, "#c4482a");
+    } else {
+      box(56, 185, 1088, 200, "#ffffff", "#e2dfda");
+      lines(label, 82, 226, 1000, 1, 16, "#c4482a", 700);
+      lines(d.name, 82, 283, 1000, 2, 38, "#17232b", 700);
+      lines(date || "", 82, 355, 1000, 1, 18, "#747b7d");
+    }
+    lines(whatNote(d), 56, 428 + extraHeight, 1088, 2, 20, "#59646a", 400);
+    c.strokeStyle = "#dedbd6"; c.beginPath(); c.moveTo(56, 518 + extraHeight); c.lineTo(1144, 518 + extraHeight); c.stroke();
+    c.textAlign = "right"; lines("Tracking Databricks product changes", 1144, 570 + extraHeight, 600, 1, 19, "#687078", 400); c.textAlign = "left";
+    const logo = new Image();
+    logo.onload = () => { c.drawImage(logo, 56, 530 + extraHeight, 156, 60); ready(); };
+    logo.onerror = () => { lines("rebricked.org", 56, 570 + extraHeight, 300, 1, 24, "#17232b", 700); ready(); };
+    logo.src = "assets/logo.svg";
   }
 
   // ---- year timeline (Home) ----
