@@ -1,0 +1,41 @@
+id: genie-for-industries
+name: Genie for Industries
+aliases:
+  - Genie for Financial Services
+  - context engines
+  - context engine
+category: AI / BI
+what:
+  note: Brings context engines to Genie One - each one a package of Databricks-provided skills carrying an industry's definitions and metrics, plus partner connectors and data, that gives an industry-specific Genie Agent what it needs to work with a company's own data.
+  link: https://docs.databricks.com/aws/en/genie-one/genie-for-industries#:~:text=Genie%20for%20Industries%20brings%20context%20engines%20to%20Genie%20One
+fact:
+  - note: For all the plural in its name it launched with exactly one industry - Genie for Financial Services, five context engines spread over banking, insurance and capital markets.
+    link: https://docs.databricks.com/aws/en/genie-one/genie-for-industries#:~:text=Genie%20for%20Financial%20Services%20includes%20the%20following%20context%20engines
+  - note: The builder skill that wires an engine to your tables creates only views - the docs make a point of saying it doesn't copy your data.
+    link: https://docs.databricks.com/aws/en/genie-one/genie-for-industries#:~:text=The%20builder%20creates%20only%20views%2C%20and%20it%20doesn%27t%20copy%20your%20data
+  - note: Generally available, on a Beta foundation - its skills are shared Unity Catalog skills, so until that capability goes GA two previews have to be switched on first.
+    link: https://docs.databricks.com/aws/en/genie-one/genie-for-industries#:~:text=Until%20that%20capability%20is%20generally%20available
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20for%20Industries%20is%20now
+  date: '2026-12-16'
+releases:
+  - type: ga
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20for%20Industries%20is%20now
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20for%20Industries%20is%20now
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Genie for Industries is now generally available (December 10, 2026)'
+  - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
+    kind: official
+    label: 'Databricks AI/BI release notes: Genie for Industries is now generally available (December 10, 2026)'
+prediction:
+  - Genie for Every Industry
+  - Unity Industries
+  - Industry Bricks
+source: https://docs.databricks.com/aws/en/genie-one/genie-for-industries
+verified: '2026-12-16'

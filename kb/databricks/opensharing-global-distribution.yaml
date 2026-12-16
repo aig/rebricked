@@ -1,0 +1,41 @@
+id: opensharing-global-distribution
+name: OpenSharing Global Distribution
+aliases:
+  - Global Distribution
+  - OpenSharing replication
+category: Data governance
+what:
+  note: An OpenSharing option that replicates the tables in a share to Databricks-managed storage in each recipient's region and keeps the replicas refreshed on a schedule, so recipients read locally and providers avoid cross-region and cross-cloud egress on those reads.
+  link: https://docs.databricks.com/aws/en/opensharing/global-distribution#:~:text=Global%20Distribution%20replicates%20the%20tables%20in%20a%20share%20to%20Databricks%2Dmanaged%20storage%20in%20each%20recipient%27s%20region
+fact:
+  - note: It is a one-way door on both sides - it can only be turned on while creating a share, never for an existing one, and once on it cannot be turned off.
+    link: https://docs.databricks.com/aws/en/opensharing/global-distribution#:~:text=You%20can%27t%20turn%20off%20Global%20Distribution%20for%20a%20share%20after%20you%20turn%20it%20on
+  - note: Replicas are rationed one per destination region - every eligible recipient there reads the same copy, and a recipient in the provider's own region gets no replica at all.
+    link: https://docs.databricks.com/aws/en/opensharing/global-distribution#:~:text=Databricks%20provisions%20one%20replica%20for%20each%20destination%20region
+  - note: Free while it is in Beta, with an asterisk - the data leaving your storage travels over SecureConnect and is billed at SecureConnect rates.
+    link: https://docs.databricks.com/aws/en/opensharing/global-distribution#:~:text=During%20Beta%2C%20Databricks%20doesn%27t%20charge%20for%20Global%20Distribution
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/opensharing/global-distribution#:~:text=an%20account%20admin%20must%20turn%20on
+  date: '2026-12-16'
+releases:
+  - type: beta
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Providers%20can%20now%20use%20Global%20Distribution
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Providers%20can%20now%20use%20Global%20Distribution
+limitations:
+  note: Beta, turned on by an account admin from the account console Previews page. Must be turned on when a share is created, can't be turned off afterwards, and can't be set with SQL (Catalog Explorer or the REST API only). Only Databricks recipients on serverless compute read from replicas - classic compute and open recipients aren't supported. Not available in AWS GovCloud, Azure Government, or Azure China regions, tables stored in Cloudflare R2 aren't replicated, only some asset types are, and replicas refresh on a schedule of 1 hour to 1 day, so recipients can lag the source.
+  link: https://docs.databricks.com/aws/en/opensharing/global-distribution#:~:text=You%20must%20turn%20on%20Global%20Distribution%20when%20you%20create%20a%20share
+  date: '2026-12-16'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Replicate shared data across regions and clouds with OpenSharing Global Distribution (Beta) (December 14, 2026)'
+prediction:
+  - OpenSharing Interplanetary Distribution
+  - Unity Distribution
+  - Global Distribution One
+source: https://docs.databricks.com/aws/en/opensharing/global-distribution
+verified: '2026-12-16'

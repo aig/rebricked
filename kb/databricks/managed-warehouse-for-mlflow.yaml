@@ -15,21 +15,27 @@ fact:
 status:
   value: active
   link: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/managed-warehouse#:~:text=This%20feature%20is%20in
-  date: '2026-11-05'
+  date: '2026-12-16'
 releases:
   - type: beta
     date: 2026-11
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=With%20managed%20warehouse%2C%20users%20can%20view%20traces%20stored%20in%20Unity%20Catalog
+  - type: public-preview
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Managed%20warehouse%20for%20MLflow%20is%20now%20in
 introducedAt:
   date: 2026-11
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=With%20managed%20warehouse%2C%20users%20can%20view%20traces%20stored%20in%20Unity%20Catalog
 limitations:
-  note: 'Beta, turned on from the Previews page. Works only in the MLflow UI - the MLflow Python SDK still needs a SQL warehouse. Traces must be stored in Unity Catalog, the workspace must be in a serverless region, and the dedicated warehouse needs the Lakehouse//RT Beta; without it, queries run on serverless compute.'
+  note: 'Public Preview, turned on from the Previews page. Works only in the MLflow UI - the MLflow Python SDK still needs a SQL warehouse. Traces must be stored in Unity Catalog, the workspace must be in a serverless region, and the dedicated warehouse needs Lakehouse//RT with its own preview turned on; without it, queries run on serverless compute.'
   link: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/managed-warehouse#:~:text=Managed%20warehouse%20works%20only%20in%20the%20MLflow%20UI
-  date: '2026-11-05'
+  date: '2026-12-16'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
     kind: official
     label: 'Databricks release notes: Managed warehouse for MLflow (Beta, November 2, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Managed warehouse for MLflow is now in Public Preview (December 14, 2026)'
 source: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/managed-warehouse
-verified: '2026-11-05'
+verified: '2026-12-16'

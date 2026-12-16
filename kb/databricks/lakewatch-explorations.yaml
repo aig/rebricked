@@ -1,0 +1,41 @@
+id: lakewatch-explorations
+name: Lakewatch Explorations
+aliases:
+  - Explorations
+  - Lakewatch explorations
+  - Lakewatch query page
+category: Data governance
+what:
+  note: A Lakewatch way to query security data in which each exploration is a SQL query saved together with its results and a revision for every run, so an analysis can be refined, extended, and shared later without starting over.
+  link: https://docs.databricks.com/aws/en/lakewatch/explorations/#:~:text=An%20exploration%20is%20a%20SQL%20query%20over%20your%20security%20data%20that%20Lakewatch%20saves%20along%20with%20its%20results
+fact:
+  - note: It arrived with an eviction notice attached - the Lakewatch query page it replaces is retired on January 1, 2027, and until then only people who had already created queries can even see it.
+    link: https://docs.databricks.com/aws/en/lakewatch/explorations/#:~:text=Explorations%20are%20replacing%20the%20Lakewatch%20query%20page
+  - note: Private results expire seven days after a run starts, and looking at them does not reset the clock - but the results captured in a permalink never expire.
+    link: https://docs.databricks.com/aws/en/lakewatch/explorations/#:~:text=Private%20execution%20results%20expire%20seven%20days%20after%20the%20run%20starts
+  - note: Forget to sort and it offers to do it for you, proposing a pipe-syntax ORDER BY time DESC behind a button labelled Insert and run.
+    link: https://docs.databricks.com/aws/en/lakewatch/explorations/#:~:text=If%20the%20query%20has%20no%20sort%20order%2C%20Lakewatch%20offers%20to%20add%20one
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Lakewatch%20now%20includes%20Explorations
+  date: '2026-12-16'
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Lakewatch%20now%20includes%20Explorations
+limitations:
+  note: Part of Lakewatch, which is itself in Beta. An exploration runs one read-only SQL query of up to 128 KiB with up to 1,000 result columns, and takes at most 64 refinements (WHERE filters only) and 16 parameters. Refinements filter the retained results and can't recover rows the original query excluded, only one execution revision is active at a time, private results expire after seven days, and Share publishes to a folder rather than to chosen recipients.
+  link: https://docs.databricks.com/aws/en/lakewatch/explorations/#:~:text=Refinements%20filter%20retained%20results
+  date: '2026-12-16'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Lakewatch Explorations (December 11, 2026)'
+  - url: https://docs.databricks.com/aws/en/lakewatch/
+    kind: official
+    label: 'Databricks docs: Lakewatch documentation'
+prediction:
+  - Genie Explorations
+  - Lakewatch Expeditions
+  - Explorations One
+source: https://docs.databricks.com/aws/en/lakewatch/explorations/
+verified: '2026-12-16'

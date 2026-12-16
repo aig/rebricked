@@ -7,10 +7,12 @@ what:
 fact:
   - note: An OEM driver licensed from Simba Technologies that let Tableau and other BI tools speak ODBC to your cluster; its lineage traces back to a 2014 driver built for Shark, Spark's early SQL front-end.
     link: https://www.databricks.com/blog/2014/04/30/databricks-partners-with-simba-to-deliver-shark-odbc-driver.html#:~:text=connectivity%20solution%20for%20Shark
+  - note: It is on a clock - deprecated, with no new versions published, support ending in March 2027, and the archive downloads due to be removed after that.
+    link: https://docs.databricks.com/aws/en/release-notes/whats-coming#:~:text=Support%20for%20the%20driver%20ends%20in%20March%202027
 status:
   value: renamed
   link: https://docs.databricks.com/aws/en/integrations/odbc/migration#:~:text=Databricks%20renamed%20the%20ODBC%20driver
-  date: '2026-08-20'
+  date: '2026-12-16'
 from:
   date: '2014'
   link: https://www.databricks.com/blog/2014/04/30/databricks-partners-with-simba-to-deliver-shark-odbc-driver.html#:~:text=standards%2Dbased%20connectivity%20solution%20for%20Shark
@@ -19,6 +21,9 @@ to:
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/february#:~:text=renamed%20from%20Simba%20Spark%20ODBC%20Driver%20to%20Databricks%20ODBC%20Driver
 successorId: databricks-odbc-driver
 links:
+  - url: https://docs.databricks.com/aws/en/release-notes/whats-coming
+    kind: official
+    label: 'Databricks docs: Simba Spark ODBC Driver support will end (March 2027)'
   - url: https://www.databricks.com/blog/2014/04/30/databricks-partners-with-simba-to-deliver-shark-odbc-driver.html
     kind: community
     label: 'Databricks blog: Simba ODBC (2014)'
@@ -26,4 +31,4 @@ links:
     kind: internet
     label: 'insightsoftware: Databricks ODBC'
 source: https://docs.databricks.com/aws/en/integrations/odbc/migration
-verified: '2026-08-20'
+verified: '2026-12-16'

@@ -1,0 +1,59 @@
+id: unity-ontology
+name: Unity Ontology
+aliases:
+  - Ontology
+  - Unity Catalog ontology
+  - Ontology Manager
+  - Unity Ontology MCP tools
+category: AI / BI
+what:
+  note: The unified context layer for AI agents - a business-aware map of an organization, governed by Unity Catalog permissions, that combines modeled knowledge defined in Unity Catalog semantics with learned knowledge built automatically from existing assets and usage.
+  link: https://docs.databricks.com/aws/en/unity-ontology/#:~:text=Unity%20Ontology%20is%20the%20unified%20context%20layer%20built%20for%20all%20of%20your%20AI%20agents
+fact:
+  - note: The new name came with a wider guest list - agents on any platform, ChatGPT and Claude included, can pull business context from it over MCP and save what they learn back as draft Pages.
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Agents%20on%20any%20platform%2C%20such%20as%20ChatGPT%2C%20Claude%2C%20or%20agents%20you%20build
+  - note: It was open sourced in Unity Catalog OSS on launch day, with import and export promised in RDF, OWL, OKF and Ossie - a list that ends in the words coming soon.
+    link: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=RDF%2C%20OWL%2C%20OKF%20and%20Ossie%20%28coming%20soon%29
+  - note: You cannot edit what it has learned - to change a learned snippet you fix the asset it came from, or outrank it with modeled knowledge.
+    link: https://docs.databricks.com/aws/en/unity-ontology/#:~:text=You%20can%27t%20edit%20learned%20knowledge%20snippets%20directly
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
+  date: '2026-12-16'
+releases:
+  - type: public-preview
+    date: 2026-06
+    link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=automatically%20builds%20and%20maintains%20a%20map%20of%20your%20business
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Ontology%20is%20now%20generally%20available
+from:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
+occasion:
+  date: 2026-12
+  link: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
+  note: Launch blog post, December 16, 2026
+limitations:
+  note: Ontology snippets don't support customer-managed keys (CMK). Learned snippets can't be edited directly. Snippets are gated by Unity Catalog permissions, except those created from external knowledge sources, which are available to every user in the account. Curating snippets is free for now, with Databricks reserving the right to change the pricing.
+  link: https://docs.databricks.com/aws/en/unity-ontology/#:~:text=Ontology%20snippets%20don%27t%20support
+  date: '2026-12-16'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Genie Ontology is now Unity Ontology (December 15, 2026)'
+  - url: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai
+    kind: official
+    label: 'Databricks blog: Introducing Unity Ontology, the open, governed context layer for enterprise AI (December 16, 2026)'
+  - url: https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology
+    kind: official
+    label: 'Databricks blog: Introducing Ontology Manager, the control plane for your enterprise ontology (December 16, 2026)'
+  - url: https://docs.databricks.com/aws/en/agents/mcp-tools/unity-ontology
+    kind: official
+    label: 'Databricks docs: Unity Ontology MCP tools'
+prediction:
+  - Unity Context
+  - Unity Ontology One
+  - Lakehouse Ontology
+source: https://docs.databricks.com/aws/en/unity-ontology/
+verified: '2026-12-16'

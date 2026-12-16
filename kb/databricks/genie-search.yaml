@@ -6,43 +6,42 @@ aliases:
   - Connected sources
 category: AI / BI
 what:
-  note: A Genie Ontology component that builds and maintains a permission-aware search index over the places an organization keeps its knowledge - Google Drive, Jira Cloud, Confluence Cloud, and Workday - so Genie One can search documents, tickets, and people in one place and only show each user what they could already open at the source.
-  link: https://docs.databricks.com/aws/en/genie/genie-ontology/search-index#:~:text=Genie%20Search%20builds%20and%20maintains%20a%20search%20index%20across%20the%20sources%20where%20your%20organization%20keeps%20its%20knowledge
+  note: A Genie Ontology component that indexed an organization's knowledge in sources such as Google Drive, Jira, Confluence, and Workday, so Genie One could search all of it in one place and only show each user what they could already open at the source.
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20indexes%20your%20organization%27s%20knowledge%20in%20sources%20such%20as%20Google%20Drive%2C%20Jira%2C%20Confluence%2C%20and%20Workday
 fact:
-  - note: It is Genie One's search, not Genie's - the docs are explicit that Genie Code doesn't use its content, so the coding agent and the chat agent have different ideas of what the company knows.
-    link: https://docs.databricks.com/aws/en/genie/genie-ontology/search-index#:~:text=Genie%20Search%20content%20is%20available%20in%20Genie%20One%20only.%20Genie%20Code%20doesn%27t%20use%20it
-  - note: Permissions are indexed alongside each document and refreshed on the same schedule as the content, and for non-public documents Genie rechecks access against the source at query time, through a short cache.
-    link: https://docs.databricks.com/aws/en/genie/genie-ontology/search-index#:~:text=Genie%20Search%20also%20rechecks%20access%20against%20the%20source%20at%20query%20time
-  - note: Indexing is free for now and can take hours or days for a first pass, and there is no API for any of it - every source is wired up by hand in the account console.
-    link: https://docs.databricks.com/aws/en/genie/genie-ontology/search-index#:~:text=There%20is%20no%20API%20for%20managing%20sources.%20Setup%20is%20in%20the%20account%20console
+  - note: Permissions were not an afterthought - Databricks indexed each document's permissions together with its content and kept both current, so search results never showed a document its reader could not open.
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Databricks%20indexes%20each%20document%27s%20permissions%20with%20its%20content%20and%20keeps%20both%20current
+  - note: By default every user in the account could use it, and only on December 9, 2026 did account admins get a way to limit it to specific users and groups - say, to pilot it with one team.
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=By%20default%2C%20all%20account%20users%20can%20use%20Genie%20Search
+  - note: The name survives in the plumbing - the account console preview that turns on SharePoint indexing is still called Genie Search Index (SharePoint).
+    link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=Genie%20Search%20Index%20%28SharePoint%29
 status:
-  value: active
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20is%20now%20generally%20available
-  date: '2026-11-10'
+  value: renamed
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Search%20is%20now%20Unity%20Search
+  date: '2026-12-16'
 releases:
   - type: ga
     date: 2026-11
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20is%20now%20generally%20available
-introducedAt:
+from:
   date: 2026-11
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20is%20now%20generally%20available
-limitations:
-  note: Account admin only, set up in the account console with no API, and every source in an account shares one geo (changing it means removing and reconnecting them all). Content is used by Genie One only, not Genie Code, and isn't available in AWS GovCloud regions or in the Mainland China and Middle East and Africa geos. Nothing can be excluded from a source, Google Drive files over 100 MB are skipped and over 10 MB keep metadata only, PDFs are indexed without OCR, and only Jira Cloud and Confluence Cloud are supported, not on-premises.
-  link: https://docs.databricks.com/aws/en/genie/genie-ontology/search-index#:~:text=or%20in%20AWS%20GovCloud%20regions
-  date: '2026-12-04'
+to:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Search%20is%20now%20Unity%20Search
+successorId: unity-search
 links:
-  - url: https://docs.databricks.com/aws/en/genie-one/search
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
     kind: official
-    label: 'Databricks docs: Use Genie Search in Genie One'
-  - url: https://docs.databricks.com/aws/en/genie-one/people
-    kind: official
-    label: 'Databricks docs: Browse org directories in Genie One (powered by the Workday source)'
-  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20is%20now%20generally%20available
+    label: 'Databricks release notes: Genie Search is now Unity Search (December 15, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
     kind: official
     label: 'Databricks release notes: Genie Search is now generally available (November 9, 2026)'
+  - url: https://docs.databricks.com/aws/en/genie-one/search
+    kind: official
+    label: 'Databricks docs: the Genie One search page, since retitled Use Unity Search in Genie One'
 prediction:
   - Genie Enterprise Search
-  - Unity Search
   - Genie Ontology Index
-source: https://docs.databricks.com/aws/en/genie/genie-ontology/search-index
-verified: '2026-12-04'
+source: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+verified: '2026-12-16'

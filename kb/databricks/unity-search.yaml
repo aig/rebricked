@@ -1,0 +1,50 @@
+id: unity-search
+name: Unity Search
+aliases:
+  - Unity Search index
+  - Unity Ontology search index
+category: AI / BI
+what:
+  note: An extension of Unity Ontology that builds and maintains a permission-aware search index over the places an organization keeps its knowledge - Google Drive, Jira, Confluence, SharePoint (Beta), and Workday - so Genie can search them all at once and show each user only what they could already open at the source.
+  link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=Unity%20Search%20builds%20and%20maintains%20a%20search%20index%20across%20the%20sources%20where%20your%20organization%20keeps%20its%20knowledge
+fact:
+  - note: Exclusions are a one-shot decision - set when a source is first connected, and never changeable afterwards, not even by removing the source and adding it again.
+    link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=You%20can%27t%20change%20an%20exclusion%20list%20later%2C%20even%20by%20removing%20and%20re%2Dadding%20the%20source
+  - note: To show people only the SharePoint files they are allowed to open, it asks for Sites.FullControl.All - and the docs admit that this lets the application make changes, not only read.
+    link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=also%20allow%20the%20application%20to%20make%20changes%2C%20not%20only%20read
+  - note: A first indexing pass can take hours or days, during which the source just sits at Provisioning until it flips to Searchable.
+    link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=Initial%20indexing%20can%20take%20hours%20or%20days
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Search%20is%20now%20Unity%20Search
+  date: '2026-12-16'
+releases:
+  - type: ga
+    date: 2026-11
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20is%20now%20generally%20available
+from:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Search%20is%20now%20Unity%20Search
+limitations:
+  note: Account admin only, set up in the account console with no API, and every source in an account shares one geo (changing it means removing and reconnecting them all). Content is available in Genie One only, not Genie Code, and the service isn't available in AWS GovCloud regions or in the Mainland China and Middle East and Africa geos. Google Drive shared drives and SharePoint site collections can be excluded only at initial setup, Google Drive and SharePoint files over 100 MB are skipped and over 10 MB keep metadata only, PDFs are indexed without OCR, SharePoint lists and site pages aren't indexed, and only Jira Cloud and Confluence Cloud are supported, not on-premises. SharePoint support is in Beta.
+  link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=Unity%20Search%20content%20is%20available%20in%20Genie%20One%20only
+  date: '2026-12-16'
+links:
+  - url: https://docs.databricks.com/aws/en/genie-one/search
+    kind: official
+    label: 'Databricks docs: Use Unity Search in Genie One'
+  - url: https://docs.databricks.com/aws/en/genie-one/people
+    kind: official
+    label: 'Databricks docs: Browse org directories in Genie One (powered by the Workday source)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Genie Search is now Unity Search (December 15, 2026)'
+  - url: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai
+    kind: official
+    label: 'Databricks blog: Introducing Unity Ontology - "Unity Search (formerly Genie Search)" (December 16, 2026)'
+prediction:
+  - Unity Enterprise Search
+  - Unity Search One
+  - Lakehouse Search
+source: https://docs.databricks.com/aws/en/unity-ontology/search-index
+verified: '2026-12-16'

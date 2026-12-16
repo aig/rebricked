@@ -1,0 +1,38 @@
+id: twilio-connector
+name: 'Twilio connector'
+aliases:
+  - 'Twilio'
+  - 'Lakeflow Connect for Twilio'
+category: Data engineering
+what:
+  note: 'A managed Lakeflow Connect connector that ingests call, message, phone number, usage, Conversations, Studio, Elastic SIP Trunking, and Verify data from Twilio into Databricks.'
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio#:~:text=ingests%20call%2C%20message%2C%20phone%20number%2C%20usage
+fact:
+  - note: 'Incremental ingestion is simply not supported: every table is a full refresh, every time.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio#:~:text=All%20tables%20use%20full%20refresh
+  - note: 'It polls the Twilio REST APIs on a schedule, and its own page sends anyone who wants events as they happen to a different product, Zerobus Ingest.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio#:~:text=To%20stream%20Twilio%20events%20to%20a%20Unity%20Catalog%20table%20as%20they%20happen
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio#:~:text=Lakeflow%20Connect%20for%20Twilio
+  date: '2026-12-16'
+releases:
+  - type: beta
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Twilio%20connector%20is%20available%20in%20Beta
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Twilio%20connector%20is%20available%20in%20Beta
+limitations:
+  note: 'Beta, turned on from the Previews page. Twilio Account SID and Auth Token only (no OAuth U2M or M2M); no incremental ingestion (all tables use full refresh); no API-based row filtering; SCD Type 2 only on the addresses, conference_participants, outgoing_caller_ids and roles tables; no schema evolution for data type changes, and a column rename needs a full refresh.'
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio
+  date: '2026-12-16'
+links:
+  - url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio
+    kind: official
+    label: 'Databricks docs: Twilio connector'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Twilio connector is available in Beta (December 16, 2026)'
+source: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/twilio
+verified: '2026-12-16'
