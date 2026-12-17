@@ -18,19 +18,19 @@ fact:
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=On%20alerts%2C%20Create%20investigation%20replaces%20Triage%20with%20Genie
 status:
   value: active
-  link: https://docs.databricks.com/aws/en/lakewatch/investigations/#:~:text=The%20workflow%2C%20labels%2C%20and%20permissions%20can%20change
-  date: '2026-12-04'
+  link: https://docs.databricks.com/aws/en/lakewatch/investigations/#:~:text=so%20that%20Genie%20can%20triage%20them%20together
+  date: '2026-12-16'
 introducedAt:
   date: 2026-12
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Lakewatch%20now%20supports%20investigations
 limitations:
-  note: Experimental, inside a product that is itself in Beta - the workflow, labels, and permissions can change. An investigation is created only from alerts, holds up to 150 of them, and cannot gain or lose alerts or move to another folder afterwards; Genie's queries run only on a serverless SQL warehouse.
+  note: Part of Lakewatch, which is itself in Beta (the page no longer carries the Experimental label it launched with). An investigation is created only from alerts, holds up to 150 of them, and cannot gain or lose alerts or move to another folder afterwards; Genie's queries run only on a serverless SQL warehouse.
   link: https://docs.databricks.com/aws/en/lakewatch/investigations/#:~:text=An%20investigation%20can%20include%20up%20to%20150%20alerts
-  date: '2026-12-04'
+  date: '2026-12-16'
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
     kind: official
-    label: 'Databricks release notes: Lakewatch investigations (Experimental) (December 1, 2026)'
+    label: 'Databricks release notes: Lakewatch investigations (December 1, 2026)'
   - url: https://docs.databricks.com/aws/en/lakewatch/
     kind: official
     label: 'Databricks docs: Lakewatch documentation'
@@ -39,4 +39,4 @@ prediction:
   - Lakewatch Cases
   - Investigations One
 source: https://docs.databricks.com/aws/en/lakewatch/investigations/
-verified: '2026-12-04'
+verified: '2026-12-16'

@@ -9,6 +9,73 @@ shows the what. Plain, simple English: short sentences, common words, no jargon 
 and product names themselves. Some older entries have no `Why:` line - the reason was never
 recorded, and a made-up reason is worse than none.
 
+## 2026-12-16
+
+### Added
+- **Two renames and six new cards from the news of December 4 to 16: Genie Ontology is now Unity
+  Ontology, Genie Search is now Unity Search.**
+
+  **Why:** a refresh of the release-notes mirror brought in 36 new December platform notes, two
+  backfilled November notes, new blocks on the AI/BI and Unity Gateway notes, and 17 new blog
+  posts. On December 15 Databricks renamed Genie Ontology to Unity Ontology and Genie Search to
+  Unity Search and moved the docs to `/unity-ontology/`, so both cards named something that no
+  longer exists and most of their quotes had gone dead. Six named things with their own doc pages
+  had no card. Everything else in the window changed no name and stays with its card: Flash in
+  Genie Agents GA, the Genie One Memory page, Lakewatch alerts to Slack and email, Serverless
+  Private Git GA, the `pipeline_events` system table GA, account-level ingress policies GA,
+  scoped OAuth secrets GA, multiple job triggers GA, a dozen Lakeflow Designer notes, and the
+  new models on Unity Gateway.
+
+  **What:** new `active` tips `unity-ontology` and `unity-search` (both `from` December 2026,
+  carrying the earlier maturity stages); `genie-ontology` and `genie-search` are now `renamed`
+  and chained to them, with their citations moved to the release notes that still say the old
+  names. Both old cards had guessed the new name in `prediction`; a real name cannot stay
+  labelled as invented, so those two guesses are removed. New `active` cards:
+  `lakewatch-explorations` (December 2026, replaces the Lakewatch query page that retires on
+  January 1, 2027), `genie-for-industries` (GA), `opensharing-global-distribution` (Beta),
+  `twilio-connector` (Beta), `teamdesk-connector` (Beta), and
+  `sentinelone-activity-logs-connector` (Private Preview). All eight are wired into `NAV`.
+  Looked at and left out on purpose: Ontology Manager (called GA in a December 16 blog post,
+  but no release note dates it, so it is an alias on `unity-ontology` for now); Serverless
+  Private Git (GA, but the mirror holds no note for its preview, so its start date is not
+  sourced yet); and the Appfigures connector, Dashboards in Genie One, and live data in Genie
+  One artifacts, whose notes are dated December 17 and 18, after today.
+
+### Changed
+- **Five cards moved a maturity stage or a date.**
+
+  **Why:** the same refresh showed Lakehouse Real-Time going to Public Preview on December 16,
+  Managed warehouse for MLflow going to Public Preview on December 14, AWS Secrets Manager
+  secrets in Unity Catalog going GA on December 7, and `ai_top_drivers` going GA on December 11.
+  It also showed the OPTIMIZE EXTENDED note re-dated: it sat under November 16 at the last
+  check and now sits under December 7, so the card's Beta date was a month early.
+
+  **What:** `lakehouse-real-time` and `managed-warehouse-for-mlflow` gain a `public-preview`
+  stage for December 2026 and limitations rewritten from the current pages (Lakehouse//RT is
+  now a per-workspace toggle, reads system tables, and no longer bans spatial types).
+  `external-secrets-in-unity-catalog` gains a `ga` stage and the new page title as an alias.
+  `ai-functions` gains the `ai_top_drivers` alias and a link to its GA note. `optimize-extended`
+  now says Beta in December 2026 and cites the December note.
+
+### Fixed
+- **Eleven citations on five cards pointed at text that is no longer on the page, and two of
+  them hid a claim that had stopped being true.**
+
+  **Why:** `check_anchors.py` on the cards this news touched found the external secrets page
+  rewritten for GA (six dead quotes, and the old fact that Databricks never keeps a value is
+  now softened by "retrieved values may be cached on the compute"). The ODBC migration page
+  dropped its promise that Simba driver versions stay supported for two years: the driver is
+  now deprecated, with support ending in March 2027. The Lakewatch investigations page dropped
+  its Experimental wording.
+
+  **What:** `external-secrets-in-unity-catalog` has its description, three facts, status link,
+  and limitations re-quoted from the current page. `databricks-odbc-driver` swaps the two-year
+  fact for the side-by-side migration one, and `simba-spark-odbc-driver` gains a fact and a
+  link for the March 2027 end of support. `lakewatch-investigations` cites the page's opening
+  line and no longer calls itself Experimental. `external-knowledge-sources` now points at
+  its `/unity-ontology/` URLs. A full-dataset run still reports 123 dead quotes on about 70
+  other cards and one guide; they predate this change and are not fixed here.
+
 ## 2026-12-04
 
 ### Changed

@@ -11,8 +11,8 @@ what:
 fact:
   - note: For years this was the third-party 'Simba Spark' driver in disguise - Databricks only put its own name on it in February 2026, and the rename shipped with a migration guide for updating your connections.
     link: https://docs.databricks.com/aws/en/integrations/odbc/migration#:~:text=Databricks%20renamed%20the%20ODBC%20driver%20in%20February%202026
-  - note: Databricks stopped distributing new versions of the legacy Simba-branded driver but promised existing versions would stay supported for two years.
-    link: https://docs.databricks.com/aws/en/integrations/odbc/migration#:~:text=existing%20versions%20remain%20supported%20for%20two%20years
+  - note: The Simba-branded driver it replaced is now deprecated with support ending in March 2027, but nobody has to jump at once - the two drivers can be installed side by side and connections migrated one application at a time.
+    link: https://docs.databricks.com/aws/en/integrations/odbc/migration#:~:text=Both%20drivers%20can%20coexist%20during%20migration
 status:
   value: active
   link: https://docs.databricks.com/aws/en/integrations/odbc/migration#:~:text=Databricks%20renamed%20the%20ODBC%20driver
@@ -41,4 +41,4 @@ prediction:
   - Unity ODBC Driver
   - Genie Connect
 source: https://docs.databricks.com/aws/en/integrations/odbc/migration
-verified: '2026-08-20'
+verified: '2026-12-16'

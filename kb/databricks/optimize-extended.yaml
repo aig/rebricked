@@ -18,23 +18,23 @@ fact:
     link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=can%20run%20even%20when%20the%20command%20returns%20a%20recommendation
 status:
   value: active
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
-  date: '2026-12-04'
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
+  date: '2026-12-16'
 releases:
   - type: beta
-    date: 2026-11
-    link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
 introducedAt:
-  date: 2026-11
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Choose%20clustering%20keys%20on%20demand%20with%20OPTIMIZE%20EXTENDED
 limitations:
   note: Beta, turned on by a workspace admin from the Previews page. Needs a Unity Catalog managed table with predictive optimization enabled, ownership of the table or the MODIFY privilege, and Databricks Runtime 19 or above on Databricks Runtime compute; path-based references, materialized views, and streaming tables are not supported. It cannot be combined with FULL, WHERE, ZORDER BY, or DRY RUN, and a recommendation does not replace manually selected keys or convert a partitioned table to liquid clustering.
   link: https://docs.databricks.com/aws/en/tables/operations/optimize-extended#:~:text=Path%2Dbased%20references%2C%20materialized%20views%2C%20and%20streaming%20tables%20are%20not%20supported
   date: '2026-12-04'
 links:
-  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
     kind: official
-    label: 'Databricks release notes: Choose clustering keys on demand with OPTIMIZE EXTENDED (Beta) (November 16, 2026)'
+    label: 'Databricks release notes: Choose clustering keys on demand with OPTIMIZE EXTENDED (Beta) (December 7, 2026; the note first appeared under November 16 and was re-dated)'
   - url: https://docs.databricks.com/aws/en/tables/automatic-liquid-clustering
     kind: official
     label: 'Databricks docs: Automatic liquid clustering'
@@ -43,4 +43,4 @@ prediction:
   - Predictive OPTIMIZE
   - Genie Optimize
 source: https://docs.databricks.com/aws/en/tables/operations/optimize-extended
-verified: '2026-12-04'
+verified: '2026-12-16'
