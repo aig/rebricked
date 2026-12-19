@@ -1,0 +1,38 @@
+id: appfigures-connector
+name: 'Appfigures connector'
+aliases:
+  - 'Appfigures'
+  - 'Lakeflow Connect for Appfigures'
+category: Data engineering
+what:
+  note: 'A managed Lakeflow Connect connector that ingests app sales, revenue, subscription, ad, rating, payment, usage, and estimate reports, plus product, user, and reference data, from Appfigures into Databricks.'
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures#:~:text=ingests%20app%20sales%2C%20revenue%2C%20subscription%2C%20ad%2C%20rating%2C%20payment%2C%20usage%2C%20and%20estimate%20reports
+fact:
+  - note: 'It maps an app store business onto 19 source tables, of which only the seven report tables sync incrementally - the rest are re-read in full every time.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures-reference#:~:text=supports%2019%20source%20tables
+  - note: 'SCD Type 2 is supported, except on the ten tables that carry VARIANT columns.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures#:~:text=don%27t%20support%20SCD%20type%202
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures#:~:text=Lakeflow%20Connect%20for%20Appfigures
+  date: '2026-12-19'
+releases:
+  - type: beta
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Appfigures%20connector%20%28Beta%29
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Appfigures%20connector%20%28Beta%29
+limitations:
+  note: 'Beta, turned on by a workspace admin through the Lakeflow Connect for Appfigures preview. OAuth U2M only (no OAuth M2M, personal access token, or username/password); no API-based row filtering; no SCD Type 2 on tables with VARIANT columns; no schema evolution for data type changes, and a column rename needs a full refresh.'
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures
+  date: '2026-12-19'
+links:
+  - url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures
+    kind: official
+    label: 'Databricks docs: Appfigures connector'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Appfigures connector (Beta, December 17, 2026)'
+source: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/appfigures
+verified: '2026-12-19'

@@ -1,0 +1,52 @@
+id: ontology-manager
+name: Ontology Manager
+aliases:
+  - Ontology tab
+  - Unity Ontology Manager
+  - Discover page Ontology tab
+category: AI / BI
+what:
+  note: The Ontology tab of the Discover page, where an organization explores, curates, and monitors its Unity Ontology by domain - with health metrics on how Genie One conversations use that knowledge and a review queue of suggested improvements.
+  link: https://docs.databricks.com/aws/en/unity-ontology/ontology-manager#:~:text=Ontology%20Manager%20is%20where%20your%20organization%20explores%2C%20curates%2C%20and%20monitors%20its
+fact:
+  - note: Its built-in assistant does not ask twice - Genie Code makes changes without a separate confirmation, deleting domains and their pages included, and there is no undo.
+    link: https://docs.databricks.com/aws/en/unity-ontology/ontology-manager#:~:text=Genie%20Code%20makes%20changes%20without%20a%20separate%20confirmation
+  - note: It keeps a leaderboard - a Top contributors list of the people whose content Genie One conversations lean on most.
+    link: https://docs.databricks.com/aws/en/unity-ontology/ontology-manager#:~:text=The%20people%20whose%20content%20Genie%20One%20conversations%20use%20most
+  - note: The launch post already bills it as the place where you will model relationships and actions in an interactive graph - in the future tense.
+    link: https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology#:~:text=Ontology%20Manager%20is%20also%20where%20you%27ll%20be%20able%20to%20model%20the%20relationships%20and%20actions
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Ontology%20Manager%20is%20generally%20available
+  date: '2026-12-19'
+releases:
+  - type: ga
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Ontology%20Manager%20is%20generally%20available
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Ontology%20Manager%20is%20generally%20available
+occasion:
+  date: 2026-12
+  link: https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology#:~:text=Today%20we%20are%20announcing%20the%20General%20Availability%20of%20Ontology%20Manager
+  note: Launch blog post, December 16, 2026
+limitations:
+  note: On workspaces with the compliance security profile enabled, Discover Page, which includes Ontology Manager, is disabled by default until a workspace admin enables it. Genie Code isn't available when Ontology Manager is opened from Genie One, and the changes Genie Code makes there can't be undone.
+  link: https://docs.databricks.com/aws/en/unity-ontology/ontology-manager#:~:text=which%20includes%20Ontology%20Manager%2C%20is%20disabled%20by%20default
+  date: '2026-12-19'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Ontology Manager is generally available (December 16, 2026)'
+  - url: https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology
+    kind: official
+    label: 'Databricks blog: Introducing Ontology Manager, the control plane for your enterprise ontology (December 16, 2026)'
+  - url: https://docs.databricks.com/aws/en/discover/discover-page
+    kind: official
+    label: 'Databricks docs: Discover page'
+prediction:
+  - Unity Ontology Studio
+  - Ontology Manager One
+  - Genie Ontologist
+source: https://docs.databricks.com/aws/en/unity-ontology/ontology-manager
+verified: '2026-12-19'

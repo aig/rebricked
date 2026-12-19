@@ -1,0 +1,51 @@
+id: search-optimization
+name: Search optimization
+aliases:
+  - Search Optimization
+  - ENABLE SEARCH OPTIMIZATION
+  - search optimization for Unity Catalog managed tables
+  - search_substring
+  - search_word
+category: Data engineering
+what:
+  note: A per-column setting on Unity Catalog managed Delta Lake and Iceberg tables that speeds up selective word and substring lookups in text columns by skipping files that cannot contain a match, with predictive optimization maintaining the acceleration structures in the background.
+  link: https://docs.databricks.com/aws/en/optimizations/search-optimization#:~:text=Search%20optimization%20speeds%20up%20selective%20word%20and%20substring%20lookups%20in%20text%20columns
+fact:
+  - note: It has a minimum attention span - a substring needs at least 5 characters and a word at least 3 before a lookup gets any faster.
+    link: https://docs.databricks.com/aws/en/optimizations/search-optimization#:~:text=Words%20need%20at%20least%203%20characters
+  - note: Every column and search mode you switch on spends one of a table's 10 index slots, a budget it shares with vector indexes.
+    link: https://docs.databricks.com/aws/en/optimizations/search-optimization#:~:text=a%20table%20can%20have%20at%20most%2010%20indexes%20of%20any%20kind
+  - note: The launch post claims up to 95% lower latency for selective searches on a 1TB+ table, all from a single ALTER TABLE statement.
+    link: https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization#:~:text=by%20up%20to%2095%25%20on%20a%201TB%2B%20table
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Search%20optimization%20is%20now%20generally%20available
+  date: '2026-12-19'
+releases:
+  - type: ga
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Search%20optimization%20is%20now%20generally%20available
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Search%20optimization%20is%20now%20generally%20available
+occasion:
+  date: 2026-12
+  link: https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization#:~:text=Search%20Optimization%20is%20now%20generally%20available
+  note: General availability blog post, December 17, 2026
+limitations:
+  note: Requires Databricks Runtime 19 or above and a Unity Catalog managed Delta Lake or Iceberg table with row tracking enabled - not a streaming table, materialized view, or shallow clone. A table can hold at most 10 indexes of any kind. Tables with row filters or column masks aren't supported, a column with search optimization can't be renamed, and queries aren't accelerated when they read a table shared through OpenSharing, use time travel, or read the change data feed or the table as a streaming source.
+  link: https://docs.databricks.com/aws/en/optimizations/search-optimization#:~:text=You%20can%27t%20rename%20a%20column%20that%20has%20search%20optimization
+  date: '2026-12-19'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Search optimization is now generally available (December 17, 2026)'
+  - url: https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization
+    kind: official
+    label: 'Databricks blog: Accelerating Full-Text Search in the Lakehouse with Search Optimization (December 17, 2026)'
+prediction:
+  - Unity Search Optimization
+  - Predictive Search
+  - Lakehouse Grep
+source: https://docs.databricks.com/aws/en/optimizations/search-optimization
+verified: '2026-12-19'

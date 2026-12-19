@@ -1,0 +1,31 @@
+id: full-text-search-indexes
+name: Full-text search indexes
+aliases:
+  - CREATE SEARCH INDEX
+  - full-text search index
+  - search function
+  - isearch function
+category: Data engineering
+what:
+  note: Indexes created with the CREATE SEARCH INDEX syntax to accelerate text lookups on Unity Catalog managed tables.
+  link: https://docs.databricks.com/aws/en/optimizations/full-text-search-indexes#:~:text=accelerate%20text%20lookups%20on%20Unity%20Catalog%20managed%20tables
+fact:
+  - note: Its doc page opens with an order rather than an introduction - do not create full-text search indexes.
+    link: https://docs.databricks.com/aws/en/optimizations/full-text-search-indexes#:~:text=Do%20not%20create%20full%2Dtext%20search%20indexes%20with
+  - note: There is no migration command - the official path is to drop the indexes and then switch on the replacement for the columns they covered.
+    link: https://docs.databricks.com/aws/en/optimizations/full-text-search-indexes#:~:text=drop%20them%2C%20and%20then%20enable%20search%20optimization%20on%20the%20columns%20that%20they%20covered
+status:
+  value: deprecated
+  link: https://docs.databricks.com/aws/en/optimizations/full-text-search-indexes#:~:text=Databricks%20has%20deprecated%20this%20syntax
+  date: '2026-12-19'
+deprecatedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=functions%20are%20deprecated
+successorId: search-optimization
+replacement: Search optimization
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Search optimization is now generally available - CREATE SEARCH INDEX and the search and isearch functions are deprecated (December 17, 2026)'
+source: https://docs.databricks.com/aws/en/optimizations/full-text-search-indexes
+verified: '2026-12-19'

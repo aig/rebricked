@@ -9,6 +9,8 @@ aliases:
   - ai_parse_document
   - ai_generate_text
   - ai_decide
+  - Databricks Decisions API
+  - Decisions API
   - ai_top_drivers
   - AI Functions REST API
 category: AI / ML
@@ -59,6 +61,9 @@ links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Evaluate%20text%20or%20structured%20data%20to%20return%20probabilities%2C%20choices%2C%20and%20scores
     kind: official
     label: 'Databricks release notes: ai_decide is now generally available (November 24, 2026)'
+  - url: https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms#:~:text=the%20general%20availability%20of%20the%20Databricks%20Decisions%20API
+    kind: official
+    label: 'Databricks blog: The Databricks Decisions API is now generally available - the launch name for ai_decide and its REST endpoint (December 17, 2026)'
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=ai_top_drivers
     kind: official
     label: 'Databricks release notes: ai_top_drivers is now generally available (December 11, 2026)'
@@ -73,4 +78,4 @@ prediction:
   - Lakeflow AI Functions
   - Agent Bricks Functions
 source: https://docs.databricks.com/aws/en/large-language-models/ai-functions
-verified: '2026-12-16'
+verified: '2026-12-19'

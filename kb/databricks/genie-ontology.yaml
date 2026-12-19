@@ -17,7 +17,7 @@ fact:
 status:
   value: renamed
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
-  date: '2026-12-16'
+  date: '2026-12-19'
 releases:
   - type: public-preview
     date: 2026-06
@@ -30,7 +30,7 @@ from:
   link: https://www.databricks.com/blog/introducing-genie-one-genie-ontology-and-genie-agents#:~:text=powered%20by%20Genie%20Ontology
 to:
   date: 2026-12
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
+  link: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
 successorId: unity-ontology
 occasion:
   date: 2026-06
@@ -39,7 +39,16 @@ occasion:
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
     kind: official
-    label: 'Databricks release notes: Genie Ontology is now Unity Ontology (December 15, 2026)'
+    label: 'Databricks release notes: Genie Ontology is now Unity Ontology (first published under December 15, 2026; the note now reads December 17)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=explore%20your%20organization%27s%20Unity%20Ontology%20by%20domain
+    kind: official
+    label: 'Databricks release notes: Ontology Manager is generally available (December 16, 2026) - a note dated before the 17th that already says Unity Ontology'
+  - url: https://docs.databricks.com/aws/en/unity-ontology/
+    kind: official
+    label: 'Databricks docs: Unity Ontology (the page read Last updated on Dec 15, 2026 when checked on December 19, 2026)'
+  - url: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
+    kind: official
+    label: 'Databricks blog: Introducing Unity Ontology - "Genie Ontology is now Unity Ontology" (December 16, 2026)'
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
     kind: official
     label: 'Databricks release notes: Genie Ontology is now generally available (November 9, 2026)'
@@ -56,4 +65,4 @@ prediction:
   - Genie Ontology One
   - Genie Knowledge Graph
 source: https://docs.databricks.com/aws/en/release-notes/product/2026/december
-verified: '2026-12-16'
+verified: '2026-12-19'

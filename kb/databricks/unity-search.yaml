@@ -17,14 +17,14 @@ fact:
 status:
   value: active
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Search%20is%20now%20Unity%20Search
-  date: '2026-12-16'
+  date: '2026-12-19'
 releases:
   - type: ga
     date: 2026-11
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Search%20is%20now%20generally%20available
 from:
   date: 2026-12
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Search%20is%20now%20Unity%20Search
+  link: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=%28formerly%20Genie%20Search%29
 limitations:
   note: Account admin only, set up in the account console with no API, and every source in an account shares one geo (changing it means removing and reconnecting them all). Content is available in Genie One only, not Genie Code, and the service isn't available in AWS GovCloud regions or in the Mainland China and Middle East and Africa geos. Google Drive shared drives and SharePoint site collections can be excluded only at initial setup, Google Drive and SharePoint files over 100 MB are skipped and over 10 MB keep metadata only, PDFs are indexed without OCR, SharePoint lists and site pages aren't indexed, and only Jira Cloud and Confluence Cloud are supported, not on-premises. SharePoint support is in Beta.
   link: https://docs.databricks.com/aws/en/unity-ontology/search-index#:~:text=Unity%20Search%20content%20is%20available%20in%20Genie%20One%20only
@@ -38,7 +38,10 @@ links:
     label: 'Databricks docs: Browse org directories in Genie One (powered by the Workday source)'
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
     kind: official
-    label: 'Databricks release notes: Genie Search is now Unity Search (December 15, 2026)'
+    label: 'Databricks release notes: Genie Search is now Unity Search (first published under December 15, 2026; the note now reads December 17)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=explore%20your%20organization%27s%20Unity%20Ontology%20by%20domain
+    kind: official
+    label: 'Databricks release notes: Ontology Manager is generally available (December 16, 2026) - a note dated before the 17th that already says Unity Ontology'
   - url: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai
     kind: official
     label: 'Databricks blog: Introducing Unity Ontology - "Unity Search (formerly Genie Search)" (December 16, 2026)'
@@ -47,4 +50,4 @@ prediction:
   - Unity Search One
   - Lakehouse Search
 source: https://docs.databricks.com/aws/en/unity-ontology/search-index
-verified: '2026-12-16'
+verified: '2026-12-19'

@@ -10,7 +10,7 @@ what:
   note: Slide decks and other custom visual pages that Genie One builds from your data and saves to your workspace, where you edit, present, and share them - and anyone viewing can Ask Genie about the data behind a chart or number.
   link: https://docs.databricks.com/aws/en/genie-one/artifacts#:~:text=Artifacts%20are%20slide%20decks%20and%20other%20custom%20visual%20pages%20that%20Genie%20One%20builds%20from%20your%20data
 fact:
-  - note: An artifact carries a snapshot of its query results around with it, so anyone who can view the artifact can see its data, source-table access or not - and the snapshot never updates when the source data changes.
+  - note: A snapshot dataset travels inside the artifact, so anyone who can view the artifact can see its data, source-table access or not - and it does not update when the source data changes until you ask Genie to refresh it.
     link: https://docs.databricks.com/aws/en/genie-one/artifacts#:~:text=Anyone%20who%20can%20view%20the%20artifact%20can%20see%20its%20data
   - note: The name was already taken in-house, so the docs stop to clarify that Genie One artifacts are unrelated to MLflow artifacts, the files MLflow logs with a model run.
     link: https://docs.databricks.com/aws/en/genie-one/artifacts#:~:text=unrelated%20to%20MLflow%20artifacts
@@ -28,16 +28,22 @@ introducedAt:
   date: 2026-11
   link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=Artifacts%20and%20slides%20in%20Genie%20One
 limitations:
-  note: Beta, turned on by a workspace admin through the Artifacts preview. Each stored file has a size limit - 5 MB for data, 5 MB for pages and components, 10 MB for images - and printing or saving as PDF allows at most 50 MB across all files. Artifacts run in a sandbox without network access, so they can't load external scripts, fonts, or images or write data back to tables or external systems, and their data is a snapshot that does not refresh.
+  note: Beta, turned on by a workspace admin through the Artifacts preview. Each stored file has a size limit - 5 MB for data, 5 MB for pages and components, 10 MB for images - and printing or saving as PDF allows at most 50 MB across all files. Artifacts run in a sandbox without network access, so they can't load external scripts, fonts, or images or write data back to tables or external systems. Snapshot data does not update until Genie refreshes it, and a slide deck that uses live data can't be downloaded as a PDF.
   link: https://docs.databricks.com/aws/en/genie-one/artifacts#:~:text=Artifacts%20run%20in%20a%20sandbox%20without%20network%20access
-  date: '2026-11-13'
+  date: '2026-12-19'
 links:
   - url: https://docs.databricks.com/aws/en/genie-one/slides
     kind: official
     label: 'Databricks docs: Slides in Genie One (Beta)'
+  - url: https://docs.databricks.com/aws/en/genie-one/dashboards
+    kind: official
+    label: 'Databricks docs: Dashboards in Genie One (Beta)'
+  - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
+    kind: official
+    label: 'Databricks AI/BI release notes: Live data in Genie One artifacts (Beta, December 18, 2026)'
 prediction:
   - Genie Slides
   - Genie Canvas
   - Genie One Decks
 source: https://docs.databricks.com/aws/en/genie-one/artifacts
-verified: '2026-11-13'
+verified: '2026-12-19'

@@ -66,6 +66,9 @@ links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/july
     kind: official
     label: 'Databricks release notes: Private Link for account-level resources (Beta, July 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Inbound Private Link for account-level resources is now generally available (December 14, 2026)'
   - url: https://www.databricks.com/blog/inbound-private-link-now-supports-account-level-genie-one-account-console-and-custom-urls
     kind: official
     label: 'Databricks blog: Inbound Private Link now supports account-level Genie One, the account console, and custom URLs'
@@ -74,4 +77,4 @@ prediction:
   - Lakehouse Private Link
   - Omnidirectional Private Link
 source: https://docs.databricks.com/aws/en/security/network/concepts/privatelink-concepts
-verified: '2026-09-27'
+verified: '2026-12-19'

@@ -1,0 +1,48 @@
+id: code-execution-in-genie-one
+name: Code execution in Genie One
+aliases:
+  - Genie One code execution
+  - Genie One sandbox
+  - Genie One Python
+category: AI / BI
+what:
+  note: Lets Genie One run Python in a secure, isolated sandbox for work that goes beyond SQL, such as statistical analysis, forecasting, and what-if scenarios - the code runs on your behalf with your existing permissions.
+  link: https://docs.databricks.com/aws/en/genie-one/code-execution#:~:text=Code%20runs%20on%20your%20behalf%20in%20a%20secure%2C%20isolated%20sandbox%20using%20your%20existing%20permissions
+fact:
+  - note: It can read but not touch - tables, views and volumes are read-only, and the docs send you to Genie Code or a notebook if you want to write data.
+    link: https://docs.databricks.com/aws/en/genie-one/code-execution#:~:text=Read%2Donly%20Unity%20Catalog%20access
+  - note: Scheduled tasks run code with nobody watching, so Genie One checks each run's generated code against the task instructions and declines to run it when it cannot confirm a match.
+    link: https://docs.databricks.com/aws/en/genie-one/code-execution#:~:text=it%20declines%20to%20run%20the%20code
+  - note: Consumer access is not enough to get in - it needs the workspace access entitlement.
+    link: https://docs.databricks.com/aws/en/genie-one/code-execution#:~:text=Code%20execution%20requires%20the%20workspace%20access%20entitlement
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Code%20execution%20in%20Genie%20One%20%28GA%29
+  date: '2026-12-19'
+releases:
+  - type: beta
+    date: 2026-10
+    link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=Code%20execution%20in%20Genie%20One%20%28Beta%29
+  - type: ga
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Code%20execution%20in%20Genie%20One%20%28GA%29
+introducedAt:
+  date: 2026-10
+  link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=Code%20execution%20in%20Genie%20One%20%28Beta%29
+limitations:
+  note: Read-only Unity Catalog access - Genie One can read the tables, views and volumes you can read, but can't create, modify or delete Unity Catalog objects. Requires the workspace access entitlement; consumer access or Databricks SQL access alone isn't enough.
+  link: https://docs.databricks.com/aws/en/genie-one/code-execution#:~:text=Read%2Donly%20Unity%20Catalog%20access
+  date: '2026-12-19'
+links:
+  - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
+    kind: official
+    label: 'Databricks AI/BI release notes: Code execution in Genie One (Beta, October 9, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Code execution in Genie One (GA, December 17, 2026)'
+prediction:
+  - Genie One Notebooks
+  - Genie Sandbox
+  - Genie Compute
+source: https://docs.databricks.com/aws/en/genie-one/code-execution
+verified: '2026-12-19'

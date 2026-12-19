@@ -3,7 +3,6 @@ name: Unity Ontology
 aliases:
   - Ontology
   - Unity Catalog ontology
-  - Ontology Manager
   - Unity Ontology MCP tools
 category: AI / BI
 what:
@@ -19,7 +18,7 @@ fact:
 status:
   value: active
   link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
-  date: '2026-12-16'
+  date: '2026-12-19'
 releases:
   - type: public-preview
     date: 2026-06
@@ -29,7 +28,7 @@ releases:
     link: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Ontology%20is%20now%20generally%20available
 from:
   date: 2026-12
-  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
+  link: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
 occasion:
   date: 2026-12
   link: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai#:~:text=Genie%20Ontology%20is%20now%20Unity%20Ontology
@@ -41,13 +40,16 @@ limitations:
 links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
     kind: official
-    label: 'Databricks release notes: Genie Ontology is now Unity Ontology (December 15, 2026)'
+    label: 'Databricks release notes: Genie Ontology is now Unity Ontology (first published under December 15, 2026; the note now reads December 17)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=explore%20your%20organization%27s%20Unity%20Ontology%20by%20domain
+    kind: official
+    label: 'Databricks release notes: Ontology Manager is generally available (December 16, 2026) - a note dated before the 17th that already says Unity Ontology'
+  - url: https://docs.databricks.com/aws/en/unity-ontology/
+    kind: official
+    label: 'Databricks docs: Unity Ontology (the page read Last updated on Dec 15, 2026 when checked on December 19, 2026)'
   - url: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai
     kind: official
     label: 'Databricks blog: Introducing Unity Ontology, the open, governed context layer for enterprise AI (December 16, 2026)'
-  - url: https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology
-    kind: official
-    label: 'Databricks blog: Introducing Ontology Manager, the control plane for your enterprise ontology (December 16, 2026)'
   - url: https://docs.databricks.com/aws/en/agents/mcp-tools/unity-ontology
     kind: official
     label: 'Databricks docs: Unity Ontology MCP tools'
@@ -56,4 +58,4 @@ prediction:
   - Unity Ontology One
   - Lakehouse Ontology
 source: https://docs.databricks.com/aws/en/unity-ontology/
-verified: '2026-12-16'
+verified: '2026-12-19'

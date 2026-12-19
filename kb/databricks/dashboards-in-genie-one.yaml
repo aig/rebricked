@@ -1,0 +1,41 @@
+id: dashboards-in-genie-one
+name: Dashboards in Genie One
+aliases:
+  - Genie One dashboards
+  - Genie dashboards
+  - dashboard artifacts
+category: AI / BI
+what:
+  note: Dashboards that Genie One builds from your data on request - KPIs, charts, filters, and a detail table - and saves to your workspace as artifacts, usually on live data so each viewer sees current numbers under their own permissions.
+  link: https://docs.databricks.com/aws/en/genie-one/dashboards#:~:text=Genie%20One%20builds%20dashboards%20from%20your%20data%2C%20with%20KPIs%2C%20charts%2C%20filters%2C%20and%20a%20detail%20table
+fact:
+  - note: Databricks now has two things called a dashboard, and the docs say so - a Genie One dashboard is an artifact, separate from the AI/BI dashboards you build in the dashboard editor.
+    link: https://docs.databricks.com/aws/en/genie-one/dashboards#:~:text=A%20Genie%20One%20dashboard%20is%20an%20artifact
+  - note: Your filters travel with the link - the page URL keeps the filter values, so whoever opens it lands on the same view.
+    link: https://docs.databricks.com/aws/en/genie-one/dashboards#:~:text=The%20page%20URL%20keeps%20the%20filter%20values
+  - note: There is no separate switch for it - the Beta rides on the Artifacts preview a workspace admin turns on.
+    link: https://docs.databricks.com/aws/en/genie-one/dashboards#:~:text=a%20workspace%20admin%20must%20turn%20on
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=Dashboards%20in%20Genie%20One%20%28Beta%29
+  date: '2026-12-19'
+releases:
+  - type: beta
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=Dashboards%20in%20Genie%20One%20%28Beta%29
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#:~:text=Dashboards%20in%20Genie%20One%20%28Beta%29
+links:
+  - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
+    kind: official
+    label: 'Databricks AI/BI release notes: Dashboards in Genie One (Beta, December 18, 2026)'
+  - url: https://docs.databricks.com/aws/en/genie-one/artifacts
+    kind: official
+    label: 'Databricks docs: Artifacts in Genie One (live and snapshot data)'
+prediction:
+  - Genie Dashboards
+  - AI/BI Dashboards One
+  - Genie One Boards
+source: https://docs.databricks.com/aws/en/genie-one/dashboards
+verified: '2026-12-19'

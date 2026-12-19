@@ -9,6 +9,62 @@ shows the what. Plain, simple English: short sentences, common words, no jargon 
 and product names themselves. Some older entries have no `Why:` line - the reason was never
 recorded, and a made-up reason is worse than none.
 
+## 2026-12-19
+
+### Added
+- **Seven new cards from the news of December 16 to 19: search optimization goes GA and retires
+  full-text search indexes, and Ontology Manager gets a dated GA.**
+
+  **Why:** a refresh of the release-notes mirror brought in 32 new December platform notes, one
+  backfilled November note, five new blocks on the AI/BI notes, three on the Unity Gateway notes,
+  two on the Lakebase notes, and 11 new blog posts. On December 17 search optimization went GA
+  and the same note deprecated `CREATE SEARCH INDEX` and the `search` and `isearch` functions,
+  so the dataset had neither the new thing nor the thing it replaced. Ontology Manager was held
+  back last time as an alias because no release note dated it; a December 16 note now does, and
+  it has its own doc page. Three notes that were dated after the last sweep have now arrived
+  (Appfigures connector, Dashboards in Genie One, live data in artifacts). Everything else in
+  the window changed no name and stays with its card or has no card to move: the Lakewatch
+  SentinelOne and Anthropic log sources (Beta, and not the Lakeflow Connect connectors of the
+  same names), suspend and resume for Unity Gateway services, the `system.ai_gateway.cost` table
+  (Beta), MCP Apps in Genie One, the Genie Agents API GA, the Power BI task GA, external access
+  to views through the Iceberg REST catalog GA, immutable bundle deployments (Public Preview),
+  zero-downtime app deployments by default, ServiceNow and Asana notification destinations GA,
+  the Git sidebar preview, the `all-apis` scope leaving the UI, and the GPT-5 and DeepSeek model
+  retirements.
+
+  **What:** new `active` cards `search-optimization` (GA, December 2026),
+  `compromised-credential-protection` (December 2026, on by default),
+  `code-execution-in-genie-one` (Beta October 2026, GA December 2026),
+  `dashboards-in-genie-one` (Beta), `appfigures-connector` (Beta), and `ontology-manager` (GA).
+  New `deprecated` card `full-text-search-indexes` (December 2026), with `successorId` at
+  `search-optimization`: a different syntax took over, so it is a deprecation and not a rename.
+  All seven are wired into `NAV`.
+
+### Changed
+- **Six cards follow the same news.**
+
+  **Why:** the rename note for Genie Ontology and Genie Search moved from December 15 to
+  December 17, so four link labels carried the old day. Live data in Genie One artifacts made
+  one fact on `artifacts-in-genie-one` wrong: it said an artifact's data never updates, which is
+  now true only of snapshot data. Ontology Manager having its own card means `unity-ontology`
+  should no longer own that name. Inbound Private Link for account-level resources went GA on
+  December 14, and a December 17 blog post gave `ai_decide` a product name, the Databricks
+  Decisions API.
+
+  **What:** `unity-ontology`, `genie-ontology`, `unity-search` and `genie-search` now label the
+  rename note with both days, first published under December 15 and now reading December 17,
+  because the cards were confirmed on December 16, a day before the date the note now shows
+  (the month, and so every date field, is unchanged). Each also links other
+  proof the rename is older than the 17th: the December 16 Ontology Manager GA note, which already
+  says Unity Ontology, the December 16 launch post, and the Unity Ontology doc page, last
+  updated December 15. The rename date itself (`to` on the old cards, `from` on the new) now cites the
+  launch post, published December 16, because a blog post keeps its date and the release note
+  did not. `unity-ontology`
+  gives up its `Ontology Manager` alias and that blog link to the new card.
+  `artifacts-in-genie-one` has its snapshot fact and limitations reworded for live data, plus
+  links to the dashboards page and the live data note. `private-link` links the account-level
+  GA note. `ai-functions` gains the `Databricks Decisions API` aliases and the launch post.
+
 ## 2026-12-16
 
 ### Added
