@@ -3,6 +3,8 @@ name: Zerobus Ingest
 aliases:
   - Zerobus
   - Zerobus Ingest connector
+  - Zerobus persistent streams
+  - Zerobus Ingest Exactly Once Delivery
 category: Data engineering
 what:
   note: Push-based, serverless streaming API in Lakeflow Connect that writes records straight into Unity Catalog Delta tables over gRPC, REST, or OpenTelemetry, with no message bus to run.
@@ -33,9 +35,9 @@ occasion:
   link: https://www.databricks.com/blog/announcing-general-availability-databricks-lakeflow#:~:text=we%20are%20announcing%20Zerobus%2C%20a%20Lakeflow%20Connect%20API
   note: Announced at Data + AI Summit 2025 (with Lakeflow GA)
 limitations:
-  note: Available only in select regions, with the workspace and target table both in a supported region. Delivery is at-least-once, it writes only to managed Delta tables and streaming tables, it does not auto-evolve your target table (evolve the table first, then send records against the new schema), it does not support recreating a target table, and partitioned tables allow at most 100 partitions in any 5-second interval. Records cap at 10,485,760 bytes. The default quotas (100 MB/s and 100,000 records/s per stream, 10 GB/s per target table, 10,000 REST requests/s) are adjustable through your Databricks account representative.
-  link: https://docs.databricks.com/aws/en/ingestion/zerobus-limits#:~:text=does%20not%20support%20recreating%20a%20target%20table
-  date: '2026-09-01'
+  note: 'Available only in supported regions. Delivery is at-least-once on a standard stream; persistent streams (Beta, gRPC SDKs for Python, Rust, Java, and Go only) add exactly-once semantics. It does not write to external tables or views, does not create target tables or change their schema (evolve the table first, then send records against the new schema), and does not support recreating a target table. Partitioned tables allow at most 100 partitions in any 5-second interval, and records cap at 10,485,760 bytes. The default quotas (100 MB/s and 100,000 records/s per stream, 10 GB/s per target table, 10,000 REST requests/s) are adjustable through your Databricks account representative.'
+  link: https://docs.databricks.com/aws/en/ingestion/zerobus-concepts#:~:text=doesn%27t%20support%20recreating%20a%20target%20table
+  date: '2026-12-23'
 links:
   - url: https://docs.databricks.com/aws/en/ingestion/zerobus-ingest
     kind: official
@@ -43,9 +45,12 @@ links:
   - url: https://docs.databricks.com/aws/en/ingestion/zerobus-concepts
     kind: official
     label: 'Databricks docs: Zerobus Ingest concepts (streams and ordering guarantees)'
-  - url: https://docs.databricks.com/aws/en/ingestion/zerobus-limits
+  - url: https://docs.databricks.com/aws/en/ingestion/zerobus-quotas
     kind: official
-    label: 'Databricks docs: Zerobus Ingest connector limitations'
+    label: 'Databricks docs: Zerobus Ingest quotas'
+  - url: https://docs.databricks.com/aws/en/ingestion/zerobus-persistent-streams#:~:text=support%20exactly%2Donce%20semantics
+    kind: official
+    label: 'Databricks docs: Persistent streams (Beta, December 23, 2026) - exactly-once semantics for Zerobus Ingest'
   - url: https://docs.databricks.com/aws/en/ingestion/zerobus-schema-management
     kind: official
     label: 'Databricks docs: Zerobus Ingest schema management (no auto-evolution)'
@@ -66,4 +71,4 @@ prediction:
   - Genie Bus
   - Lakeflow Zerobus
 source: https://docs.databricks.com/aws/en/ingestion/zerobus-overview
-verified: '2026-09-20'
+verified: '2026-12-23'

@@ -4,6 +4,8 @@ aliases:
   - Genie for Financial Services
   - context engines
   - context engine
+  - Genie Context Engine
+  - Underwriting and Actuarial Intelligence
 category: AI / BI
 what:
   note: Brings context engines to Genie One - each one a package of Databricks-provided skills carrying an industry's definitions and metrics, plus partner connectors and data, that gives an industry-specific Genie Agent what it needs to work with a company's own data.
@@ -33,9 +35,12 @@ links:
   - url: https://docs.databricks.com/aws/en/ai-bi/release-notes/2026
     kind: official
     label: 'Databricks AI/BI release notes: Genie for Industries is now generally available (December 10, 2026)'
+  - url: https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data
+    kind: official
+    label: 'Databricks blog: Underwriting and Actuarial Intelligence, the context engine for insurers (December 21, 2026)'
 prediction:
   - Genie for Every Industry
   - Unity Industries
   - Industry Bricks
 source: https://docs.databricks.com/aws/en/genie-one/genie-for-industries
-verified: '2026-12-16'
+verified: '2026-12-23'

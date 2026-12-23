@@ -34,9 +34,9 @@ occasion:
   link: https://www.databricks.com/blog/genie-migrate-for-lakehouse-generally-available#:~:text=Genie%20Migrate%20for%20Lakehouse%20is%20now%20Generally%20Available
   note: Launch blog post (GA), November 12, 2026
 limitations:
-  note: The DBSQL target is GA; the Notebooks target, project analysis and lineage, Informatica PowerCenter conversion, and Data Validation (SQL Server and Azure Synapse sources) are in Beta and need a workspace admin to turn on Migration Projects Experimental Features, as does the Lakeflow pipelines target, which is for T-SQL projects only. Each run converts up to 500 files and files from up to 10 groups, and Informatica IDMC and IICS are not supported.
-  link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=Each%20run%20converts%20up%20to%20500%20files
-  date: '2026-12-04'
+  note: 'The DBSQL and Notebooks targets and migration groups are GA. Project analysis and lineage, Informatica PowerCenter conversion, and Data Validation (SQL Server and Azure Synapse sources) are in Beta and need a workspace admin to turn on Migration Projects Experimental Features. The ETL pipeline target (Lakeflow pipelines, for T-SQL and Redshift projects) is also in Beta and appears in some workspaces only. Each run converts up to 500 files and files from up to 10 groups, and Informatica IDMC and IICS are not supported.'
+  link: https://docs.databricks.com/aws/en/migration/genie-migrate/convert#:~:text=This%20target%20is%20available%20in%20some%20workspaces%20only
+  date: '2026-12-23'
 links:
   - url: https://docs.databricks.com/aws/en/migration/genie-migrate/convert
     kind: official
@@ -44,9 +44,12 @@ links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/october
     kind: official
     label: 'Databricks release notes: Genie Migrate is generally available for SQL conversion (October 15, 2026)'
-  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/november#:~:text=Genie%20Migrate%20can%20convert%20T%2DSQL%20to%20Lakeflow%20pipelines%20%28Beta%29
     kind: official
-    label: 'Databricks release notes: Genie Migrate conversion to Lakeflow pipelines is generally available (November 24, 2026)'
+    label: 'Databricks release notes: Genie Migrate can convert T-SQL to Lakeflow pipelines (Beta, November 13, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Notebooks%20and%20migration%20groups%20are%20now%20generally%20available%20in%20Genie%20Migrate
+    kind: official
+    label: 'Databricks release notes: Genie Migrate Notebooks target and migration groups are now generally available (December 11, 2026)'
   - url: https://www.databricks.com/blog/genie-migrate-for-lakehouse-generally-available
     kind: official
     label: 'Databricks blog: Migrate Effortlessly to the Databricks Lakehouse with Genie Migrate, now Generally Available (November 12, 2026)'
@@ -55,4 +58,4 @@ prediction:
   - Genie Relocate
   - Unity Migrate
 source: https://docs.databricks.com/aws/en/migration/genie-migrate/
-verified: '2026-12-04'
+verified: '2026-12-23'

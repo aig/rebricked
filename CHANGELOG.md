@@ -9,6 +9,54 @@ shows the what. Plain, simple English: short sentences, common words, no jargon 
 and product names themselves. Some older entries have no `Why:` line - the reason was never
 recorded, and a made-up reason is worse than none.
 
+## 2026-12-23
+
+### Added
+- **Three new cards from the news of December 19 to 23: Deployment jobs, the Oracle integrated CDC
+  connector, and Lakewatch's Event Recovery Queue.**
+
+  **Why:** a refresh of the release-notes mirror brought in 25 new December platform notes (some
+  backfilled to December 11), one backfilled Lakebase note, three Unity Gateway notes, and four new
+  blog posts. Three named things with their own doc pages had no card. Everything else either
+  updates a card (below) or changed no name: the account-level `RestrictWorkspaceAdmins` setting,
+  Lakewatch alerts to Teams and PagerDuty, its no-data check, run stats and run-as picker, serving
+  metrics to Datadog and New Relic, Java regular expressions in Lakehouse//RT, skip tags in Data
+  Classification (Beta), word boxes in `ai_parse_document`, the `BIN BY` clause, K-FSI on
+  Lakebase, new models on Unity Gateway, and the DeepSeek and Llama retirements.
+
+  **What:** new `active` cards `deployment-jobs` (Public Preview June 2025, GA December 2026),
+  `oracle-integrated-cdc-connector` (GA December 2026), and `event-recovery-queue` (Beta, December
+  2026), all wired into `NAV`. The Oracle card starts at its GA note because no release note in
+  the mirror dates an earlier preview.
+
+### Changed
+- **Five cards follow the same news.**
+
+  **Why:** the TikTok Ads connector went GA on December 21. Zerobus Ingest gained persistent
+  streams (Beta, December 23), so "delivery is at-least-once" is no longer the whole story. Iceberg
+  tables can now be registered into and out of Unity Catalog without a copy (Beta). The AI
+  Functions Asynchronous API went GA on December 22. A blog post named the insurance context engine.
+
+  **What:** `tiktok-ads-connector` gains a `ga` stage and new limitations. `zerobus-ingest`,
+  `unity-catalog-managed-iceberg-tables`, `ai-functions`, and `genie-for-industries` gain aliases
+  and links, and the Zerobus limitations are rewritten from the current page.
+
+### Fixed
+- **Three cards said things the docs no longer say.**
+
+  **Why:** `partner-powered-ai-features` said the setting would leave the UI and the API on
+  November 1, 2026 and that the API could still turn it off. The page has dropped that date, the
+  setting is still there, and the API now rejects turning it off. The page also says the setting is
+  on by default in compliance security profile workspaces, where two cards said off.
+  `genie-migrate` linked a November 24 note calling the Lakeflow pipelines target GA. That note is
+  gone from the page and the docs say Beta.
+
+  **What:** `partner-powered-ai-features` has two facts, its status link, and its limitations
+  rewritten. It stays `deprecated`, because the September note still says "until the setting is
+  removed", though the current page gives no removal date. `compliance-security-profile` drops the
+  off-by-default claim. `genie-migrate` now links the November 13 Beta note, and its limitations
+  say the Notebooks target and migration groups are GA (December 11).
+
 ## 2026-12-19
 
 ### Added

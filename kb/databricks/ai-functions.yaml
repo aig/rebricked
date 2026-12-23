@@ -13,6 +13,7 @@ aliases:
   - Decisions API
   - ai_top_drivers
   - AI Functions REST API
+  - AI Functions Asynchronous API
 category: AI / ML
 what:
   note: Built-in Databricks SQL functions that apply LLMs or state-of-the-art research techniques to data stored on Databricks for transformation and analysis, callable from Databricks SQL, notebooks, Lakeflow pipelines, and Workflows - the general-purpose ai_query plus a growing family of task-specific functions like ai_extract, ai_classify, ai_parse_document, ai_search, and ai_transcribe.
@@ -67,6 +68,9 @@ links:
   - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=ai_top_drivers
     kind: official
     label: 'Databricks release notes: ai_top_drivers is now generally available (December 11, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=is%20now%20generally%20available%20and%20supports
+    kind: official
+    label: 'Databricks release notes: AI Functions Asynchronous API is now generally available (December 22, 2026)'
   - url: https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query
     kind: official
     label: 'Databricks SQL reference: ai_query function - the general-purpose member, GA since June 15, 2026'
@@ -78,4 +82,4 @@ prediction:
   - Lakeflow AI Functions
   - Agent Bricks Functions
 source: https://docs.databricks.com/aws/en/large-language-models/ai-functions
-verified: '2026-12-19'
+verified: '2026-12-23'

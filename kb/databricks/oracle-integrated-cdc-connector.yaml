@@ -1,0 +1,51 @@
+id: oracle-integrated-cdc-connector
+name: Oracle integrated CDC connector
+aliases:
+  - Oracle CDC connector
+  - Oracle connector
+  - Lakeflow Connect for Oracle
+category: Data engineering
+what:
+  note: 'A managed Lakeflow Connect connector that reads changes from an Oracle database with LogMiner and applies them to Unity Catalog streaming tables in a single pipeline, with no separate ingestion gateway.'
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-integrated-overview#:~:text=a%20single%20pipeline%20extracts%20changes%20from%20Oracle%20using
+fact:
+  - note: 'It reads Oracle''s logs with LogMiner in uncommitted transaction mode, going through both the online redo logs and the archive logs.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-concepts#:~:text=in%20uncommitted%20transaction%20mode%20to%20read%20changes%20from%20both%20the%20online%20redo%20logs%20and%20the%20archive%20logs
+  - note: 'One wrong column costs you the table: a table with an unsupported column such as XMLTYPE or native JSON is skipped whole, and excluding that column does not save it.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-integrated-pipeline#:~:text=Excluding%20the%20column%20doesn%27t%20prevent%20the%20skip
+  - note: 'Its Oracle support runs from 12c to 26ai, though data types added after 12.2, such as BOOLEAN and VECTOR, are off the menu.'
+    link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-concepts#:~:text=Oracle%20versions%2012c%20and%20above%20are%20supported
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=The%20Oracle%20integrated%20CDC%20connector%20in%20Lakeflow%20Connect%20is%20now%20generally%20available
+  date: '2026-12-23'
+releases:
+  - type: ga
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=The%20Oracle%20integrated%20CDC%20connector%20in%20Lakeflow%20Connect%20is%20now%20generally%20available
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=The%20Oracle%20integrated%20CDC%20connector%20in%20Lakeflow%20Connect%20is%20now%20generally%20available
+limitations:
+  note: 'Some workspaces, including those with the compliance security profile, need an admin to turn it on from the Previews page. Oracle RAC, Exadata in RAC configuration, Physical Standby, Autonomous Databases, and multi-tenant Amazon RDS are not supported. Username and password authentication only, no row filtering, table and column names of up to 30 characters, and a recommended maximum of 250 tables per pipeline. Runs are triggered by default (continuous mode is in Beta), each update lasts about 30 minutes, and column or table renames need a full refresh.'
+  link: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-integrated-pipeline#:~:text=Oracle%20RAC%2C%20Exadata%20in%20RAC%20configuration%2C%20Physical%20Standby
+  date: '2026-12-23'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Oracle integrated CDC connector is now generally available (December 22, 2026)'
+  - url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-integrated-overview#:~:text=Integrated%20CDC%20pipelines%20replace%20gateway%2Dbased%20Oracle%20pipelines
+    kind: official
+    label: 'Databricks docs: integrated CDC pipelines replace the older gateway-based Oracle pipelines'
+  - url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-concepts
+    kind: official
+    label: 'Databricks docs: Oracle integrated CDC connector concepts'
+  - url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-integrated-pipeline
+    kind: official
+    label: 'Databricks docs: Create an integrated CDC pipeline for Oracle (and its limitations)'
+prediction:
+  - Zerobus for Oracle
+  - LogMiner One
+  - Lakeflow Oracle Direct
+source: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-integrated-overview
+verified: '2026-12-23'

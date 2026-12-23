@@ -30,7 +30,7 @@ introducedAt:
   date: 2022-06
   link: https://docs.databricks.com/aws/en/release-notes/product/2022/june#:~:text=Enable%20enhanced%20security%20controls%20with%20a%20security%20profile%20%28Public%20Preview%29
 limitations:
-  note: Requires the Enterprise pricing tier and the Enhanced Security and Compliance add-on, SSO on the workspace, a workspace storage bucket with no period in its name, outbound port 2443 for FIPS endpoints, and only approved AWS Nitro instance types (Graviton fleet types excluded); enabling it is intended to be permanent, partner-powered AI features are off by default, and only allow-listed preview features are supported.
+  note: Requires the Enterprise pricing tier and the Enhanced Security and Compliance add-on, SSO on the workspace, a workspace storage bucket with no period in its name, outbound port 2443 for FIPS endpoints, and only approved AWS Nitro instance types (Graviton fleet types excluded); enabling it is intended to be permanent, and only allow-listed preview features are supported.
   link: https://docs.databricks.com/aws/en/security/privacy/enhanced-security-compliance#:~:text=Single%20sign%2Don%20%28SSO%29%20authentication%20is%20configured%20for%20the%20workspace
   date: '2026-09-11'
 links:
@@ -48,4 +48,4 @@ prediction:
   - Unity Compliance Profile
   - Lakehouse Lockdown
 source: https://docs.databricks.com/aws/en/security/privacy/security-profile
-verified: '2026-09-27'
+verified: '2026-12-23'

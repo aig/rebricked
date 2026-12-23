@@ -4,6 +4,8 @@ aliases:
   - managed Iceberg tables
   - Iceberg managed tables
   - UC Iceberg
+  - Register Iceberg tables
+  - Unregister Iceberg tables
 category: Data engineering
 what:
   note: Apache Iceberg tables created and fully managed by Unity Catalog, readable and writable by external Iceberg engines through the Unity Catalog Iceberg REST Catalog API.
@@ -38,6 +40,9 @@ limitations:
   link: https://docs.databricks.com/aws/en/tables/managed#:~:text=support%20only%20deep%20cloning
   date: '2026-08-20'
 links:
+  - url: https://docs.databricks.com/aws/en/iceberg/register-unregister#:~:text=move%20Apache%20Iceberg%20tables%20into%20and%20out%20of%20Unity%20Catalog%20without%20copying%20or%20rewriting%20data
+    kind: official
+    label: 'Databricks docs: Register and unregister Iceberg tables in Unity Catalog (Beta, December 18, 2026)'
   - url: https://medium.com/databricks-unity-catalog-sme/unity-catalog-managed-iceberg-tables-bc405a811344
     kind: community
     label: 'Medium: UC Managed Iceberg Tables'
@@ -49,4 +54,4 @@ prediction:
   - Unity Managed Iceberg 2.0
   - Genie Iceberg
 source: https://docs.databricks.com/aws/en/iceberg/
-verified: '2026-08-20'
+verified: '2026-12-23'

@@ -1,0 +1,45 @@
+id: event-recovery-queue
+name: Event Recovery Queue
+aliases:
+  - Lakewatch Event Recovery Queue
+  - recovery queue
+  - recovery table
+category: Data governance
+what:
+  note: 'A Lakewatch feature that keeps the records a datasource reads but can''t use - ones no parser matches, corrupt records, and envelopes that can''t be unwrapped - in a recovery table instead of dropping them.'
+  link: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue#:~:text=keeps%20records%20that%20a%20datasource%20reads%20but%20can%27t%20use%2C%20instead%20of%20dropping%20them
+fact:
+  - note: 'Before it existed, a security record that no parser selected was simply counted and discarded.'
+    link: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue#:~:text=a%20record%20that%20no%20parser%20selects%20is%20counted%20and%20discarded
+  - note: 'It can ask for help with its own backlog: a button called Create parser with Genie drafts a new parser from the very records that nothing could parse.'
+    link: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue#:~:text=to%20have%20Genie%20draft%20a%20parser%20from%20the%20group
+  - note: 'It has a tolerance for deja vu - the same record can be captured more than once, for example when editing a parser replays recent input.'
+    link: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue#:~:text=The%20queue%20can%20capture%20a%20record%20more%20than%20one%20time
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Lakewatch%20datasources%20now%20have%20an%20Event%20Recovery%20Queue
+  date: '2026-12-23'
+releases:
+  - type: beta
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue#:~:text=Lakewatch%20is%20in
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Lakewatch%20datasources%20now%20have%20an%20Event%20Recovery%20Queue
+limitations:
+  note: 'Part of Lakewatch, which is itself in Beta. Works only for cloud storage and existing-table datasources, not API connector ones; corrupt records are caught only for JSON, JSONL, CSV, and XML files in cloud storage. Records ingested while it was off are not captured or backfilled, unreadable files leave no recovery row, and records already in the queue stay there after you fix a parser - you re-insert them yourself with SQL.'
+  link: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue#:~:text=Turning%20the%20queue%20back%20on%20doesn%27t%20backfill%20them
+  date: '2026-12-23'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Lakewatch keeps records it can''t parse in an Event Recovery Queue (December 18, 2026)'
+  - url: https://docs.databricks.com/aws/en/lakewatch/
+    kind: official
+    label: 'Databricks docs: Lakewatch documentation'
+prediction:
+  - Genie Lost and Found
+  - Lakewatch Second Chances
+  - Unity Recovery Queue
+source: https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/event-recovery-queue
+verified: '2026-12-23'

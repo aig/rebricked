@@ -1,0 +1,48 @@
+id: deployment-jobs
+name: Deployment jobs
+aliases:
+  - MLflow 3 deployment jobs
+  - MLflow deployment jobs
+  - model deployment jobs
+category: AI / ML
+what:
+  note: 'Lakeflow Jobs connected to a Unity Catalog model that automatically run tasks like evaluation, approval, and deployment whenever a new model version is created.'
+  link: https://docs.databricks.com/aws/en/mlflow/deployment-job#:~:text=automate%20tasks%20like%20evaluation%2C%20approval%2C%20and%20deployment%20whenever%20a%20new%20model%20version%20is%20created
+fact:
+  - note: 'The first run is designed to fail: the approval task always fails the first time, because nobody has approved the new model version yet. Clicking Approve repairs the run and it carries on.'
+    link: https://docs.databricks.com/aws/en/mlflow/deployment-job#:~:text=The%20first%20run%20of%20the%20deployment%20job%20will
+  - note: 'The approval step is found by its name - any job task whose name starts with "approval", in any case, is treated as the human gate.'
+    link: https://docs.databricks.com/aws/en/mlflow/deployment-job#:~:text=Approval%20tasks%20are%20identified%20by%20job%20task%20names%20that%20start%20with
+  - note: 'Despite the MLflow 3 in its page title, it does not need MLflow 3 and works on older, existing models in Unity Catalog.'
+    link: https://docs.databricks.com/aws/en/mlflow/deployment-job#:~:text=can%20be%20enabled%20on%20older%2C%20existing%20models%20in%20Unity%20Catalog
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Deployment%20jobs%20are%20now%20generally%20available
+  date: '2026-12-23'
+releases:
+  - type: public-preview
+    date: 2025-06
+    link: https://docs.databricks.com/aws/en/release-notes/product/2025/june#:~:text=Deployment%20jobs%20are%20now%20available%20in%20Public%20Preview
+  - type: ga
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Deployment%20jobs%20are%20now%20generally%20available
+introducedAt:
+  date: 2025-06
+  link: https://docs.databricks.com/aws/en/release-notes/product/2025/june#:~:text=Deployment%20jobs%20are%20now%20available%20in%20Public%20Preview
+limitations:
+  note: 'The approval mechanism is still labelled experimental. A deployment job must have the two job parameters model_name and model_version, and each task has to be provided as a notebook. It auto-triggers with the model owner''s credentials, so anyone granted CREATE MODEL VERSION can run arbitrary code through it - Databricks recommends a service principal with minimal permissions.'
+  link: https://docs.databricks.com/aws/en/mlflow/deployment-job#:~:text=A%20deployment%20job%20must%20have%20two%20job%20parameters
+  date: '2026-12-23'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Deployment jobs are now generally available (December 18, 2026)'
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2025/june
+    kind: official
+    label: 'Databricks release notes: Deployment jobs (Public Preview, June 2025)'
+prediction:
+  - Genie Deploy
+  - Lakeflow Deployment Jobs
+  - Unity Model Rollouts
+source: https://docs.databricks.com/aws/en/mlflow/deployment-job
+verified: '2026-12-23'
