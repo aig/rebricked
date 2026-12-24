@@ -1,0 +1,41 @@
+id: notification-recipient-controls
+name: Notification recipient controls
+aliases:
+  - Notification Recipient Admin Controls
+  - allowed email domains
+  - email notification recipients
+category: Data governance
+what:
+  note: Account-level controls that let account admins approve email domains outside the account, and allow or block individual recipients, for Databricks email notifications such as job, pipeline, and alert notifications.
+  link: https://docs.databricks.com/aws/en/admin/account-settings/notification-recipients#:~:text=You%20approve%20the%20email%20domains%20outside%20your%20account%20that%20can%20receive%20notifications
+fact:
+  - note: Adding an ineligible address raises no error in the UI, the API, or Terraform - Databricks just quietly skips it when the notification goes out.
+    link: https://docs.databricks.com/aws/en/admin/account-settings/notification-recipients#:~:text=Databricks%20skips%20that%20address%20when%20it%20sends%20the%20notification
+  - note: The approved domain list came pre-filled with the domains each account already emailed, but webmail such as gmail.com was left off - those addresses were allowed one by one instead.
+    link: https://docs.databricks.com/aws/en/admin/account-settings/notification-recipients#:~:text=except%20webmail%20domains%20such%20as
+status:
+  value: active
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Control%20who%20receives%20email%20notifications%20from%20your%20account
+  date: '2026-12-24'
+releases:
+  - type: beta
+    date: 2026-12
+    link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Control%20who%20receives%20email%20notifications%20from%20your%20account
+  - type: ga
+    is_announced: true
+introducedAt:
+  date: 2026-12
+  link: https://docs.databricks.com/aws/en/release-notes/product/2026/december#:~:text=Control%20who%20receives%20email%20notifications%20from%20your%20account
+limitations:
+  note: Beta, turned on by an account admin; GA is announced for February 1, 2027, when the controls apply to every account. Up to 300 approved domains, matched exactly, so each subdomain needs its own entry. Recipients can't be added from the admin list, and notifications already accepted for delivery, plus critical service messages, can still go out after a change.
+  link: https://docs.databricks.com/aws/en/admin/account-settings/notification-recipients#:~:text=The%20list%20can%20hold%20up%20to%20300%20domains
+  date: '2026-12-24'
+links:
+  - url: https://docs.databricks.com/aws/en/release-notes/whats-coming#:~:text=Notification%20recipient%20controls%20apply%20to%20every%20account%20starting%20February%201%2C%202027
+    kind: official
+    label: "Databricks docs: What's coming - Notification recipient controls apply to every account starting February 1, 2027"
+  - url: https://docs.databricks.com/aws/en/release-notes/product/2026/december
+    kind: official
+    label: 'Databricks release notes: Control who receives email notifications from your account (Beta, December 21, 2026)'
+source: https://docs.databricks.com/aws/en/admin/account-settings/notification-recipients
+verified: '2026-12-24'

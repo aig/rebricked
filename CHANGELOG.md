@@ -9,6 +9,43 @@ shows the what. Plain, simple English: short sentences, common words, no jargon 
 and product names themselves. Some older entries have no `Why:` line - the reason was never
 recorded, and a made-up reason is worse than none.
 
+## 2026-12-24
+
+### Added
+- **Two new cards from the news of December 23 to 24: the Adobe Analytics connector and
+  notification recipient controls.**
+
+  **Why:** a refresh of the release-notes mirror brought in five new December platform notes (dated
+  December 18 and 21) and one new blog post. Two named things with their own doc pages had no
+  card. The notification controls matter beyond the Beta: the docs say they go GA and apply to
+  every account on February 1, 2027. The rest changed no name and has no card to move: Cribl text
+  logs in Lakewatch, and the System Managed tab in Jobs & Pipelines going GA. The AI/BI, Lakebase,
+  and Unity Gateway notes had nothing new.
+
+  **What:** new `active` cards `adobe-analytics-connector` (Beta, December 2026) and
+  `notification-recipient-controls` (Beta, December 2026, with GA announced), both wired into
+  `NAV`. The second takes its name from the What's coming page; the preview's own label,
+  Notification Recipient Admin Controls, is an alias.
+
+### Changed
+- **The Google Ads connector is GA, and it now keeps history.**
+
+  **Why:** the connector went GA on December 21. The card still said Beta and API-only, and one
+  fact said resource tables keep no history. The docs now list UI authoring as supported, and
+  resource tables are the only ones that support SCD type 2.
+
+  **What:** `google-ads-connector` gains a `ga` stage, a new status link, and rewritten
+  limitations. The wrong fact is replaced with one about how removed campaigns show up.
+
+### Fixed
+- **Compromised credential protection says what happens to which credential.**
+
+  **Why:** Databricks reworded the doc page and the release note. They now split the two cases:
+  a publicly leaked credential is revoked, a compromised one loses its high-risk scopes. The card
+  blurred them, and one of its quotes was no longer on the page.
+
+  **What:** `compromised-credential-protection` has a new description and a repaired citation.
+
 ## 2026-12-23
 
 ### Added
